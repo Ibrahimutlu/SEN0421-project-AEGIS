@@ -24,6 +24,8 @@ try {
   };
   await run('issues');
   assert.equal(await page.locator('.finding').count(), 5);
+  await page.getByText('Accessible name explanation', { exact: true }).click();
+  assert.ok((await page.locator('.semantic-guidance[open]').textContent())?.includes('actual action'));
   await page.getByLabel('Rule or criterion').fill('1.4.3'); assert.equal(await page.locator('.finding').count(), 1);
   await page.getByLabel('Rule or criterion').fill('');
   await page.getByLabel('Impact', { exact: true }).selectOption('critical'); assert.equal(await page.locator('.finding').count(), 3);
@@ -51,8 +53,38 @@ try {
   await page.getByLabel('Scan source').selectOption('url'); await page.getByLabel('Web address').fill('http://127.0.0.1');
   await page.getByRole('button', { name: 'Start audit' }).click();
   await page.getByRole('alert').waitFor(); assert.ok((await page.getByRole('alert').textContent())?.includes('private'));
+  await page.setViewportSize({ width: 1440, height: 1080 });
+  await run('semantics');
+  for (const title of ['Accessible name explanation', 'Form label explanation', 'ARIA role and structure explanation', 'ARIA state and properties explanation']) {
+    await page.getByText(title, { exact: true }).first().click();
+  }
+  await page.getByText('Image alternatives needing context review', { exact: true }).click();
+  assert.equal(await page.locator('.image-context').count(), 4);
+  assert.equal(await page.locator('.image-context').filter({ hasText: 'purpose not determined' }).count(), 4);
+  assert.ok((await page.locator('#image-review-items').textContent())?.includes('Quarterly revenue chart'));
+  const semanticUI = await auditPage(page, 'semantic-interface');
+  assert.equal(semanticUI.violations.length, 0, JSON.stringify(semanticUI.violations));
+  await page.screenshot({ path: fileURLToPath(new URL('../artifacts/stage6-desktop.png', import.meta.url)), fullPage: true });
+  const nameFinding = page.locator('.finding').filter({ has: page.getByText('Accessible name explanation', { exact: true }) });
+  await nameFinding.screenshot({ path: fileURLToPath(new URL('../artifacts/stage6-guidance-desktop.png', import.meta.url)) });
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth));
+  const semanticMobile = await auditPage(page, 'semantic-mobile-interface');
+  assert.equal(semanticMobile.violations.length, 0, JSON.stringify(semanticMobile.violations));
+  await page.screenshot({ path: fileURLToPath(new URL('../artifacts/stage6-mobile.png', import.meta.url)), fullPage: true });
+  await nameFinding.screenshot({ path: fileURLToPath(new URL('../artifacts/stage6-guidance-mobile.png', import.meta.url)) });
+  const original = store.list().items.find(item => item.target === 'fixture:issues'); assert.ok(original);
+  const legacy = JSON.parse(JSON.stringify(store.get(String(original.id))));
+  legacy.id = 'legacy-audit'; legacy.target = 'legacy-saved-audit'; legacy.createdAt = new Date().toISOString();
+  delete legacy.semanticGuidanceVersion; delete legacy.imageReview;
+  for (const finding of [...legacy.violations, ...legacy.incomplete]) delete finding.guidance;
+  store.save(legacy);
+  await page.reload(); await page.getByRole('button', { name: 'legacy-saved-audit', exact: false }).click();
+  await page.getByText('Saved audit loaded.', { exact: true }).waitFor();
+  assert.equal(await page.locator('.finding').count(), 5);
+  assert.ok((await page.locator('#image-review-info').textContent())?.includes('predates image context review'));
   assert.deepEqual(errors, []);
-  console.log('UI passed: English interface, three audits, rule/impact/element filters, incomplete findings, contrast evidence, history reload, JSON download, private URL rejection, keyboard entry and desktop/mobile accessibility checks.');
+  console.log('UI passed: four fixture audits, semantic guidance, human image context review, legacy audit loading, rule/impact/element filters, incomplete findings, contrast evidence, history reload, JSON download, private URL rejection, keyboard entry and desktop/mobile accessibility checks.');
 } finally {
   await browser.close(); await new Promise<void>(resolve => server.close(() => resolve())); store.close();
 }

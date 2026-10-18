@@ -36,3 +36,28 @@ Next scheduled work: stage 6, accessible names and ARIA, 18 October 2026 at 10:0
 Report R01 completed: five-page English PDF and editable Word report covering stages 1 through 5, SDLC evidence, standards, proposed responsibilities and clearly labeled simulated scores. The instructor requirement is a true footnote. All pages were rendered and inspected. Final evidence snapshots are preserved in reports/evidence/. A live POST /api/scans call stored an example.com report in the production SQLite database and the history endpoint returned it. Next stage remains 6.
 
 R01 document revision: removed explanatory text from the assessment section at the user's request. The existing member scores and source references are unchanged. PDF and Word were updated together; pages 1 through 4 are unchanged. No new assessment entry or development stage was created.
+
+## 18 October 2026 Stage 6
+
+Completed accessible-name, form-label, ARIA role/structure and state/property explanations in release 0.3.0. The initial worktree was clean. This run completed one stage only.
+
+Implemented:
+
+- A rule-specific guidance catalogue with English explanations, inspection steps and explicit human-verification requirements. Original engine findings, check data, HTML, selectors and WCAG links remain intact.
+- A controlled semantics fixture with six detected violations: button-name, label, aria-roles, aria-required-attr, aria-valid-attr-value and image-alt.
+- Separate context evidence for visible img and image-input elements. Existing, missing, empty and linked-image alternatives all retain needs-human-review status and purpose not determined. Declared attributes are preserved without inventing a description or claiming a computed accessible name.
+- Disclosure of the 100-image cap and main-document scope. CSS backgrounds, SVG/canvas and shadow trees remain outside this inventory.
+- Expandable explanations and image review in the interface and JSON report. Historical reports without these fields still open; their missing evidence is identified without modifying stored data or the database schema.
+
+Verification:
+
+- npm.cmd run verify: TypeScript passed; 18 tests passed, 0 failed. The three added semantic tests cover all four defect categories, contextual image cases, declared ARIA text, hidden-image exclusion and the review cap.
+- npm.cmd run test:ui: four fixture audits, semantic explanations, image context, legacy audit loading, filters, incomplete results, contrast, saved history, JSON download and private URL rejection passed. Desktop and 390 px mobile accessibility and overflow checks passed.
+- New explanation and image-context screenshots were inspected at desktop and mobile widths. Guidance-specific screenshots render the actual component in view; full-page screenshots can skip offscreen content because of existing content-visibility styling.
+- Existing network and persistence regression tests passed. Production SQLite data was not opened or modified. R01 files and the assessment ledger were not changed, and no new report or peer assessment was generated.
+
+Files: src/semantic-guidance.ts, src/image-context.js, src/scanner.ts, src/app.ts, fixtures/semantics.html, tests/semantics.test.ts, public/, scripts/verify-ui.ts, README.md, docs/SCOPE.md, package files and the progress record.
+
+Limitations: explanations do not validate actual announcements, component interactions or the meaning of image alternatives. Real screen reader and keyboard behavior testing remains pending. Human review records are stage 8 work.
+
+Next scheduled stage: 7, keyboard behavior, 19 October 2026 at 10:00 Europe/Istanbul. This run saves local changes; it does not publish or push to GitHub.

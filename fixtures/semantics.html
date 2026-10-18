@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Accessible names and ARIA examples</title></head>
+<body style="background:#fff;color:#172a36"><main>
+<h1>Accessible names and ARIA examples</h1>
+<h2>Controls with known defects</h2>
+<button id="unnamed-button" type="button"></button>
+<input id="unlabelled-field" type="text">
+<div id="invalid-role" role="not-a-role">An invalid role declaration</div>
+<div id="missing-state" role="checkbox" aria-label="Receive updates" tabindex="0">Receive updates</div>
+<button id="invalid-state" type="button" aria-expanded="perhaps">Details</button>
+<h2>Contextual image review</h2>
+<img id="missing-alt" width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'/%3E">
+<img id="empty-alt" alt="" width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'/%3E">
+<img id="existing-alt" alt="Quarterly revenue chart" width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'/%3E">
+<a href="#summary" aria-label="Read the summary"><img id="linked-empty-alt" alt="" width="20" height="20" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'/%3E"></a>
+<p id="summary">Descriptions and decorative intent require review in context.</p>
+</main></body></html>

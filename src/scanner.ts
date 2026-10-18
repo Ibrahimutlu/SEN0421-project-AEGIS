@@ -3,6 +3,7 @@ import axe from 'axe-core';
 import { randomUUID } from 'node:crypto';
 import { collectContrast } from './contrast.js';
 import { criteriaForTags } from './standards.js';
+import { collectImageContext, guidanceForRule } from './semantic-guidance.js';
 import { defaultBudget, fetchPublic, parseTarget, ScanError, type FetchResponse, type Resolver, type Transport } from './network.js';
 
 declare global {
@@ -19,6 +20,7 @@ export async function auditPage(page: Page, target: string) {
   const simplify = (items: typeof results.violations) => items.map(item => ({
     id: item.id, impact: item.impact, description: item.description,
     help: item.help, helpUrl: item.helpUrl, tags: item.tags, criteria: criteriaForTags(item.tags),
+    guidance: guidanceForRule(item.id),
     nodes: item.nodes.map(node => ({
       target: node.target, html: node.html, failureSummary: node.failureSummary ?? null,
       checks: [...node.any, ...node.all, ...node.none].map(check => ({ id: check.id, message: check.message, data: check.data }))
@@ -34,6 +36,8 @@ export async function auditPage(page: Page, target: string) {
       passedRules: results.passes.length, needsReview: results.incomplete.length
     },
     violations: simplify(results.violations), incomplete: simplify(results.incomplete),
+    semanticGuidanceVersion: 1,
+    imageReview: await collectImageContext(page),
     contrast: await collectContrast(page),
     manualChecks: [
       'Keyboard access to all functions and logical focus order',

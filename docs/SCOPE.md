@@ -29,9 +29,19 @@ Relative luminance follows WCAG: sRGB linearization with the 0.04045 boundary, t
 
 The sampler examines up to 500 visible HTML elements containing direct text. It records foreground/background colors, size, weight, ratio and threshold. Gradients, background images, transparency, blending, generated content, unsupported colors and detected overlaps are referred for review. Disabled controls are not applicable. Logo/incidental-text exceptions and actual visual composition require human judgment. SVG text and canvas text are not automatically certified. Axe findings remain authoritative automated rule results; sample statuses provide additional evidence.
 
+## Accessible names and ARIA
+
+New scans attach English explanations to supported name, label, role/structure and state/property findings. Each explanation identifies what to inspect and what still requires human verification. Rule evidence and WCAG links are preserved. Unsupported rule IDs retain their original engine guidance without an invented category.
+
+Image context records preserve declared alt, aria-label, aria-labelledby and role values for up to 100 visible img or image-input elements in the main document. Every item remains needs-human-review with purpose not determined, including images with existing or empty alternatives. Link/control context and declared hidden/presentational intent are observations, not verified classifications. CSS backgrounds, SVG/canvas and shadow-tree images require separate review. Declared ARIA text is not presented as a computed accessible name. The cap and its truncation are disclosed.
+
+Existing saved audits are read without rewriting their records or changing the SQLite schema. The interface identifies audits that predate image context evidence. Human review outcomes are not persisted until stage 8.
+
+Sources: [Name Role Value](https://www.w3.org/WAI/WCAG21/Understanding/name-role-value.html), [Labeling Controls](https://www.w3.org/WAI/tutorials/forms/labels/), [Image alternative decision tree](https://www.w3.org/WAI/tutorials/images/decision-tree/).
+
 ## Remaining scope
 
-Stages 6 through 14 cover accessible-name/ARIA explanations, keyboard behavior, human verification records, remediation suggestions, local patches with before/after rescans, limited crawling, report export improvements, regression packaging and course delivery. Real NVDA/VoiceOver testing is still pending. The current JSON download is a baseline, not completion of stage 12.
+Stages 7 through 14 cover keyboard behavior, human verification records, remediation suggestions, local patches with before/after rescans, limited crawling, report export improvements, regression packaging and course delivery. Real NVDA/VoiceOver testing is still pending. The current JSON download is a baseline, not completion of stage 12.
 
 ## References
 

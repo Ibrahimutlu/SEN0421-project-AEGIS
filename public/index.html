@@ -25,6 +25,7 @@
             <option value="issues">Example with known issues</option>
             <option value="accessible">Corrected example</option>
             <option value="contrast">Contrast test cases</option>
+            <option value="semantics">Accessible names and ARIA examples</option>
             <option value="url">Public web address</option>
           </select>
           <div id="url-field" hidden>
@@ -47,6 +48,7 @@
           </div>
           <p id="filtered-count" role="status"></p><div id="findings"></div>
           <details id="contrast-details"><summary>Contrast evidence</summary><p class="hint">WCAG 1.4.3 uses 4.5:1 for normal text and 3:1 for large text. Complex backgrounds and visual effects require manual review. Samples are evidence, not a full-page contrast certification.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Contrast sample table"><table><caption>Visible text samples</caption><thead><tr><th scope="col">Text and selector</th><th scope="col">Colors</th><th scope="col">Ratio / required</th><th scope="col">Result</th></tr></thead><tbody id="contrast-body"></tbody></table></div><p id="contrast-limit" class="hint"></p></details>
+          <details id="image-review-details"><summary>Image alternatives needing context review</summary><p id="image-review-info" class="hint"></p><div id="image-review-items"></div><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">W3C image alternative decision tree</a></details>
           <button type="button" id="download" class="secondary">Download JSON report</button>
           <h3>Manual verification</h3><ul id="manual"></ul>
         </section>

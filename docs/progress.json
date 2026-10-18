@@ -3,8 +3,8 @@
   "timezone": "Europe/Istanbul",
   "dailyTime": "10:00",
   "startedOn": "2026-10-17",
-  "lastCompletedOn": "2026-10-17",
-  "nextStage": 6,
+  "lastCompletedOn": "2026-10-18",
+  "nextStage": 7,
   "automationId": "sds-09-g-nl-k-proje-geli-tirme",
   "stages": [
     {
@@ -40,7 +40,8 @@
     {
       "id": 6,
       "title": "Accessible names and ARIA",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-18"
     },
     {
       "id": 7,

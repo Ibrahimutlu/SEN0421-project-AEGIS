@@ -34,6 +34,15 @@ function renderFindings() {
     const article = element('article', ''); article.className = 'finding';
     article.append(element('h4', finding.help));
     article.append(element('p', `${finding.kind === 'incomplete' ? 'Needs review' : 'Violation'} · ${labels[finding.impact] ?? 'Unspecified impact'} · ${finding.id} · ${nodes.length} matching elements`));
+    if (finding.guidance) {
+      const details = document.createElement('details'); details.className = 'semantic-guidance';
+      details.append(element('summary', `${finding.guidance.category} explanation`));
+      details.append(element('p', finding.guidance.explanation));
+      const steps = document.createElement('ul');
+      steps.append(...finding.guidance.inspect.map(step => element('li', step)));
+      details.append(steps, element('p', `Human verification: ${finding.guidance.humanVerification}`));
+      article.append(details);
+    }
     for (const node of nodes) {
       article.append(element('code', node.html), element('p', `Selector: ${JSON.stringify(node.target)}`));
       if (node.failureSummary) article.append(element('p', node.failureSummary));
@@ -66,6 +75,24 @@ function showReport(report) {
   });
   byId('contrast-body').replaceChildren(...rows);
   byId('contrast-limit').textContent = `${report.contrast.items.length} samples. ${report.contrast.truncated ? 'The 500-sample limit was reached; remaining text needs review.' : 'Sample limit not reached.'}`;
+  const imageItems = byId('image-review-items'); imageItems.replaceChildren();
+  if (report.imageReview) {
+    const review = report.imageReview;
+    byId('image-review-info').textContent = `${review.items.length} image elements recorded for human review. ${review.instruction} ${review.scope}${review.truncated ? ' The 100-image limit was reached; remaining images need separate review.' : ''}`;
+    for (const item of review.items) {
+      const article = element('article', ''); article.className = 'image-context';
+      article.append(element('h4', item.selector), element('p', 'Needs human review · purpose not determined'));
+      article.append(element('p', item.observation));
+      const declarations = document.createElement('dl');
+      for (const [name, value] of [['alt', item.alt], ['aria-label', item.ariaLabel], ['aria-labelledby', item.labelledBy], ['role', item.role]]) {
+        declarations.append(element('dt', name), element('dd', value === null ? 'Not declared' : value === '' ? 'Empty string' : value));
+      }
+      article.append(declarations); imageItems.append(article);
+    }
+    if (!review.items.length) imageItems.append(element('p', 'No image elements were recorded in this scope. Other image types and their meaning still need review.'));
+  } else {
+    byId('image-review-info').textContent = 'This saved audit predates image context review. Run a new audit to collect this evidence.';
+  }
   renderFindings(); results.hidden = false;
 }
 

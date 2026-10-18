@@ -40,7 +40,7 @@ export function createApp(options: { store?: ReportStore; runUrl?: typeof auditU
   let scanning = false;
   app.post(['/api/scans/demo', '/api/scans'], async (req, res) => {
     const demo = req.path.endsWith('/demo');
-    if (demo ? !['issues', 'accessible', 'contrast'].includes(req.body?.example) : typeof req.body?.url !== 'string') {
+    if (demo ? !['issues', 'accessible', 'contrast', 'semantics'].includes(req.body?.example) : typeof req.body?.url !== 'string') {
       res.status(400).json({ error: demo ? 'Choose a valid example.' : 'A URL string is required.' }); return;
     }
     try { if (!demo) parseTarget(req.body.url); }
