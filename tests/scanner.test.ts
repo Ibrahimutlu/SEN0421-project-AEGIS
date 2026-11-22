@@ -27,6 +27,8 @@ test('static URL scan intercepts private subresources and excludes page scripts'
   assert.ok(report.network.blocked.some(item => item.url.includes('169.254.169.254')));
   assert.ok(report.network.blocked.some(item => item.url.includes('127.0.0.1')));
   assert.ok(report.violations.some(item => item.id === 'button-name'));
+  assert.equal(report.keyboardReview.mode, 'static-page');
+  assert.ok(report.keyboardReview.limitations.some(item => item.includes('Site scripts and frames are disabled')));
 });
 
 test('a scan deadline interrupts DNS resolution', async () => {

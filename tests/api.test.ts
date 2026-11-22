@@ -58,6 +58,8 @@ test('one scan runs at a time and the scan slot is released after completion', a
   try {
     const pending = post(server.base, '/api/scans', { url: 'https://example.org' }); await running;
     assert.equal((await post(server.base, '/api/scans/demo', { example: 'issues' })).status, 429);
+    assert.equal((await post(server.base, '/api/crawls', { url: 'https://example.org' })).status, 429);
+    assert.equal((await post(server.base, `/api/scans/${report.id}/copies`, { recommendationIds: ['recommendation-1'] })).status, 429);
     release(); assert.equal((await pending).status, 201);
     assert.equal((await post(server.base, '/api/scans/demo', { example: 'accessible' })).status, 201);
   } finally { release(); await server.close(); store.close(); }

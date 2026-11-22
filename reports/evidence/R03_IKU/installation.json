@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "version": "1.0.0",
+  "sourceSha256": "5ee45baec41980b2ae3aec77b742e6706dcd1f5a4cc2ba297a02879bdc49187b",
+  "reusedBrowserDownloads": true,
+  "reusedPackageDownloads": true,
+  "freshApplicationFolder": true,
+  "freshNodeModules": true,
+  "humanChecksPerformed": false,
+  "steps": [
+    {
+      "name": "archive-list",
+      "exitCode": 0,
+      "durationMs": 85,
+      "timedOut": false
+    },
+    {
+      "name": "extract",
+      "exitCode": 0,
+      "durationMs": 129,
+      "timedOut": false
+    },
+    {
+      "name": "npm-ci",
+      "exitCode": 0,
+      "durationMs": 12585,
+      "timedOut": false
+    },
+    {
+      "name": "browser-setup",
+      "exitCode": 0,
+      "durationMs": 3201,
+      "timedOut": false
+    },
+    {
+      "name": "verify",
+      "exitCode": 0,
+      "durationMs": 27884,
+      "timedOut": false
+    },
+    {
+      "name": "ui",
+      "exitCode": 0,
+      "durationMs": 34318,
+      "timedOut": false
+    },
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "durationMs": 18673,
+      "timedOut": false
+    },
+    {
+      "name": "delivery-demo",
+      "exitCode": 0,
+      "durationMs": 4807,
+      "timedOut": false
+    }
+  ]
+}

@@ -103,25 +103,31 @@ async function withSignal<T>(work: Promise<T>, signal: AbortSignal): Promise<T> 
 
 export async function fetchPublic(input: string, options: {
   signal?: AbortSignal; resolver?: Resolver; transport?: Transport; budget?: NetworkBudget;
+  totalBudget?: NetworkBudget; allowedOrigin?: string;
 } = {}): Promise<FetchResponse & { finalUrl: string }> {
   const signal = options.signal ?? AbortSignal.timeout(10_000);
   const budget = options.budget ?? defaultBudget();
+  const budgets = [...new Set([budget, ...(options.totalBudget ? [options.totalBudget] : [])])];
   let current = input;
   for (let redirect = 0; redirect <= 4; redirect++) {
     signal.throwIfAborted();
-    if (++budget.requests > budget.maxRequests || budget.bytes >= budget.maxBytes) {
+    const parsed = parseTarget(current);
+    if (options.allowedOrigin && parsed.origin !== options.allowedOrigin) throw new ScanError('The document redirect leaves the crawl origin.', 422);
+    if (budgets.some(item => item.requests >= item.maxRequests || item.bytes >= item.maxBytes)) {
       throw new ScanError('The scan network budget was exceeded.', 422);
     }
+    for (const item of budgets) item.requests++;
     const target = await withSignal(validateTarget(current, options.resolver), signal);
     signal.throwIfAborted();
     let streamedBytes = 0;
     const charge = (count: number) => {
-      streamedBytes += count; budget.bytes += count;
-      if (budget.bytes > budget.maxBytes) throw new ScanError('The scan size limit was exceeded.', 422);
+      streamedBytes += count;
+      for (const item of budgets) item.bytes += count;
+      if (budgets.some(item => item.bytes > item.maxBytes)) throw new ScanError('The scan size limit was exceeded.', 422);
     };
-    const response = await (options.transport ?? requestPinned)(target, signal, Math.min(2 * 1024 * 1024, budget.maxBytes - budget.bytes), charge);
+    const response = await withSignal((options.transport ?? requestPinned)(target, signal, Math.min(2 * 1024 * 1024, ...budgets.map(item => item.maxBytes - item.bytes)), charge), signal);
     if (response.body.length > streamedBytes) charge(response.body.length - streamedBytes);
-    if (budget.bytes > budget.maxBytes || response.body.length > 2 * 1024 * 1024) {
+    if (budgets.some(item => item.bytes > item.maxBytes) || response.body.length > 2 * 1024 * 1024) {
       throw new ScanError('The scan size limit was exceeded.', 422);
     }
     if ([301, 302, 303, 307, 308].includes(response.status) && response.headers.location) {

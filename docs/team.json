@@ -1,6 +1,6 @@
 {
   "leaderId": "2200005270",
-  "responsibilityStatus": "Proposed allocation for team confirmation; not an authorship record",
+  "responsibilityStatus": "Allocation confirmed by the team leader for the instructor-template report and individual midterm answers; not an authorship or measured-effort record",
   "members": [
     { "name": "Emre Men", "studentId": "2500002908", "role": "Requirements and standards traceability" },
     { "name": "İbrahim Mutlu", "studentId": "2200005270", "role": "Team leader, integration and planning" },

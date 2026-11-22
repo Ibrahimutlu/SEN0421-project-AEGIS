@@ -4,11 +4,185 @@ const status = document.querySelector('#status');
 const error = document.querySelector('#error');
 const results = document.querySelector('#results');
 let latestReport;
+let reviewState;
+let reviewEpoch = 0;
+let selectedCheck;
+let copyEpoch = 0, selectedCopy, copyBusy = false;
+const selectedCorrections = new Set();
+const reviewDrafts = new Map();
+const reviewLabels = { 'not-tested': 'Not tested', pass: 'Pass', fail: 'Fail' };
 let historyOffset = 0;
 const labels = { critical: 'Critical', serious: 'Serious', moderate: 'Moderate', minor: 'Minor' };
 const byId = id => document.getElementById(id);
 function element(tag, text) { const node = document.createElement(tag); node.textContent = text; return node; }
 function showError(message) { error.textContent = message; error.hidden = false; }
+function exportButtons(disabled) {
+  for (const id of ['download', 'download-html', 'print-report']) byId(id).disabled = disabled;
+}
+
+function copyButtons() {
+  byId('copy-create').disabled = copyBusy || !latestReport?.sourceSnapshot?.available || selectedCorrections.size !== 1;
+  byId('copy-reload').disabled = copyBusy; byId('copy-select').disabled = copyBusy;
+  byId('copy-undo').disabled = copyBusy || !selectedCopy || selectedCopy.state !== 'applied';
+  byId('copy-rescan').disabled = copyBusy || !selectedCopy;
+}
+function renderCopy(copy) {
+  selectedCopy = copy; byId('copy-current').hidden = false;
+  byId('copy-title').textContent = `Local copy · ${copy.state === 'applied' ? 'Change applied' : 'Baseline restored'} · revision ${copy.revision}`;
+  byId('copy-scope').textContent = `${copy.scope} Removed ${copy.sanitization.removedElements} active/resource elements and ${copy.sanitization.removedAttributes} attributes for the static baseline. Human checks: Not tested.`;
+  byId('copy-comparison').textContent = `Offline baseline: ${copy.beforeReport.summary.violationRules} rule violations. Applied copy: ${copy.afterReport.summary.violationRules} rule violations. These counts do not compare with the original live page.`;
+  byId('copy-current-audit').textContent = copy.currentReport
+    ? `Current local audit: ${copy.currentReport.summary.violationRules} rule violations, ${copy.currentReport.summary.needsReview} rules needing review · ${new Date(copy.currentReport.createdAt).toLocaleString('en-GB')}`
+    : 'The baseline was restored. Rescan the local copy to record its current findings.';
+  byId('copy-hashes').textContent = `Baseline SHA-256: ${copy.beforeHash}\nCurrent SHA-256: ${copy.currentHash}`;
+  byId('copy-diff').textContent = copy.diff ?? 'The complete patch exceeds the 128 KiB limit. Download and inspect the HTML copies.';
+  byId('copy-diff').tabIndex = 0; byId('copy-diff').setAttribute('role', 'region'); byId('copy-diff').setAttribute('aria-label', 'Local HTML change');
+  byId('copy-html').href = `/api/copies/${encodeURIComponent(copy.id)}/html`;
+  byId('copy-patch').href = `/api/copies/${encodeURIComponent(copy.id)}/patch`; byId('copy-patch').hidden = copy.diff === null;
+  copyButtons();
+}
+async function loadCopies(epoch = copyEpoch, preferred) {
+  const report = latestReport;
+  if (!report) return;
+  try {
+    const response = await fetch(`/api/scans/${encodeURIComponent(report.id)}/copies`);
+    if (!response.ok) throw new Error('Saved local copies could not be loaded.');
+    const list = await response.json();
+    if (epoch !== copyEpoch) return;
+    byId('copy-select').replaceChildren(...list.items.map(item => {
+      const option = element('option', `${new Date(item.createdAt).toLocaleString('en-GB')} · ${item.state} · ${item.id.slice(0, 8)}`); option.value = item.id; return option;
+    }));
+    byId('copy-saved').hidden = !list.items.length;
+    if (!list.items.length) { selectedCopy = undefined; byId('copy-current').hidden = true; byId('copy-status').textContent = 'No saved local copies for this audit.'; copyButtons(); return; }
+    if (list.items.some(item => item.id === preferred)) byId('copy-select').value = preferred;
+    const details = await fetch(`/api/copies/${encodeURIComponent(byId('copy-select').value)}`);
+    if (!details.ok) throw new Error('The local copy could not be loaded.');
+    const copy = await details.json();
+    if (epoch === copyEpoch) renderCopy(copy);
+  } catch (failure) {
+    if (epoch !== copyEpoch) return;
+    selectedCopy = undefined; byId('copy-current').hidden = true;
+    byId('copy-error').textContent = failure.message; byId('copy-error').hidden = false; copyButtons();
+  }
+}
+async function copyAction(path, input, success) {
+  const epoch = copyEpoch; copyBusy = true; copyButtons(); byId('copy-error').hidden = true;
+  byId('copy-status').textContent = 'Processing the offline local copy...';
+  try {
+    const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) });
+    const copy = await response.json();
+    if (!response.ok) throw new Error(copy.error ?? 'The local-copy operation failed.');
+    if (epoch !== copyEpoch) return;
+    renderCopy(copy); await loadCopies(epoch, copy.id);
+    if (epoch === copyEpoch) byId('copy-status').textContent = success;
+  } catch (failure) {
+    if (epoch === copyEpoch) { byId('copy-error').textContent = failure.message; byId('copy-error').hidden = false; byId('copy-status').textContent = 'The local-copy operation was not saved.'; }
+  } finally { if (epoch === copyEpoch) { copyBusy = false; copyButtons(); } }
+}
+byId('copy-create').addEventListener('click', () => {
+  if (!latestReport) return;
+  byId('local-copy-details').open = true;
+  void copyAction(`/api/scans/${encodeURIComponent(latestReport.id)}/copies`, { recommendationIds: [...selectedCorrections] }, 'Local copy created and rescanned.');
+});
+byId('copy-undo').addEventListener('click', () => { if (selectedCopy) void copyAction(`/api/copies/${encodeURIComponent(selectedCopy.id)}/undo`, { revision: selectedCopy.revision }, 'Local change undone. The offline baseline bytes were restored.'); });
+byId('copy-rescan').addEventListener('click', () => { if (selectedCopy) void copyAction(`/api/copies/${encodeURIComponent(selectedCopy.id)}/rescan`, { revision: selectedCopy.revision }, 'Local copy rescanned.'); });
+byId('copy-reload').addEventListener('click', () => { byId('copy-error').hidden = true; void loadCopies(++copyEpoch, selectedCopy?.id); });
+byId('copy-select').addEventListener('change', () => { void loadCopies(++copyEpoch, byId('copy-select').value); });
+
+function reviewValues() {
+  return { status: byId('review-result').value, reviewer: byId('review-reviewer').value,
+    environment: byId('review-environment').value, notes: byId('review-notes').value,
+    evidence: byId('review-evidence').value, performed: byId('review-performed').checked };
+}
+function rememberReviewDraft() {
+  if (!reviewState || !selectedCheck) return;
+  const record = reviewState.items.find(item => item.id === selectedCheck).record;
+  const values = { ...reviewValues(), revision: Number(byId('review-form').dataset.revision) };
+  if (Object.keys(values).some(key => values[key] !== record[key])) reviewDrafts.set(`${reviewState.scanId}:${selectedCheck}`, values);
+  else reviewDrafts.delete(`${reviewState.scanId}:${selectedCheck}`);
+}
+function requireReviewFields() {
+  const completed = byId('review-result').value !== 'not-tested';
+  for (const name of ['reviewer', 'environment', 'notes', 'evidence', 'performed']) byId(`review-${name}`).required = completed;
+  byId('review-performed').disabled = !completed;
+  if (!completed) byId('review-performed').checked = false;
+}
+function showReviewCheck() {
+  selectedCheck = byId('review-check').value;
+  const item = reviewState.items.find(item => item.id === selectedCheck);
+  const draft = reviewDrafts.get(`${reviewState.scanId}:${selectedCheck}`);
+  const record = draft ?? item.record;
+  byId('review-form').dataset.revision = record.revision;
+  byId('review-check-title').textContent = `${item.category}: ${item.title}`;
+  byId('review-instruction').textContent = item.instruction;
+  byId('review-criteria').replaceChildren(...item.criteria.map(criterion => {
+    const link = element('a', `WCAG ${criterion.code}`); link.href = criterion.url; return link;
+  }));
+  byId('review-result').value = record.status;
+  for (const field of ['reviewer', 'environment', 'notes', 'evidence']) byId(`review-${field}`).value = record[field];
+  byId('review-performed').checked = record.performed;
+  byId('review-record-info').textContent = item.record.updatedAt ? `Saved revision ${item.record.revision} · ${new Date(item.record.updatedAt).toLocaleString('en-GB')}` : 'No saved observation. This check has not been tested.';
+  byId('review-status').textContent = draft ? 'Unsaved edits restored. Save this check to record them.' : '';
+  requireReviewFields();
+}
+function renderReview(review, preferred) {
+  reviewState = review;
+  byId('review-summary').textContent = `${review.summary.notTested} not tested · ${review.summary.pass} pass · ${review.summary.fail} fail · ${review.summary.total} checks. User-recorded observations; this is not a conformance statement.`;
+  byId('review-check').replaceChildren(...review.items.map(item => {
+    const option = element('option', `${item.category}: ${item.title} · ${reviewLabels[item.record.status]}`); option.value = item.id; return option;
+  }));
+  if (review.items.some(item => item.id === preferred)) byId('review-check').value = preferred;
+  byId('review-form').hidden = false;
+  showReviewCheck();
+}
+async function loadReview(scanId, epoch) {
+  try {
+    const response = await fetch(`/api/scans/${encodeURIComponent(scanId)}/review`);
+    if (!response.ok) throw new Error('The checklist could not be loaded. Reload it before editing or downloading.');
+    const review = await response.json();
+    if (epoch !== reviewEpoch) return;
+    renderReview(review); exportButtons(false);
+  } catch (failure) {
+    if (epoch !== reviewEpoch) return;
+    byId('review-summary').textContent = 'Checklist unavailable.';
+    byId('review-error').textContent = failure.message; byId('review-error').hidden = false;
+  }
+}
+byId('review-check').addEventListener('change', () => { rememberReviewDraft(); showReviewCheck(); });
+byId('review-result').addEventListener('change', requireReviewFields);
+byId('review-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!reviewState || !latestReport) return;
+  const scanId = reviewState.scanId, checkId = selectedCheck, epoch = reviewEpoch;
+  rememberReviewDraft();
+  const input = { ...reviewValues(), revision: Number(byId('review-form').dataset.revision) };
+  byId('review-fields').disabled = true; byId('review-reload').disabled = true; byId('review-error').hidden = true;
+  byId('review-status').textContent = 'Saving check...';
+  try {
+    const response = await fetch(`/api/scans/${encodeURIComponent(scanId)}/review/${encodeURIComponent(checkId)}`, {
+      method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input)
+    });
+    const review = await response.json();
+    if (!response.ok) throw new Error(review.error ?? 'The check could not be saved.');
+    reviewDrafts.delete(`${scanId}:${checkId}`);
+    if (epoch !== reviewEpoch) return;
+    renderReview(review, checkId); byId('review-status').textContent = 'Check saved.';
+  } catch (failure) {
+    if (epoch !== reviewEpoch) return;
+    byId('review-error').textContent = failure.message; byId('review-error').hidden = false;
+    byId('review-status').textContent = 'Check not saved. Your edits remain in the form.';
+  } finally {
+    if (epoch === reviewEpoch) { byId('review-fields').disabled = false; byId('review-reload').disabled = false; }
+  }
+});
+byId('review-reload').addEventListener('click', () => {
+  if (!latestReport) return;
+  for (const key of reviewDrafts.keys()) if (key.startsWith(`${latestReport.id}:`)) reviewDrafts.delete(key);
+  selectedCheck = undefined; reviewState = undefined; byId('review-form').hidden = true;
+  byId('review-error').hidden = true; byId('review-status').textContent = ''; byId('review-summary').textContent = 'Loading checklist...';
+  exportButtons(true);
+  void loadReview(latestReport.id, ++reviewEpoch);
+});
 
 byId('example').addEventListener('change', () => {
   const url = byId('example').value === 'url';
@@ -46,6 +220,29 @@ function renderFindings() {
     for (const node of nodes) {
       article.append(element('code', node.html), element('p', `Selector: ${JSON.stringify(node.target)}`));
       if (node.failureSummary) article.append(element('p', node.failureSummary));
+      const suggestions = latestReport.remediation?.items.filter(item => item.ruleId === finding.id && item.findingKind === finding.kind && JSON.stringify(item.target) === JSON.stringify(node.target)) ?? [];
+      for (const suggestion of suggestions) {
+        const details = document.createElement('details'); details.className = 'remediation';
+        details.append(element('summary', `Remediation: ${suggestion.title}`));
+        details.append(element('p', `${suggestion.decision === 'deterministic-candidate' ? 'Deterministic candidate' : 'Human decision required'} · Not applied`));
+        details.append(element('p', suggestion.recommendation));
+        if (suggestion.context.nearbyText) details.append(element('p', `Surrounding text: ${suggestion.context.nearbyText}`));
+        details.append(element('p', `Edit location: ${suggestion.editSelector}`));
+        const conditions = document.createElement('ul'); conditions.append(...suggestion.preconditions.map(text => element('li', text)));
+        details.append(element('h5', 'Before making a local change'), conditions);
+        details.append(element('p', suggestion.proposal.qualification));
+        if (suggestion.proposal.placeholders.length) details.append(element('p', `Replace before use: ${suggestion.proposal.placeholders.join(', ')}`));
+        const code = element('pre', ''); code.append(element('code', suggestion.proposal.diff)); details.append(code);
+        if (suggestion.calculation) details.append(element('p', `Candidate sampled ratio: ${suggestion.calculation.ratio.toFixed(2)}:1; required ${suggestion.calculation.requiredRatio}:1 against rgb(${suggestion.calculation.background.join(', ')}). This calculation is not a visual pass.`));
+        details.append(element('p', `Human verification: ${suggestion.humanVerification}`));
+        if (suggestion.decision === 'deterministic-candidate' && latestReport.sourceSnapshot?.available) {
+          const label = element('label', ''); label.className = 'copy-choice';
+          const choice = document.createElement('input'); choice.type = 'checkbox'; choice.checked = selectedCorrections.has(suggestion.id);
+          choice.addEventListener('change', () => { if (choice.checked) selectedCorrections.add(suggestion.id); else selectedCorrections.delete(suggestion.id); copyButtons(); });
+          label.append(choice, document.createTextNode('Apply this reviewed language-format correction to a local copy')); details.append(label);
+        }
+        article.append(details);
+      }
     }
     const links = element('p', '');
     const help = element('a', 'Rule guidance'); help.href = finding.helpUrl; links.append(help);
@@ -57,11 +254,25 @@ function renderFindings() {
 }
 
 function showReport(report) {
+  rememberReviewDraft();
+  reviewState = undefined; selectedCheck = undefined;
+  byId('review-form').hidden = true; byId('review-fields').disabled = false; byId('review-reload').disabled = false;
+  byId('review-error').hidden = true; byId('review-status').textContent = ''; byId('review-summary').textContent = 'Loading checklist...';
+  exportButtons(true); byId('export-status').textContent = ''; byId('export-error').hidden = true;
   latestReport = report;
+  ++copyEpoch; selectedCopy = undefined; copyBusy = false; selectedCorrections.clear();
+  byId('copy-current').hidden = true; byId('copy-saved').hidden = true; byId('copy-error').hidden = true; byId('copy-status').textContent = 'Loading saved local copies...';
+  byId('copy-info').textContent = report.sourceSnapshot?.available
+    ? 'Select a reviewed language-format correction in its finding, then create an offline local copy. Scripts, active content and external resources are excluded; comparisons use a separate offline baseline.'
+    : 'This saved audit has no captured HTML within the copy limit. Run a new audit before creating a local copy. Existing saved copies can still be opened.';
+  copyButtons(); void loadCopies(copyEpoch);
   const summary = report.summary;
   byId('target').textContent = `${report.target} · ${new Date(report.createdAt).toLocaleString('en-GB')}`;
   byId('summary').textContent = `${summary.violationRules} rule ${summary.violationRules === 1 ? 'violation' : 'violations'} · ${summary.affectedNodes} affected ${summary.affectedNodes === 1 ? 'element' : 'elements'} · ${summary.needsReview} ${summary.needsReview === 1 ? 'rule' : 'rules'} needing review`;
   byId('coverage').textContent = `${report.scope} ${report.renderingMode ?? 'Controlled local fixture.'}${report.network?.partial ? ` Partial rendering: ${report.network.blocked.length} requests were blocked. See the JSON report for reasons.` : ''}`;
+  byId('remediation-info').textContent = report.remediation
+    ? `${report.remediation.items.length} remediation previews. Expand recommendations in the affected findings. ${report.remediation.scope}${report.remediation.truncated ? ' The 100-node preview limit was reached.' : ''}${report.remediation.skipped.length || report.remediation.unsupportedNodes ? ` ${report.remediation.skipped.length} sampled nodes could not receive a preview; ${report.remediation.unsupportedNodes} nodes use unsupported rules. Original findings remain available.` : ''}`
+    : 'This saved audit predates remediation previews. Run a new audit to collect current context; the saved record has not been changed.';
   byId('manual').replaceChildren(...report.manualChecks.map(check => element('li', check)));
   byId('kind').value = 'all'; byId('impact').value = 'all'; byId('rule').value = ''; byId('element').value = '';
   const rows = report.contrast.items.map(sample => {
@@ -93,12 +304,48 @@ function showReport(report) {
   } else {
     byId('image-review-info').textContent = 'This saved audit predates image context review. Run a new audit to collect this evidence.';
   }
+  const keyboardConcerns = byId('keyboard-concerns'); keyboardConcerns.replaceChildren();
+  const keyboardSteps = byId('keyboard-steps'); keyboardSteps.replaceChildren();
+  byId('keyboard-limitations').replaceChildren(); byId('keyboard-links').replaceChildren(); byId('keyboard-stops').textContent = '';
+  if (report.keyboardReview) {
+    const keyboard = report.keyboardReview;
+    byId('keyboard-info').textContent = `${keyboard.steps.length} steps recorded; ${keyboard.concerns.length} review concerns. ${keyboard.scope}${keyboard.truncated ? ' The sample is incomplete; inspect the stop reasons and limits.' : ''}`;
+    byId('keyboard-limitations').append(...keyboard.limitations.map(text => element('li', text)));
+    if (keyboard.initialization) byId('keyboard-limitations').append(element('li', keyboard.initialization));
+    for (const concern of keyboard.concerns) {
+      const article = element('article', ''); article.className = 'keyboard-concern';
+      article.append(element('h4', concern.code.replaceAll('-', ' ')), element('p', `Needs human review · WCAG ${concern.criterion}`), element('p', concern.explanation));
+      for (const selector of concern.selectors) article.append(element('code', selector));
+      keyboardConcerns.append(article);
+    }
+    if (!keyboard.concerns.length) keyboardConcerns.append(element('p', 'No concern was identified in this sample. Full keyboard operation and escape methods still require human verification.'));
+    for (const step of keyboard.steps) {
+      const row = document.createElement('tr');
+      const observation = step.observation;
+      const focused = element('td', observation.kind === 'document-boundary' ? 'Document or browser boundary' : observation.text || observation.tag);
+      if (observation.kind !== 'document-boundary') focused.append(element('code', observation.selector));
+      const evidence = element('td', step.indicator ? step.indicator.signal.replaceAll('-', ' ') : 'Not sampled at a document boundary');
+      if (step.indicator?.changedProperties.length) evidence.append(element('p', step.indicator.changedProperties.join(', ')));
+      if (observation.kind !== 'document-boundary') evidence.append(element('p', `:focus-visible ${observation.focusVisible}; in viewport ${observation.inViewport}; hidden ${observation.hidden}; covered at center ${observation.coveredAtCenter}`));
+      row.append(element('td', `${step.direction === 'forward' ? 'Tab' : 'Shift+Tab'} ${step.step}`), focused, evidence); keyboardSteps.append(row);
+    }
+    byId('keyboard-stops').textContent = `Forward: ${keyboard.stopped.forward.replaceAll('-', ' ')}. Reverse: ${keyboard.stopped.reverse.replaceAll('-', ' ')}. ${keyboard.unvisited.length} candidate elements were not observed. Limits: ${keyboard.limits.maxStepsPerDirection} steps per direction, ${keyboard.limits.maxCandidates} candidates, ${keyboard.limits.timeBudgetMs} ms checked between steps.${keyboard.candidateLimitReached ? ' Candidate limit reached.' : ''}${keyboard.restored ? '' : ' Focus or scroll could not be restored.'}${keyboard.error ? ` ${keyboard.error}` : ''}`;
+    for (const criterion of keyboard.criteria) {
+      const link = element('a', `WCAG ${criterion.code}`); link.href = criterion.url;
+      byId('keyboard-links').append(link, document.createTextNode(' '));
+    }
+  } else {
+    byId('keyboard-info').textContent = 'This saved audit predates keyboard evidence. Run a new audit to collect a bounded traversal sample.';
+  }
   renderFindings(); results.hidden = false;
+  void loadReview(report.id, ++reviewEpoch);
 }
 
 for (const id of ['kind', 'impact', 'rule', 'element']) byId(id).addEventListener('input', renderFindings);
 
 form.addEventListener('submit', async event => {
+  ++copyEpoch; selectedCopy = undefined; selectedCorrections.clear(); copyBusy = false;
+  rememberReviewDraft(); ++reviewEpoch; reviewState = undefined; selectedCheck = undefined;
   event.preventDefault(); button.disabled = true; error.hidden = true; results.hidden = true; latestReport = undefined;
   status.textContent = 'Auditing the page in Chromium...';
   try {
@@ -114,11 +361,32 @@ form.addEventListener('submit', async event => {
   finally { button.disabled = false; }
 });
 
-byId('download').addEventListener('click', () => {
+async function downloadAudit(format) {
   if (!latestReport) return;
-  const url = URL.createObjectURL(new Blob([JSON.stringify(latestReport, null, 2)], { type: 'application/json' }));
-  const link = element('a', ''); link.href = url; link.download = `sds09-${latestReport.id}.json`; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const report = latestReport;
+  byId('export-error').hidden = true;
+  try {
+    const response = await fetch(`/api/scans/${encodeURIComponent(report.id)}/export/${format}`);
+    if (!response.ok) { const failure = await response.json(); throw new Error(failure.error ?? 'The audit could not be exported.'); }
+    const blob = await response.blob();
+    if (latestReport !== report) return;
+    const url = URL.createObjectURL(blob);
+    const link = element('a', ''); link.href = url; link.download = `sds09-${report.id}.${format}`; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    byId('export-status').textContent = `${format.toUpperCase()} report downloaded with current saved records.`;
+  } catch (failure) {
+    if (latestReport !== report) return;
+    byId('export-error').textContent = failure.message; byId('export-error').hidden = false;
+    byId('export-status').textContent = 'No report was downloaded.';
+  }
+}
+byId('download').addEventListener('click', () => { void downloadAudit('json'); });
+byId('download-html').addEventListener('click', () => { void downloadAudit('html'); });
+byId('print-report').addEventListener('click', () => {
+  if (!latestReport) return;
+  const tab = window.open(`/api/scans/${encodeURIComponent(latestReport.id)}/print`, '_blank', 'noopener,noreferrer');
+  if (tab) tab.opener = null;
+  byId('export-status').textContent = 'Printable report requested in a new tab. Use the browser Print command; allow the new tab if it was blocked.';
 });
 
 async function loadHistory(reset = false) {
@@ -152,9 +420,105 @@ fetch('/api/progress').then(response => {
 }).then(progress => {
   const done = progress.stages.filter(stage => stage.status === 'completed').length;
   byId('progress-count').textContent = `${done} / ${progress.stages.length} stages completed`;
+  byId('development-schedule').hidden = done === progress.stages.length;
   byId('progress').max = progress.stages.length; byId('progress').value = done;
   byId('stages').replaceChildren(...progress.stages.map(stage => {
     const item = element('li', `${stage.title}${stage.status === 'completed' ? ' · Completed' : ''}`);
     item.dataset.done = String(stage.status === 'completed'); return item;
   }));
 }).catch(() => { byId('progress-count').textContent = 'Progress could not be loaded.'; });
+
+let crawlEpoch = 0, crawlTimer, viewedCrawl, crawlPagesKey = '';
+function crawlFailure(failure) {
+  byId('crawl-error').textContent = failure.message; byId('crawl-error').hidden = false;
+}
+function renderCrawl(crawl) {
+  const wasActive = !viewedCrawl || viewedCrawl.id !== crawl.id || ['running', 'cancelling'].includes(viewedCrawl.state);
+  viewedCrawl = crawl;
+  const selectedOption = [...byId('crawl-select').options].find(option => option.value === crawl.id);
+  if (selectedOption) selectedOption.textContent = `${crawl.state} · ${crawl.seed} · ${new Date(crawl.createdAt).toLocaleString('en-GB')}`;
+  const active = ['running', 'cancelling'].includes(crawl.state);
+  byId('crawl-current').hidden = false; byId('crawl-start').disabled = active;
+  byId('crawl-cancel').hidden = !active; byId('crawl-cancel').disabled = crawl.state === 'cancelling';
+  const savedCount = crawl.pages.filter(page => page.state === 'completed').length;
+  const statusText = `Crawl ${crawl.state}. ${savedCount} page ${savedCount === 1 ? 'audit' : 'audits'} saved.`;
+  if (byId('crawl-status').textContent !== statusText) byId('crawl-status').textContent = statusText;
+  byId('crawl-target').textContent = crawl.seed;
+  byId('crawl-scope').textContent = crawl.scope;
+  byId('crawl-summary').textContent = `${crawl.pages.length} / ${crawl.maxPages} page attempts · ${crawl.pending} queued · maximum depth ${crawl.maxDepth} · ${crawl.pages.filter(page => page.state === 'failed').length} failed · stop: ${crawl.stopReason ?? 'in progress'}.`;
+  byId('crawl-limits').textContent = `${crawl.network.requests} / ${crawl.network.maxRequests} request attempts · ${crawl.network.bytes} / ${crawl.network.maxBytes} response bytes · ${crawl.limits.timeoutMs / 1000}-second overall deadline. Each page retains its own resource limits. ${crawl.partial ? 'Partial results: inspect failed pages and page-level resource exclusions.' : 'Human checks remain Not tested.'}`;
+  const skipped = crawl.skipped;
+  byId('crawl-skipped').textContent = `Skipped links: ${skipped.duplicate} duplicates, ${skipped.offOrigin} outside origin, ${skipped.unsupported} unsupported, ${skipped.depth} beyond depth. ${crawl.linkLimitReached ? 'The per-page link sample was truncated. ' : ''}${crawl.candidateLimitReached ? 'The candidate limit was reached.' : ''}`;
+  byId('crawl-failure').textContent = crawl.error ?? '';
+  const key = JSON.stringify(crawl.pages);
+  if (key !== crawlPagesKey) {
+    crawlPagesKey = key;
+    const focusedId = document.activeElement?.dataset.scanId;
+    byId('crawl-pages').replaceChildren(...crawl.pages.map(page => {
+      const row = element('li', ''); row.append(element('p', `Depth ${page.depth} · ${page.state} · ${page.url}`));
+      if (page.finalUrl && page.finalUrl !== page.url) row.append(element('p', `Final address: ${page.finalUrl}`));
+      if (page.error) row.append(element('p', page.error));
+      if (page.scanId) {
+        const open = element('button', `Open page audit: ${page.finalUrl ?? page.url}`); open.type = 'button'; open.className = 'history-link'; open.dataset.scanId = page.scanId;
+        open.addEventListener('click', async () => {
+          try {
+            const response = await fetch(`/api/scans/${encodeURIComponent(page.scanId)}`);
+            if (!response.ok) throw new Error('The saved page audit could not be loaded.');
+            showReport(await response.json()); status.textContent = 'Saved audit loaded.';
+          } catch (failure) { crawlFailure(failure); }
+        }); row.append(open);
+      }
+      return row;
+    }));
+    if (focusedId) [...byId('crawl-pages').querySelectorAll('button')].find(node => node.dataset.scanId === focusedId)?.focus({ preventScroll: true });
+  }
+  if (!active && wasActive) void loadHistory(true);
+}
+async function pollCrawl(id, epoch) {
+  clearTimeout(crawlTimer);
+  try {
+    const response = await fetch(`/api/crawls/${encodeURIComponent(id)}`);
+    if (!response.ok) throw new Error('The saved crawl could not be loaded. Reload saved crawls to retry.');
+    const crawl = await response.json();
+    if (epoch !== crawlEpoch) return;
+    renderCrawl(crawl);
+    if (['running', 'cancelling'].includes(crawl.state)) crawlTimer = setTimeout(() => void pollCrawl(id, epoch), 1000);
+  } catch (failure) {
+    if (epoch === crawlEpoch) { crawlFailure(failure); byId('crawl-status').textContent = 'Crawl status unavailable. Reload saved crawls to retry.'; }
+  }
+}
+async function loadCrawls(preferred) {
+  const epoch = ++crawlEpoch; clearTimeout(crawlTimer); byId('crawl-error').hidden = true;
+  try {
+    const response = await fetch('/api/crawls');
+    if (!response.ok) throw new Error('Saved crawls could not be loaded.');
+    const list = await response.json(); if (epoch !== crawlEpoch) return;
+    byId('crawl-select').replaceChildren(...list.items.map(item => {
+      const option = element('option', `${item.state} · ${item.seed} · ${new Date(item.createdAt).toLocaleString('en-GB')}`); option.value = item.id; return option;
+    }));
+    byId('crawl-saved').hidden = !list.items.length;
+    if (!list.items.length) { viewedCrawl = undefined; byId('crawl-current').hidden = true; byId('crawl-start').disabled = false; return; }
+    if (list.items.some(item => item.id === preferred)) byId('crawl-select').value = preferred;
+    await pollCrawl(byId('crawl-select').value, epoch);
+  } catch (failure) { if (epoch === crawlEpoch) crawlFailure(failure); }
+}
+byId('crawl-form').addEventListener('submit', async event => {
+  event.preventDefault(); byId('crawl-start').disabled = true; byId('crawl-error').hidden = true;
+  try {
+    const response = await fetch('/api/crawls', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: byId('crawl-url').value, maxPages: Number(byId('crawl-pages-limit').value), maxDepth: Number(byId('crawl-depth').value) }) });
+    const crawl = await response.json(); if (!response.ok) throw new Error(crawl.error ?? 'The crawl could not be started.');
+    await loadCrawls(crawl.id);
+  } catch (failure) { crawlFailure(failure); byId('crawl-start').disabled = false; }
+});
+byId('crawl-cancel').addEventListener('click', async () => {
+  if (!viewedCrawl) return;
+  const id = viewedCrawl.id, epoch = crawlEpoch; byId('crawl-cancel').disabled = true;
+  try {
+    const response = await fetch(`/api/crawls/${encodeURIComponent(id)}/cancel`, { method: 'POST' });
+    const body = await response.json(); if (!response.ok) throw new Error(body.error ?? 'Cancellation could not be requested.');
+    if (epoch === crawlEpoch) await pollCrawl(id, epoch);
+  } catch (failure) { if (epoch === crawlEpoch) { crawlFailure(failure); byId('crawl-cancel').disabled = false; } }
+});
+byId('crawl-select').addEventListener('change', () => { void pollCrawl(byId('crawl-select').value, ++crawlEpoch); });
+byId('crawl-reload').addEventListener('click', () => { void loadCrawls(viewedCrawl?.id); });
+void loadCrawls();

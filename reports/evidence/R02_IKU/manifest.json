@@ -1,0 +1,65 @@
+{
+  "templateSha256": "977c0cc091184b208da2a39826691aa3ac626da0d83d84e211e9e1cb657d68c7",
+  "deliverables": {
+    "SDS-09_Progress_Report_R01_IKU_EN.docx": {
+      "sha256": "2fd678460a767d15a5a6b15ed7d37118b134b4b42f40ee7c19d793d02e5ed0af",
+      "scope": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "pages": 4
+    },
+    "SDS-09_Progress_Report_R01_IKU_EN.pdf": {
+      "sha256": "5fcd0c3b54e6f4b183931c9945e03da7899cf8adc8dda16286f810ed2097763a",
+      "scope": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "pages": 4
+    },
+    "SDS-09_Progress_Report_R02_IKU_EN.docx": {
+      "sha256": "8c6587f560f64cb332a767b7ef68565279e0478d62f369f06f7e01062b6755bc",
+      "scope": [
+        10,
+        11,
+        12
+      ],
+      "pages": 4
+    },
+    "SDS-09_Progress_Report_R02_IKU_EN.pdf": {
+      "sha256": "dfeb0cb78857930793dd7fd42a01598f6c429a202d0520f9bbf900c0fe7cda30",
+      "scope": [
+        10,
+        11,
+        12
+      ],
+      "pages": 4
+    }
+  },
+  "verification": {
+    "historicalReportTestCounts": {
+      "R01": 33,
+      "R02": 51
+    },
+    "currentReleaseTests": 56,
+    "controlledDemoPassed": true,
+    "existingDeliveryArchiveVerified": true,
+    "manualAccessibilityChecksPerformed": false,
+    "allReportPagesVisuallyReviewed": true,
+    "referenceAndPreserveOnlyPartsUnchanged": true
+  }
+}

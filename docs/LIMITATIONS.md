@@ -1,0 +1,14 @@
+# Limitations and unresolved validation
+
+- Automated results describe selected WCAG 2.1 A/AA checks in the captured rendering. Zero violations does not establish conformance, certification or legal compliance. Incomplete checks remain review items.
+- Public URL mode excludes author scripts, frames, workers, authenticated states and dynamic interaction. Blocked resources can affect layout and findings; partial flags and scope must accompany interpretation.
+- Contrast samples omit or defer complex composition, excluded text and exceptions. Image context does not determine meaning or a computed accessible name. Keyboard samples do not activate controls, test all exits or establish actual indicator visibility.
+- Real human keyboard usability and NVDA/VoiceOver sessions have not been performed. Every demonstration checklist remains Not tested. Reviewer identity, observations and referenced evidence are user assertions, not independently verified facts.
+- Remediation applies only the supported existing root language declaration's format. Semantics, labels, colors and missing meaning are not generated as safe automatic fixes. Copies are sanitized rendered DOM, not authored source or complete website archives. Offline baseline counts are distinct from live-page counts.
+- Crawling is bounded static exact-origin link discovery, not a complete site inventory. Query variants can consume attempts. Interrupted queues do not resume. Use one application instance per database.
+- Notes keep the latest saved record; unsaved drafts do not survive browser reload. The latest 20 copies/jobs are listed without deleting older records. Exports include up to 20 copies and disclose omissions; outputs above 16 MiB fail rather than truncate.
+- The verified environment is Windows, Node 24.12+ and the locked Chromium/Playwright combination. Node SQLite remains experimental. Non-Windows installation, accessible PDF tagging and assistive technology behavior of printed files are not certified.
+- A cold browser download was interrupted after slow progress. Successful fresh application installation reused explicitly recorded npm/browser downloads. Fresh application folders and node_modules were built from the lockfile; a successful cold-browser download is not claimed.
+- Roles in team.json are proposed responsibilities. No named contribution or measured peer performance is inferred from generated code. R01 preserves its original stage 1-9 coverage; the technical course report does not add a sequential progress-report or peer-score entry.
+
+Further validation should prioritize real assistive technology sessions, authenticated/dynamic page requirements, cross-platform setup and independently observed team contributions. Any broader deployment or automatic correction family needs separate requirements and tests.

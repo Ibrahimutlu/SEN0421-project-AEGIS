@@ -1,0 +1,62 @@
+{
+  "reportId": "R01",
+  "stageCoverage": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "releaseSnapshot": "0.6.0",
+  "revision": "First-report identity and assessment only; prior running means removed.",
+  "sourceSnapshot": "reports/archive/before-first-report-reset/SDS-09_Progress_Report_R02",
+  "assessment": {
+    "reportCount": 1,
+    "simulated": true,
+    "scoresPreserved": true,
+    "minimum": 8,
+    "maximum": 10,
+    "total": 54,
+    "meanColumn": false
+  },
+  "currentRegressionValidation": {
+    "passed": 38,
+    "failed": 0
+  },
+  "sourceReleaseVerification": {
+    "passed": 33,
+    "failed": 0,
+    "browserWorkflows": "previously passed"
+  },
+  "pages": 5,
+  "allPagesVisuallyReviewed": true,
+  "dateMetadata": "absent",
+  "applicationAndProductionDataHashes": "unchanged",
+  "files": {
+    "assessment-ledger.json": "9eb998e8f290d57bf4cf6979113fe8c3e3d2ab5ade29c75b68460004ccd06417",
+    "desktop.png": "7414e43b675beda3e00a3e9439ed43158d486cfbc79073f6c19d6c7582be7c23",
+    "mobile.png": "c4c04640cbee993c84d696142906e31e140c077831496a3801aaa17ef8c9e1ad",
+    "progress.json": "2ad22b7f3570710cb5ed5fdee5a67a06e16fcd9967e164ca9498b75442cc3321",
+    "revision-verification.txt": "db027e3bcdc9f2b3ff3cc0c88c9584e5bef18ee3b472f45f43fa077fd57eb3f0",
+    "stage9-mechanical-desktop.png": "60abbd64b416721e75f8a7be527f74da9f3cafc3bec591199c3f70e5083250ca",
+    "stage9-mechanical-mobile.png": "f8b7674d6a1369bd64c930c572a1cbf2491e2856baa77ce180ed6d37e164ca45",
+    "stage9-semantic-desktop.png": "0d05d635dad83a00ad53bf106e892c66e029075e8292b1734e2017665f281f6a",
+    "stage9-semantic-mobile.png": "f63a52b88bdf37587cce9c25a6329ccebdac2792e732c4dec1e7262e544894cd",
+    "ui-verification.txt": "952f7cab3b1606436ee25ee6c52b6cc8c379b021f1325ff7e3af5bb00c2ccbc2",
+    "verification.txt": "c7dbbc4efd435629651b781a597371fb5874e733e8bc1ece4c20999f4bc4c7e5",
+    "SDS-09_Progress_Report_R01.md": "34979d5e59c9258427183dde694fe9a648d1f46b0e544d9a314089fdabea6408",
+    "SDS-09_Progress_Report_R01.docx": "4c7573a5b7aa394b9de1fb135d3b27c6abbaa0c3f87e43f4e5e5b7291b85555f",
+    "SDS-09_Progress_Report_R01.pdf": "5aecb33127ed1c4b79bea8bd7553040288c117e7e4d0fd8dd7f929e9ad91406b",
+    "heading-edit-verification.txt": "844dd9b93519016e1b146961e1104811a172647753156b6c7a2962c11552d723"
+  },
+  "headingRevision": {
+    "heading": "5 Illustrative peer assessment",
+    "scores": "unchanged",
+    "pages1Through4": "pixel-identical",
+    "allPagesVisuallyReviewed": true
+  }
+}

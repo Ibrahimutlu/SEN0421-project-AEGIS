@@ -3,8 +3,8 @@
   "timezone": "Europe/Istanbul",
   "dailyTime": "10:00",
   "startedOn": "2026-10-17",
-  "lastCompletedOn": "2026-10-18",
-  "nextStage": 7,
+  "lastCompletedOn": "2026-10-27",
+  "nextStage": null,
   "automationId": "sds-09-g-nl-k-proje-geli-tirme",
   "stages": [
     {
@@ -46,45 +46,85 @@
     {
       "id": 7,
       "title": "Keyboard behavior",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-19"
     },
     {
       "id": 8,
       "title": "Human verification",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-20"
     },
     {
       "id": 9,
       "title": "Remediation suggestions",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-21"
     },
     {
       "id": 10,
       "title": "Local automatic remediation",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-22"
     },
     {
       "id": 11,
       "title": "Limited site crawling",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-23"
     },
     {
       "id": 12,
       "title": "Report export",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-24"
     },
     {
       "id": 13,
       "title": "Regression and packaging",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-26"
     },
     {
       "id": 14,
       "title": "Course delivery package",
-      "status": "pending"
+      "status": "completed",
+      "completedOn": "2026-10-27"
     }
   ],
   "language": "en",
   "teamLeader": "2200005270",
-  "latestReport": "R01"
+  "latestReport": "R03",
+  "reportHistory": [
+    {
+      "reportId": "R01",
+      "stageCoverage": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "reportId": "R02",
+      "stageCoverage": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "reportId": "R03",
+      "stageCoverage": [
+        13,
+        14
+      ]
+    }
+  ],
+  "automationStatus": "stopped"
 }

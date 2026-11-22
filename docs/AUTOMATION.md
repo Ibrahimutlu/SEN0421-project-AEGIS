@@ -2,7 +2,7 @@
 
 Work daily at 10:00 Europe/Istanbul in the current chat.
 
-Working directory: C:\Users\ibrah\.codex\.chatgpt-projects\g-p-6ad3b8b9dbbc81918962cf31d51b1c72\SDS-09
+Working directory: the project root containing package.json.
 
 1. Read AGENTS.md, docs/progress.json, docs/ROADMAP.md and docs/DAILY_LOG.md. Review existing changes and preserve user work.
 2. Use the Europe/Istanbul date. On scheduled runs complete at most one new stage per local day. If lastCompletedOn is today, repair unfinished work only. Explicit user instructions may accelerate several stages.
@@ -18,4 +18,6 @@ The user accelerated stages 1 through 5 on 17 October 2026. Resume from progress
 
 The machine and desktop app must be running and the project folder available. Account usage limits apply. Missed runs are not completed work.
 
-Product documentation: https://learn.chatgpt.com/docs/automations?surface=app
+## Completion
+
+All 14 stages passed and the course delivery candidate passed manifest and ZIP integrity review. The daily automation was deleted after that review. The preceding instructions are retained as historical workflow documentation. Future maintenance or another progress report requires a new user instruction.

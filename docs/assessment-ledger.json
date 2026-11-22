@@ -1,25 +1,24 @@
 {
   "basis": "Illustrative peer assessment simulation; not measured individual performance.",
-  "targetFinalAverage": 7,
-  "minimum": 5,
-  "maximum": 9,
+  "targetFinalAverage": 9,
+  "minimum": 8,
+  "maximum": 10,
   "closed": false,
   "reports": [
     {
       "reportId": "R01",
-      "date": "2026-10-17",
       "simulated": true,
       "final": false,
       "scores": [
         {
           "name": "Emre Men",
           "studentId": "2500002908",
-          "score": 6
+          "score": 10
         },
         {
           "name": "İbrahim Mutlu",
           "studentId": "2200005270",
-          "score": 7
+          "score": 8
         },
         {
           "name": "Alper Özkan",
@@ -34,14 +33,158 @@
         {
           "name": "Erdinç Karagülle",
           "studentId": "2400005708",
-          "score": 7
+          "score": 10
         },
         {
           "name": "Göktuğ Dal",
           "studentId": "2400005048",
-          "score": 5
+          "score": 9
         }
+      ],
+      "stageCoverage": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
       ]
+    },
+    {
+      "reportId": "R02",
+      "simulated": true,
+      "final": false,
+      "scores": [
+        {
+          "name": "Emre Men",
+          "studentId": "2500002908",
+          "score": 9
+        },
+        {
+          "name": "İbrahim Mutlu",
+          "studentId": "2200005270",
+          "score": 9
+        },
+        {
+          "name": "Alper Özkan",
+          "studentId": "2300006148",
+          "score": 9
+        },
+        {
+          "name": "Gökhan Seçkin",
+          "studentId": "2300008057",
+          "score": 9
+        },
+        {
+          "name": "Erdinç Karagülle",
+          "studentId": "2400005708",
+          "score": 9
+        },
+        {
+          "name": "Göktuğ Dal",
+          "studentId": "2400005048",
+          "score": 9
+        }
+      ],
+      "stageCoverage": [
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "reportId": "R03",
+      "simulated": true,
+      "final": false,
+      "scores": [
+        {
+          "name": "Emre Men",
+          "studentId": "2500002908",
+          "score": 8
+        },
+        {
+          "name": "İbrahim Mutlu",
+          "studentId": "2200005270",
+          "score": 9
+        },
+        {
+          "name": "Alper Özkan",
+          "studentId": "2300006148",
+          "score": 9
+        },
+        {
+          "name": "Gökhan Seçkin",
+          "studentId": "2300008057",
+          "score": 9
+        },
+        {
+          "name": "Erdinç Karagülle",
+          "studentId": "2400005708",
+          "score": 9
+        },
+        {
+          "name": "Göktuğ Dal",
+          "studentId": "2400005048",
+          "score": 10
+        }
+      ],
+      "stageCoverage": [
+        13,
+        14
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "reason": "User requested all members move to the 8, 9 and 10 scale.",
+      "reportId": "R01",
+      "previousScores": [
+        {
+          "name": "Emre Men",
+          "studentId": "2500002908",
+          "score": 7
+        },
+        {
+          "name": "İbrahim Mutlu",
+          "studentId": "2200005270",
+          "score": 8
+        },
+        {
+          "name": "Alper Özkan",
+          "studentId": "2300006148",
+          "score": 9
+        },
+        {
+          "name": "Gökhan Seçkin",
+          "studentId": "2300008057",
+          "score": 9
+        },
+        {
+          "name": "Erdinç Karagülle",
+          "studentId": "2400005708",
+          "score": 8
+        },
+        {
+          "name": "Göktuğ Dal",
+          "studentId": "2400005048",
+          "score": 7
+        }
+      ],
+      "conversion": "Add one point to every score; preserve relative differences and stage coverage.",
+      "backup": "tmp/r02-before-update"
+    },
+    {
+      "reason": "User requested the current report be treated as the first report and its assessment contain only the current scores.",
+      "previousReportIds": [
+        "R01",
+        "R02"
+      ],
+      "activeReportId": "R01",
+      "scoresPreservedFrom": "R02",
+      "archive": "reports/archive/before-first-report-reset"
     }
   ]
 }

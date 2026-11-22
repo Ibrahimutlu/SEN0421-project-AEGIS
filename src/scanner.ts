@@ -1,10 +1,12 @@
 import { chromium, type Page } from 'playwright';
 import axe from 'axe-core';
-import { randomUUID } from 'node:crypto';
+import { randomUUID, createHash } from 'node:crypto';
 import { collectContrast } from './contrast.js';
 import { criteriaForTags } from './standards.js';
 import { collectImageContext, guidanceForRule } from './semantic-guidance.js';
-import { defaultBudget, fetchPublic, parseTarget, ScanError, type FetchResponse, type Resolver, type Transport } from './network.js';
+import { probeKeyboard, type KeyboardMode } from './keyboard.js';
+import { collectRemediation } from './remediation.js';
+import { defaultBudget, fetchPublic, parseTarget, ScanError, type FetchResponse, type Resolver, type Transport, type NetworkBudget } from './network.js';
 
 declare global {
   interface Window { axe: typeof axe; }
@@ -12,7 +14,7 @@ declare global {
 
 export const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-export async function auditPage(page: Page, target: string) {
+export async function auditPage(page: Page, target: string, keyboardMode: KeyboardMode = 'current-page', options: { captureSnapshot?: boolean } = {}) {
   await page.evaluate(axe.source);
   const results = await page.evaluate(async (tags) => {
     return window.axe.run(document, { runOnly: { type: 'tag', values: tags } });
@@ -26,6 +28,17 @@ export async function auditPage(page: Page, target: string) {
       checks: [...node.any, ...node.all, ...node.none].map(check => ({ id: check.id, message: check.message, data: check.data }))
     }))
   }));
+  const violations = simplify(results.violations), incomplete = simplify(results.incomplete);
+  const contrast = await collectContrast(page);
+  const remediation = await collectRemediation(page, violations, incomplete, contrast);
+  const html = options.captureSnapshot === false ? null : await page.content();
+  const sourceSnapshot = {
+    available: html !== null && Buffer.byteLength(html, 'utf8') <= 2 * 1024 * 1024,
+    html: html !== null && Buffer.byteLength(html, 'utf8') <= 2 * 1024 * 1024 ? html : null,
+    sha256: html !== null && Buffer.byteLength(html, 'utf8') <= 2 * 1024 * 1024 ? createHash('sha256').update(html).digest('hex') : null,
+    format: 'rendered-dom', maxBytes: 2 * 1024 * 1024,
+    scope: options.captureSnapshot === false ? 'HTML is retained in its separate local-copy workspace.' : 'Captured rendered HTML before keyboard probing; not the authored source file. Local remediation requires an offline static baseline.'
+  };
   return {
     id: randomUUID(), createdAt: new Date().toISOString(), target,
     standard: 'WCAG 2.1', level: 'AA', engine: { name: 'axe-core', version: axe.version },
@@ -35,10 +48,11 @@ export async function auditPage(page: Page, target: string) {
       affectedNodes: results.violations.reduce((count, item) => count + item.nodes.length, 0),
       passedRules: results.passes.length, needsReview: results.incomplete.length
     },
-    violations: simplify(results.violations), incomplete: simplify(results.incomplete),
+    violations, incomplete,
     semanticGuidanceVersion: 1,
     imageReview: await collectImageContext(page),
-    contrast: await collectContrast(page),
+    contrast, remediation, sourceSnapshot,
+    keyboardReview: await probeKeyboard(page, keyboardMode),
     manualChecks: [
       'Keyboard access to all functions and logical focus order',
       'Screen reader meaning, states and error announcements',
@@ -55,7 +69,7 @@ export async function auditHtml(html: string, target = 'local-fixture') {
     const page = await context.newPage();
     page.setDefaultTimeout(20_000);
     await page.setContent(html, { waitUntil: 'load', timeout: 15_000 });
-    return await auditPage(page, target);
+    return await auditPage(page, target, 'controlled-fixture');
   } finally {
     await browser.close();
   }
@@ -64,15 +78,19 @@ export async function auditHtml(html: string, target = 'local-fixture') {
 export type AuditReport = Awaited<ReturnType<typeof auditPage>>;
 export type UrlReport = AuditReport & {
   renderingMode: string; finalUrl: string;
+  discovery?: { links: (string | null)[]; total: number; truncated: boolean };
   network: { requests: number; bytes: number; blocked: { url: string; reason: string }[]; partial: boolean };
 };
 
-export async function auditUrl(input: string, options: { timeoutMs?: number; signal?: AbortSignal; resolver?: Resolver; transport?: Transport } = {}): Promise<UrlReport> {
+export async function auditUrl(input: string, options: {
+  timeoutMs?: number; signal?: AbortSignal; resolver?: Resolver; transport?: Transport;
+  totalBudget?: NetworkBudget; documentOrigin?: string; collectLinks?: boolean; onDocument?: (url: string) => void;
+} = {}): Promise<UrlReport> {
   const target = parseTarget(input).href;
   const signal = AbortSignal.any([AbortSignal.timeout(options.timeoutMs ?? 30_000), ...(options.signal ? [options.signal] : [])]);
   const budget = defaultBudget();
-  const networkOptions = { signal, budget, resolver: options.resolver, transport: options.transport };
-  const first = await fetchPublic(target, networkOptions).catch(error => {
+  const networkOptions = { signal, budget, resolver: options.resolver, transport: options.transport, totalBudget: options.totalBudget };
+  const first = await fetchPublic(target, { ...networkOptions, allowedOrigin: options.documentOrigin }).catch(error => {
     if (signal.aborted) throw new ScanError('The scan exceeded its time limit or was cancelled.', 504);
     if (error instanceof ScanError) throw error;
     throw new ScanError('The target could not be reached or its certificate could not be verified.', 422);
@@ -81,6 +99,7 @@ export async function auditUrl(input: string, options: { timeoutMs?: number; sig
   if (!/text\/html|application\/xhtml\+xml/i.test(first.headers['content-type'] ?? '')) {
     throw new ScanError('The target must return an HTML page.', 422);
   }
+  options.onDocument?.(first.finalUrl);
   const browser = await chromium.launch({ headless: true });
   const abort = () => { void browser.close(); };
   signal.addEventListener('abort', abort, { once: true });
@@ -106,6 +125,7 @@ export async function auditUrl(input: string, options: { timeoutMs?: number; sig
           initial = false;
           response = first;
         } else {
+          if (options.documentOrigin && request.isNavigationRequest()) throw new ScanError('Automatic document navigation is excluded from crawling.');
           response = await fetchPublic(request.url(), networkOptions);
         }
         const encoding = response.headers['content-encoding'];
@@ -120,10 +140,19 @@ export async function auditUrl(input: string, options: { timeoutMs?: number; sig
     });
     await page.goto(first.finalUrl, { waitUntil: 'load', timeout: 15_000 });
     if (blocked.some(item => item.url === first.finalUrl)) throw new ScanError('The main document could not be rendered.', 422);
-    const report = await auditPage(page, target);
+    if (options.documentOrigin && page.url() !== first.finalUrl) throw new ScanError('The document navigated away before its audit.', 422);
+    const discovery = options.collectLinks ? await page.evaluate(() => {
+      const nodes = document.querySelectorAll('a[href],area[href]');
+      return { total: nodes.length, truncated: nodes.length > 200,
+        links: [...nodes].slice(0, 200).map(node => {
+          const href = node.getAttribute('href') ?? '';
+          return href.length <= 2048 && !node.hasAttribute('download') ? href : null;
+        }) };
+    }) : undefined;
+    const report = await auditPage(page, target, 'static-page');
     signal.throwIfAborted();
     return { ...report, renderingMode: 'Static HTML and CSS; site JavaScript, frames and authenticated states are excluded.',
-      finalUrl: page.url(), network: { requests: budget.requests, bytes: budget.bytes, blocked, partial: blocked.length > 0 } };
+      finalUrl: page.url(), ...(discovery ? { discovery } : {}), network: { requests: budget.requests, bytes: budget.bytes, blocked, partial: blocked.length > 0 } };
   } catch (error) {
     if (signal.aborted) throw new ScanError('The scan exceeded its time limit or was cancelled.', 504);
     if (error instanceof ScanError) throw error;

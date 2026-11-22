@@ -1,0 +1,64 @@
+
+> sds-09-accessibility-platform@0.7.0 verify
+> npm run check && npm test
+
+
+> sds-09-accessibility-platform@0.7.0 check
+> tsc --noEmit
+
+
+> sds-09-accessibility-platform@0.7.0 test
+> tsx --test tests/*.test.ts
+
+(node:20936) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ saved reports survive a database and API restart with pagination and missing IDs (1735.124ms)
+✔ one scan runs at a time and the scan slot is released after completion (1929.3611ms)
+✔ future database schema versions are refused without overwriting data (71.3302ms)
+✔ simulated scores remain 8 to 10 with a fixed team mean of 9 and equal final averages (8.174ms)
+✔ the revised R01 ledger preserves its mean and can settle at any later report (1.6328ms)
+✔ WCAG luminance and exact size boundaries use unrounded values (1.5258ms)
+✔ contrast evidence distinguishes normal, large, disabled and uncertain text (1374.6389ms)
+(node:30100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ human review starts untested and completed records require explicit observations and confirmation (2.5295ms)
+✔ schema 1 audits migrate unchanged and all review states survive independent stores and restart (305.3578ms)
+✔ review API preserves audit evidence, rejects invalid or stale writes and isolates each audit (1774.2757ms)
+✔ a failed review migration closes the database and preserves existing tables and version (136.3887ms)
+✔ observed traversal exposes positive tabindex, missing style evidence and a controlled Tab trap (1553.9584ms)
+✔ a single tab stop reaches the document boundary without being called a trap (1121.8906ms)
+✔ probe restores focus, scroll and body attributes and discloses step or time limits (929.1168ms)
+✔ candidate truncation and invisible focused controls remain review evidence (547.9774ms)
+✔ intercepted preparation keys leave an incomplete sample and remove temporary markers (542.868ms)
+(node:2296) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ local-copy selection rejects semantic, arbitrary, missing, corrupt and cancelled inputs (1383.2693ms)
+✔ schema 2 history and human notes survive copy creation, undo, rescan, competing writes and restart (2654.4658ms)
+✔ offline copies suppress active content and external requests and use a fresh consistent policy (1394.3245ms)
+✔ stale language context and oversized captured HTML cannot be used as local corrections (900.0522ms)
+✔ failed schema 3 migration preserves prior data and closes its transaction (81.7801ms)
+✔ private, loopback, reserved, mapped and unusual IP forms are blocked (15.1178ms)
+✔ mixed DNS responses and redirects into internal networks are rejected (1.6823ms)
+✔ validated addresses are pinned and rebound DNS answers are rejected on the next hop (0.8338ms)
+✔ redirect, request and byte budgets are enforced (17.5638ms)
+✔ the transport connects to the pinned socket address and preserves the Host header (33.5725ms)
+✔ aborted requests stop before invoking the transport (0.4471ms)
+✔ five known defect categories have contextual diffs without invented meanings or applied fixes (2628.9796ms)
+✔ mechanical candidates preserve declared content and the read-only audit leaves the document unchanged (1281.9216ms)
+✔ ambiguous, oversized, nested and unsupported targets fail closed and preview limits are explicit (557.02ms)
+✔ uncertain or incomplete contrast never receives a calculated passing color (479.6914ms)
+✔ opening-tag diffs preserve quoted markup and reserve distinct label IDs without changing live HTML (391.2276ms)
+✔ known issues are detected and the corrected fixture has no automatic violations (2596.5241ms)
+✔ static URL scan intercepts private subresources and excludes page scripts (977.3124ms)
+✔ a scan deadline interrupts DNS resolution (53.3734ms)
+✔ name, label, role and state defects receive distinct explanations and retain rule evidence (1493.2981ms)
+✔ empty, missing, existing and linked image alternatives all remain human decisions (1185.5647ms)
+✔ image context preserves declared ARIA text, excludes hidden elements and discloses the review cap (976.7466ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8263.5074

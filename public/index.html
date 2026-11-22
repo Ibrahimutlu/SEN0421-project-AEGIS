@@ -11,7 +11,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header><a class="brand" href="/">SDS<span>09</span></a><span>Accessibility audit</span><span class="local">Local workspace</span></header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <p class="eyebrow">SEN0421 / PROJECT SDS-09</p>
     <h1>Accessibility audit</h1>
     <p class="intro">Audit a public web page against automated WCAG 2.1 A and AA rules. Review affected elements, contrast evidence and checks that need human judgment.</p>
@@ -26,6 +26,8 @@
             <option value="accessible">Corrected example</option>
             <option value="contrast">Contrast test cases</option>
             <option value="semantics">Accessible names and ARIA examples</option>
+            <option value="keyboard">Keyboard behavior examples</option>
+            <option value="remediation">Remediation preview examples</option>
             <option value="url">Public web address</option>
           </select>
           <div id="url-field" hidden>
@@ -37,9 +39,26 @@
         </form>
         <p id="status" role="status" aria-live="polite">No audit has started.</p>
         <p id="error" role="alert" hidden></p>
+        <details id="crawl-workspace"><summary>Limited site crawl</summary>
+          <p class="hint" id="crawl-help">Follow static HTML links within the seed's exact origin. The seed is depth 0. Up to 10 page attempts and depth 2; scripts, forms and frames are excluded. This sample does not establish whole-site conformance.</p>
+          <form id="crawl-form">
+            <label for="crawl-url">Crawl seed address</label><input id="crawl-url" type="url" required maxlength="2048" placeholder="https://example.com" aria-describedby="crawl-help">
+            <div class="filters"><div><label for="crawl-pages-limit">Maximum page attempts</label><input id="crawl-pages-limit" type="number" min="1" max="10" step="1" value="5" required></div>
+            <div><label for="crawl-depth">Maximum link depth</label><select id="crawl-depth"><option value="0">0 — seed only</option><option value="1" selected>1 — direct links</option><option value="2">2 — two link levels</option></select></div></div>
+            <button id="crawl-start" type="submit">Start site crawl</button>
+          </form>
+          <p id="crawl-error" role="alert" hidden></p><p id="crawl-status" role="status">No crawl selected.</p>
+          <button id="crawl-cancel" type="button" class="secondary" hidden>Cancel site crawl</button>
+          <button id="crawl-reload" type="button" class="secondary">Reload saved crawls</button>
+          <div id="crawl-saved" hidden><label for="crawl-select">Saved site crawl</label><select id="crawl-select"></select></div>
+          <section id="crawl-current" aria-labelledby="crawl-title" hidden><h3 id="crawl-title">Crawl results</h3>
+            <p id="crawl-target" class="target"></p><p id="crawl-scope" class="hint"></p><p id="crawl-summary"></p><p id="crawl-limits" class="hint"></p><p id="crawl-skipped" class="hint"></p><p id="crawl-failure"></p>
+            <ul id="crawl-pages"></ul>
+          </section>
+        </details>
         <section id="results" aria-labelledby="result-title" hidden>
           <h3 id="result-title">Audit results</h3>
-          <p id="target" class="target"></p><p id="summary"></p><p id="coverage" class="hint"></p>
+          <p id="target" class="target"></p><p id="summary"></p><p id="coverage" class="hint"></p><p id="remediation-info" class="hint"></p>
           <div class="filters">
             <div><label for="kind">Finding type</label><select id="kind"><option value="all">All findings</option><option value="violation">Violations</option><option value="incomplete">Needs review</option></select></div>
             <div><label for="impact">Impact</label><select id="impact"><option value="all">All impacts</option><option value="critical">Critical</option><option value="serious">Serious</option><option value="moderate">Moderate</option><option value="minor">Minor</option><option value="unknown">Unspecified</option></select></div>
@@ -47,15 +66,60 @@
             <div><label for="element">Element or selector</label><input id="element" type="search" placeholder="e.g. button or #name"></div>
           </div>
           <p id="filtered-count" role="status"></p><div id="findings"></div>
+          <details id="local-copy-details"><summary>Local remediation workspace</summary>
+            <p id="copy-info" class="hint"></p>
+            <button id="copy-create" type="button" disabled>Create local copy</button>
+            <p id="copy-error" role="alert" hidden></p><p id="copy-status" role="status"></p>
+            <button id="copy-reload" type="button" class="secondary">Reload saved copies</button>
+            <div id="copy-saved" hidden><label for="copy-select">Saved local copy</label><select id="copy-select"></select></div>
+            <section id="copy-current" aria-labelledby="copy-title" hidden>
+              <h4 id="copy-title">Local copy</h4><p id="copy-scope" class="hint"></p><p id="copy-comparison"></p><p id="copy-current-audit"></p>
+              <p id="copy-hashes" class="hint"></p>
+              <p class="hint">Change from the offline baseline to the applied copy:</p><pre id="copy-diff"></pre>
+              <button id="copy-undo" type="button" class="secondary">Undo local change</button>
+              <button id="copy-rescan" type="button">Rescan local copy</button>
+              <p><a id="copy-html" href="#">Download local HTML</a> · <a id="copy-patch" href="#">Download local patch</a></p>
+            </section>
+          </details>
           <details id="contrast-details"><summary>Contrast evidence</summary><p class="hint">WCAG 1.4.3 uses 4.5:1 for normal text and 3:1 for large text. Complex backgrounds and visual effects require manual review. Samples are evidence, not a full-page contrast certification.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Contrast sample table"><table><caption>Visible text samples</caption><thead><tr><th scope="col">Text and selector</th><th scope="col">Colors</th><th scope="col">Ratio / required</th><th scope="col">Result</th></tr></thead><tbody id="contrast-body"></tbody></table></div><p id="contrast-limit" class="hint"></p></details>
           <details id="image-review-details"><summary>Image alternatives needing context review</summary><p id="image-review-info" class="hint"></p><div id="image-review-items"></div><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">W3C image alternative decision tree</a></details>
-          <button type="button" id="download" class="secondary">Download JSON report</button>
-          <h3>Manual verification</h3><ul id="manual"></ul>
+          <details id="keyboard-details"><summary>Keyboard behavior evidence</summary><p id="keyboard-info" class="hint"></p><ul id="keyboard-limitations" class="hint"></ul><div id="keyboard-concerns"></div><div class="table-scroll" tabindex="0" role="region" aria-label="Keyboard traversal table"><table><caption>Observed Tab and Shift+Tab steps</caption><thead><tr><th scope="col">Direction and step</th><th scope="col">Focused element</th><th scope="col">Focus indicator evidence</th></tr></thead><tbody id="keyboard-steps"></tbody></table></div><p id="keyboard-stops" class="hint"></p><p id="keyboard-links"></p></details>
+          <section id="audit-export" aria-labelledby="export-title"><h3 id="export-title">Export this audit</h3>
+            <p class="hint">Include all findings, current saved human records and up to 20 recent local-copy comparisons. Unsaved edits are excluded. JSON retains full supporting evidence; HTML summarizes it for reading and printing.</p>
+            <button type="button" id="download" class="secondary" disabled>Download JSON report</button>
+            <button type="button" id="download-html" class="secondary" disabled>Download HTML report</button>
+            <button type="button" id="print-report" class="secondary" disabled>Open printable report</button>
+            <p id="export-status" role="status"></p><p id="export-error" role="alert" hidden></p>
+          </section>
+          <details id="human-review-details"><summary>Human verification checklist</summary>
+            <p class="hint">Record checks you perform on the page. Automated findings do not complete this checklist. Pass and Fail describe only the environment and states you document.</p>
+            <ul id="manual" class="hint"></ul>
+            <p id="review-summary" role="status">Loading checklist...</p>
+            <p id="review-error" role="alert" hidden></p>
+            <form id="review-form" hidden><fieldset id="review-fields"><legend>Record a check</legend>
+              <label for="review-check">Check to record</label><select id="review-check"></select>
+              <h4 id="review-check-title"></h4><p id="review-instruction"></p><p id="review-criteria"></p>
+              <label for="review-result">Result</label><select id="review-result"><option value="not-tested">Not tested</option><option value="pass">Pass</option><option value="fail">Fail</option></select>
+              <p id="review-requirements" class="hint">Pass or Fail requires every field below and confirmation that you performed the check. Include page states and actual observations. Leave unperformed or inapplicable checks as Not tested and explain why in notes.</p>
+              <label for="review-reviewer">Reviewer</label><input id="review-reviewer" maxlength="120" autocomplete="off" aria-describedby="review-requirements">
+              <label for="review-environment">Test environment</label><input id="review-environment" maxlength="400" aria-describedby="review-requirements review-environment-help">
+              <p id="review-environment-help" class="hint">Include the operating system and browser versions. For screen reader checks, include the reader, version and navigation mode.</p>
+              <label for="review-notes">Observation notes</label><textarea id="review-notes" rows="4" maxlength="1200" aria-describedby="review-requirements"></textarea>
+              <label for="review-evidence">Evidence or reference</label><textarea id="review-evidence" rows="3" maxlength="1200" aria-describedby="review-evidence-help"></textarea>
+              <p id="review-evidence-help" class="hint">Describe reproducible steps, actual announcements or a local evidence reference. References are saved as text; files are not uploaded or verified.</p>
+              <label class="review-confirm" for="review-performed"><input id="review-performed" type="checkbox">I performed this check in the environment above.</label>
+              <p id="review-record-info" class="hint"></p>
+              <button id="review-save" type="submit">Save check</button>
+            </fieldset></form>
+            <button id="review-reload" type="button" class="secondary">Discard edits and reload checklist</button>
+            <p id="review-status" role="status"></p>
+            <p class="hint">Exports include saved checklist records. Save edits before exporting.</p>
+          </details>
         </section>
       </section>
       <aside>
         <section aria-labelledby="history-title"><div class="section-label">02 / HISTORY</div><h2 id="history-title">Saved audits</h2><p id="history-status" role="status">Loading history...</p><ol id="history" class="history"></ol><button id="load-history" type="button" class="secondary" hidden>Load more audits</button></section>
-        <section aria-labelledby="progress-title" class="progress-section"><div class="section-label">03 / PROGRESS</div><h2 id="progress-title">Project stages</h2><p class="schedule">Daily at <strong>10:00</strong><br><span>Europe/Istanbul</span></p><p id="progress-count" role="status">Loading stages...</p><progress id="progress" max="14" value="0" aria-label="Completed stages"></progress><ol id="stages"></ol></section>
+        <section aria-labelledby="progress-title" class="progress-section"><div class="section-label">03 / PROGRESS</div><h2 id="progress-title">Project stages</h2><p id="development-schedule" class="schedule">Daily at <strong>10:00</strong><br><span>Europe/Istanbul</span></p><p id="progress-count" role="status">Loading stages...</p><progress id="progress" max="14" value="0" aria-label="Completed stages"></progress><ol id="stages"></ol></section>
       </aside>
     </div>
     <footer>An automated audit does not establish full WCAG conformance. Keyboard and screen reader checks require separate verification.</footer>

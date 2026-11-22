@@ -1,19 +1,26 @@
 {
   "name": "sds-09-accessibility-platform",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24.12.0"
   },
   "scripts": {
+    "preinstall": "node scripts/check-runtime.mjs",
+    "prestart": "node scripts/check-runtime.mjs",
+    "presetup": "node scripts/check-runtime.mjs",
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "check": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test --test-concurrency=4 tests/*.test.ts",
     "verify": "npm run check && npm test",
     "demo": "tsx scripts/demo.ts",
+    "demo:delivery": "tsx scripts/demo-delivery.ts",
     "test:ui": "tsx scripts/verify-ui.ts",
+    "test:regression": "tsx scripts/verify-regression.ts",
+    "release:package": "node scripts/package-release.mjs",
+    "release:verify": "node scripts/verify-install.mjs",
     "setup": "playwright install chromium",
     "progress": "node scripts/progress.mjs"
   },

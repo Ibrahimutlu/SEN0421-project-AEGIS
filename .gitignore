@@ -5,3 +5,5 @@ tmp/
 .env
 *.log
 *.tsbuildinfo
+output/
+delivery/

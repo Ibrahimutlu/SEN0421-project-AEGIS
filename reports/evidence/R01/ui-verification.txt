@@ -1,0 +1,1 @@
+UI passed: six fixture audits, scoped remediation diffs/decision classes/safe text/history/export/legacy fallback, human review validation/drafts/conflicts/reload/unavailable states, keyboard evidence, semantic guidance, image context, filters, contrast, private URL rejection, keyboard entry and desktop/mobile accessibility checks. No human or screen reader results were asserted.

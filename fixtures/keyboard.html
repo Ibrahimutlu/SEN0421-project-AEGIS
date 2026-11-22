@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Keyboard behavior examples</title>
+<style>body{color:#172a36;background:#fff}button,a{margin:12px;padding:8px}:focus-visible{outline:3px solid #005e52;outline-offset:3px}#no-indicator:focus{outline:none;box-shadow:none}</style>
+</head><body><main>
+<h1>Keyboard behavior examples</h1>
+<p>This controlled fixture intentionally changes Tab order, removes one focus outline and traps Tab on its last button.</p>
+<a id="second-priority" href="#description" tabindex="2">Second priority</a>
+<button id="first-priority" type="button" tabindex="1">First priority</button>
+<button id="no-indicator" type="button">No focus indicator</button>
+<button id="trap" type="button">Intentional Tab trap</button>
+<p id="description">These examples need human review and are not automatic conformance decisions.</p>
+</main><script>document.getElementById('trap').addEventListener('keydown', event => { if (event.key === 'Tab') event.preventDefault(); });</script>
+</body></html>

@@ -7,6 +7,8 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+node scripts/check-runtime.mjs
+if errorlevel 1 goto failed
 if not exist "node_modules\tsx" (
   call npm.cmd ci
   if errorlevel 1 goto failed

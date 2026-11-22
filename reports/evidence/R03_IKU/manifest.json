@@ -1,0 +1,29 @@
+{
+  "reportId": "R03",
+  "stageCoverage": [
+    13,
+    14
+  ],
+  "pages": 4,
+  "allPagesVisuallyReviewed": true,
+  "testsPassed": 56,
+  "testsFailed": 0,
+  "regressionStates": 14,
+  "cleanInstallationPassed": true,
+  "noApplicationOrHistoryChanges": true,
+  "earlierReportsPreserved": true,
+  "dateMetadata": "absent",
+  "wordTemplatePartsPreserved": true,
+  "illustrativeAssessment": true,
+  "files": {
+    "demonstration.json": "a6c29a0eee43ea4306607e2e99a9c38823f7f4e5afbfe02d01429e122b1e2e3a",
+    "installation.json": "660a7677cc44bfee663c18e9ccabaea97ceb2c034994d09839b7d47a85d5e583",
+    "regression.json": "d486cd4cd3203bc230b356ec66ce6a8f4329885220fef7f4778b5afa099e795b",
+    "regression.txt": "4ac3f14b4450e2d363ce07cf8a1f5aa56dde007ff00906f93b9ee0ea89952cd2",
+    "ui.txt": "2a60f3b942503dc87f9c0efe30c1241fb7b9d428e8f639c88054a927ce7a50df",
+    "verify.txt": "8231d54b4e00ce3c361ebce2f3b3dc1e6b4375ca2a3b42763dadea4bc57f749a",
+    "SDS-09_Progress_Report_R03_IKU_EN.docx": "86f6d3d0f43e0d5b313d752b7e124eb86a2d0dc8859a8c61014629701b169c81",
+    "SDS-09_Progress_Report_R03_IKU_EN.pdf": "7ffa5b4bb865487c8fbbfab0b87086a0cce6a5db5fa38fe2c77fe1a73536db02",
+    "SDS-09_Progress_Report_R03_IKU_EN.md": "59ece012e355f160a9cbeabe2a3544ccd20935c01c3973b4536dc207b5025bb6"
+  }
+}
