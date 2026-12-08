@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "scope": "Existing delivery archive checksum and ZIP CRC recheck",
+  "sha256": "03f85636c0dab09d236a640281bbe01cd42c38717399d65eb372f13199031683",
+  "entries": 49,
+  "newInstallationPerformed": false
+}

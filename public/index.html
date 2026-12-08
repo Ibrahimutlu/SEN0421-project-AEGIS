@@ -10,15 +10,38 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><a class="brand" href="/">SDS<span>09</span></a><span>Accessibility audit</span><span class="local">Local workspace</span></header>
+  <header class="app-header">
+    <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span>sds09 / accessibility-workspace</span><span class="window-mode">LOCAL SESSION</span></div>
+    <div class="header-inner">
+      <a class="brand" href="/"><span class="brand-symbol" aria-hidden="true">&gt;_</span>SDS<span>09</span></a>
+      <nav aria-label="Workspace"><a class="nav-active" href="#main" aria-current="page">Audit workspace</a><a href="#history-title">History</a><a href="#progress-title">Project</a></nav>
+      <span class="local">Local workspace</span>
+    </div>
+  </header>
   <main id="main" tabindex="-1">
-    <p class="eyebrow">SEN0421 / PROJECT SDS-09</p>
-    <h1>Accessibility audit</h1>
-    <p class="intro">Audit a public web page against automated WCAG 2.1 A and AA rules. Review affected elements, contrast evidence and checks that need human judgment.</p>
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="prompt-mark" aria-hidden="true">~/</span> SEN0421 / PROJECT SDS-09</p>
+        <h1>Accessibility audit<span class="terminal-cursor" aria-hidden="true">_</span></h1>
+        <p class="intro">Inspect a public web page against automated WCAG 2.1 A and AA rules. Review findings, test a local correction and keep the evidence together.</p>
+        <div class="scope-tags"><span>WCAG 2.1 A / AA</span><span>Static page analysis</span><span>Local corrections</span></div>
+      </div>
+      <section class="workflow-card" aria-labelledby="workflow-title">
+        <p class="section-label" id="workflow-title">YOUR REVIEW WORKFLOW</p>
+        <ol class="workflow">
+          <li><span class="workflow-number" aria-hidden="true">01</span><div><strong>Choose a source</strong><span>Use an example or a public URL.</span></div></li>
+          <li><span class="workflow-number" aria-hidden="true">02</span><div><strong>Inspect the evidence</strong><span>Review findings and local changes.</span></div></li>
+          <li><span class="workflow-number" aria-hidden="true">03</span><div><strong>Record and export</strong><span>Save human checks and share results.</span></div></li>
+        </ol>
+      </section>
+    </div>
     <div class="workspace">
       <section aria-labelledby="scan-title" class="scan">
+        <div class="panel-heading">
         <div class="section-label">01 / AUDIT</div>
         <h2 id="scan-title">Scan a page</h2>
+        <p class="panel-description">Start with a controlled example, or inspect a public address.</p>
+        </div>
         <form id="scan-form">
           <label for="example">Scan source</label>
           <select id="example" name="example">
@@ -57,8 +80,11 @@
           </section>
         </details>
         <section id="results" aria-labelledby="result-title" hidden>
+          <p class="section-label output-label">SCAN OUTPUT</p>
           <h3 id="result-title">Audit results</h3>
-          <p id="target" class="target"></p><p id="summary"></p><p id="coverage" class="hint"></p><p id="remediation-info" class="hint"></p>
+          <p id="target" class="target"></p><p id="summary"></p>
+          <div class="result-metrics" aria-hidden="true"><div><span>Rule violations</span><strong id="metric-violations">0</strong></div><div><span>Affected elements</span><strong id="metric-elements">0</strong></div><div><span>Needs review</span><strong id="metric-review">0</strong></div></div>
+          <p id="coverage" class="hint"></p><p id="remediation-info" class="hint"></p>
           <div class="filters">
             <div><label for="kind">Finding type</label><select id="kind"><option value="all">All findings</option><option value="violation">Violations</option><option value="incomplete">Needs review</option></select></div>
             <div><label for="impact">Impact</label><select id="impact"><option value="all">All impacts</option><option value="critical">Critical</option><option value="serious">Serious</option><option value="moderate">Moderate</option><option value="minor">Minor</option><option value="unknown">Unspecified</option></select></div>
@@ -122,7 +148,7 @@
         <section aria-labelledby="progress-title" class="progress-section"><div class="section-label">03 / PROGRESS</div><h2 id="progress-title">Project stages</h2><p id="development-schedule" class="schedule">Daily at <strong>10:00</strong><br><span>Europe/Istanbul</span></p><p id="progress-count" role="status">Loading stages...</p><progress id="progress" max="14" value="0" aria-label="Completed stages"></progress><ol id="stages"></ol></section>
       </aside>
     </div>
-    <footer>An automated audit does not establish full WCAG conformance. Keyboard and screen reader checks require separate verification.</footer>
+    <footer><span class="footer-mark" aria-hidden="true">&gt;_</span><p>An automated audit does not establish full WCAG conformance. Keyboard and screen reader checks require separate verification.</p><span class="footer-project">SDS-09 / SEN0421</span></footer>
   </main>
 </body>
 </html>

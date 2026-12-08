@@ -13,6 +13,7 @@ const includes = ['package.json', 'package-lock.json', 'tsconfig.json', 'Start.c
   'scripts/verify-public-url.ts', 'scripts/verify-ui.ts', 'scripts/verify-regression.ts',
   'scripts/package-release.mjs', 'scripts/verify-install.mjs'];
 includes.push('scripts/demo-delivery.ts', 'scripts/build-course-report.py', 'scripts/package-delivery.py');
+includes.push('scripts/capture-interface.ts');
 const artifacts = join(root, 'artifacts'); await mkdir(artifacts, { recursive: true });
 const scratch = join(root, 'tmp'); await mkdir(scratch, { recursive: true });
 const staging = await mkdtemp(join(scratch, 'sds09-release-')), folder = join(staging, 'SDS-09');

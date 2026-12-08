@@ -1,5 +1,11 @@
 # Test evidence and interpretation
 
+## Final interface refresh
+
+The current dark, square-cornered interface is revalidated separately under reports/evidence/Final_Interface/. The source verification and the prepared Desktop package pass TypeScript and the existing 56 tests. The package also runs the six-fixture interface suite, 14-state keyboard/responsive suite and controlled demonstration with its bundled Node.js and Chromium. Documentation screenshots use an in-memory store; summary-card values are checked against the actual fixture report. Desktop/mobile screenshots cover findings, correction, review forms, crawling, exports, focus indicators and table scrolling. Human checks remain unperformed. Historical R05 installation/package records below retain their original scope.
+
+The final manifest snapshots and their report sources retain exact file bytes through .gitattributes, so Git newline conversion does not invalidate their recorded SHA-256 values.
+
 The verification suite contains 56 automated tests. The delivery includes the actual type-check/test log, installation result, UI log, keyboard regression observations and controlled demonstration result. Inspect exit codes and archive hashes in the machine records; a filename alone does not establish success.
 
 | Evidence | What it establishes |

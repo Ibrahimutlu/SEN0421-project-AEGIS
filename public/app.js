@@ -206,6 +206,7 @@ function renderFindings() {
     if (!nodes.length) continue;
     count++;
     const article = element('article', ''); article.className = 'finding';
+    article.dataset.impact = finding.impact ?? 'unknown';
     article.append(element('h4', finding.help));
     article.append(element('p', `${finding.kind === 'incomplete' ? 'Needs review' : 'Violation'} · ${labels[finding.impact] ?? 'Unspecified impact'} · ${finding.id} · ${nodes.length} matching elements`));
     if (finding.guidance) {
@@ -267,6 +268,9 @@ function showReport(report) {
     : 'This saved audit has no captured HTML within the copy limit. Run a new audit before creating a local copy. Existing saved copies can still be opened.';
   copyButtons(); void loadCopies(copyEpoch);
   const summary = report.summary;
+  byId('metric-violations').textContent = String(summary.violationRules);
+  byId('metric-elements').textContent = String(summary.affectedNodes);
+  byId('metric-review').textContent = String(summary.needsReview);
   byId('target').textContent = `${report.target} · ${new Date(report.createdAt).toLocaleString('en-GB')}`;
   byId('summary').textContent = `${summary.violationRules} rule ${summary.violationRules === 1 ? 'violation' : 'violations'} · ${summary.affectedNodes} affected ${summary.affectedNodes === 1 ? 'element' : 'elements'} · ${summary.needsReview} ${summary.needsReview === 1 ? 'rule' : 'rules'} needing review`;
   byId('coverage').textContent = `${report.scope} ${report.renderingMode ?? 'Controlled local fixture.'}${report.network?.partial ? ` Partial rendering: ${report.network.blocked.length} requests were blocked. See the JSON report for reasons.` : ''}`;

@@ -1,5 +1,9 @@
 # Architecture and data boundaries
 
+## Interface presentation
+
+The final workspace uses local CSS, system fonts, terminal-style headings and square-cornered controls. No external font service or visual library is required. The three summary cards display the current saved report's violation, affected-element and needs-review totals; a textual summary retains the same information for assistive technology. Impact colors supplement the finding's existing text labels. Presentation changes do not alter scan policies, storage, manual results or local-copy boundaries.
+
 ## Request flow
 
 ```mermaid

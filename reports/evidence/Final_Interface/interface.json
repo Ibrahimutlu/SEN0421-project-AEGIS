@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "theme": "Linux-inspired dark workspace",
+  "cornerRadius": 0,
+  "liveSummaryMetrics": true,
+  "fixtureMetrics": {
+    "violations": 5,
+    "affectedElements": 5,
+    "needsReview": 0
+  },
+  "sourceBackendUnchanged": true,
+  "dependenciesUnchanged": true,
+  "testsPassed": 56,
+  "interfaceFixtureCount": 6,
+  "regressionStates": 14,
+  "viewportWidths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "humanChecksPerformed": false,
+  "videoLinkStatus": "Pending user-supplied recording URL",
+  "documentationImages": {
+    "findings.png": "b794d15a199cd55ba23bc935812fb9de6d72f6514e8e07c4027570ae48a39465",
+    "mobile.png": "ca38af0e4c10a90641f99cb87528815f4e15b4600aaed7e64aad51887cb240fb",
+    "workspace.png": "5f417f1da35162c866024e36033c5db0ec1760c2b7feadbe3667c9eb2c974e50"
+  }
+}

@@ -1,0 +1,10 @@
+✔ simulated scores remain 8 to 10 with a fixed team mean of 9 and equal final averages (3.7843ms)
+✔ the revised R01 ledger preserves its mean and can settle at any later report (2.2903ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.9567

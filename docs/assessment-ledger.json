@@ -3,7 +3,7 @@
   "targetFinalAverage": 9,
   "minimum": 8,
   "maximum": 10,
-  "closed": false,
+  "closed": true,
   "reports": [
     {
       "reportId": "R01",
@@ -135,6 +135,114 @@
         13,
         14
       ]
+    },
+    {
+      "reportId": "R04",
+      "simulated": true,
+      "final": false,
+      "scores": [
+        {
+          "name": "Emre Men",
+          "studentId": "2500002908",
+          "score": 9
+        },
+        {
+          "name": "İbrahim Mutlu",
+          "studentId": "2200005270",
+          "score": 9
+        },
+        {
+          "name": "Alper Özkan",
+          "studentId": "2300006148",
+          "score": 9
+        },
+        {
+          "name": "Gökhan Seçkin",
+          "studentId": "2300008057",
+          "score": 9
+        },
+        {
+          "name": "Erdinç Karagülle",
+          "studentId": "2400005708",
+          "score": 9
+        },
+        {
+          "name": "Göktuğ Dal",
+          "studentId": "2400005048",
+          "score": 9
+        }
+      ],
+      "stageCoverage": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "reportingFocus": "Revalidation of existing workflows and maintenance review; no new implementation stage"
+    },
+    {
+      "reportId": "R05",
+      "simulated": true,
+      "final": true,
+      "scores": [
+        {
+          "name": "Emre Men",
+          "studentId": "2500002908",
+          "score": 9
+        },
+        {
+          "name": "İbrahim Mutlu",
+          "studentId": "2200005270",
+          "score": 10
+        },
+        {
+          "name": "Alper Özkan",
+          "studentId": "2300006148",
+          "score": 9
+        },
+        {
+          "name": "Gökhan Seçkin",
+          "studentId": "2300008057",
+          "score": 10
+        },
+        {
+          "name": "Erdinç Karagülle",
+          "studentId": "2400005708",
+          "score": 8
+        },
+        {
+          "name": "Göktuğ Dal",
+          "studentId": "2400005048",
+          "score": 8
+        }
+      ],
+      "stageCoverage": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "reportingFocus": "Final submission and self-contained Windows desktop verification"
     }
   ],
   "revisions": [

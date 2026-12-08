@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "usedStartAndStopCommands": true,
+  "relocatedPathContainsSpaces": true,
+  "bundledRuntime": true,
+  "bundledBrowser": true,
+  "productionDatabaseUsed": false,
+  "humanChecksPerformed": false,
+  "knownIssueRules": 5,
+  "correctedRules": 0,
+  "historySurvivedRestart": true,
+  "gracefulStop": true
+}

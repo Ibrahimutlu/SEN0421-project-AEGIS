@@ -25,7 +25,7 @@ The ISO/IEC 40500 edition adopting WCAG 2.0 differs from the edition adopting WC
 | Verification | tests/, UI/keyboard scripts, installation and controlled delivery demonstration. |
 | Delivery and maintenance | USER_GUIDE.md, RELEASE.md, manifest/checksums, backups, limitations and acceptance review. |
 
-Confirmed responsibilities are recorded in team.json. The team leader confirmed the allocation for the instructor-template report and individual midterm answer sheets; this is not proof of member authorship or observed performance. Existing illustrative scores belong to the separately preserved R01; this delivery does not add an assessment.
+Confirmed responsibilities are recorded in team.json. The team leader confirmed the allocation for the instructor-template report and individual midterm answer sheets; this is not proof of member authorship or observed performance. The separate illustrative assessment series ends with final R05. It is not a measurement of observed performance; earlier report scopes and scores are preserved.
 
 ## Primary references
 

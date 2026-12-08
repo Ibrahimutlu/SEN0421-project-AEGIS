@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "finalAssessmentTestsPassed": 2,
+  "invalidPortFailedAsExpected": true,
+  "sourceAndEarlierReportsPreserved": true,
+  "desktopAppSourceMatchesWorkspace": true,
+  "workspaceHistoryPreserved": true,
+  "desktopUserHistoryInitiallyEmpty": true,
+  "runtimeAndBrowserIncluded": true,
+  "humanChecksPerformed": false
+}

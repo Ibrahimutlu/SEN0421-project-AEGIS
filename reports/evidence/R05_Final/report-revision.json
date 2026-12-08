@@ -1,0 +1,53 @@
+{
+  "reportId": "R05",
+  "revision": "Contribution allocation and video-link field",
+  "basis": "User-approved approximate allocation; not independently measured effort",
+  "contributions": [
+    {
+      "studentId": "2500002908",
+      "name": "Emre Men",
+      "contributionPercent": 17
+    },
+    {
+      "studentId": "2200005270",
+      "name": "İbrahim Mutlu",
+      "contributionPercent": 17
+    },
+    {
+      "studentId": "2300006148",
+      "name": "Alper Özkan",
+      "contributionPercent": 16
+    },
+    {
+      "studentId": "2300008057",
+      "name": "Gökhan Seçkin",
+      "contributionPercent": 17
+    },
+    {
+      "studentId": "2400005708",
+      "name": "Erdinç Karagülle",
+      "contributionPercent": 16
+    },
+    {
+      "studentId": "2400005048",
+      "name": "Göktuğ Dal",
+      "contributionPercent": 17
+    }
+  ],
+  "contributionTotal": 100,
+  "videoField": "Live Demo / Presentation Video Link:",
+  "videoLinkStatus": "Pending user-supplied link",
+  "peerScoresUnchanged": true,
+  "githubPushPaused": true,
+  "previousReportSha256": "dd8e5446b7742e9b4ac2009209f1b73940c1c879327ea6c29223c6cee6d60057",
+  "pages": 9,
+  "firstPageVisuallyReviewed": true,
+  "otherEightPagesVisuallyUnchanged": true,
+  "untouchedWordPartsPreserved": true,
+  "testsPassed": 56,
+  "files": {
+    "SDS-09_Final_Project_Submission_R05_IKU_EN.docx": "b39a9e76f073a969afcc9669e89c37981ca28e636553d9af28a553bb51f95f06",
+    "SDS-09_Final_Project_Submission_R05_IKU_EN.pdf": "2078c5900498638cfb896fcf8194994786280eb0176a25f7ea2ca5cad98d9c26",
+    "SDS-09_Final_Project_Submission_R05_IKU_EN.md": "88462ea79500c44602a13d8866d3798e8e5c2ce1436c3f3ed1e9390f3d140626"
+  }
+}

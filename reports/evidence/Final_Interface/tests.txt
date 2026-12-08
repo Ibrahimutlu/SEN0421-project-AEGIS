@@ -1,0 +1,76 @@
+(node:10072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ saved reports survive a database and API restart with pagination and missing IDs (1673.3915ms)
+✔ one scan runs at a time and the scan slot is released after completion (2142.7419ms)
+✔ future database schema versions are refused without overwriting data (58.4843ms)
+✔ simulated scores remain 8 to 10 with a fixed team mean of 9 and equal final averages (7.3551ms)
+✔ the revised R01 ledger preserves its mean and can settle at any later report (12.9232ms)
+(node:7736) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ exports preserve original evidence and include fresh saved reviews and offline comparisons (2660.9305ms)
+✔ local undo and rescan export current state without reusing an obsolete automatic result (1103.972ms)
+✔ copy inclusion limits are explicit and do not delete older records (110.5298ms)
+✔ export API supplies attachments and no-store printable content and rejects missing or invalid requests (110.9599ms)
+✔ HTML treats hostile audit and review text as inert evidence without fetching resources (838.9488ms)
+✔ legacy and incomplete evidence remain distinct and oversized exports fail without truncating (62.1534ms)
+✔ WCAG luminance and exact size boundaries use unrounded values (1.1731ms)
+✔ contrast evidence distinguishes normal, large, disabled and uncertain text (1756.8302ms)
+(node:7860) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ crawl input restricts URL, page and depth limits and rejects arbitrary options (3.0286ms)
+✔ real static crawl stays on origin, deduplicates redirects and links, and continues after page failures (3828.6575ms)
+✔ crawl page, depth, candidate and aggregate request limits bound discovery and work (1813.1603ms)
+✔ crawl transport validates every redirect and DNS answer and charges both budgets (2.3233ms)
+✔ cancellation interrupts unresolved DNS and overall deadline preserves earlier completed audits (164.0034ms)
+✔ crawl API persists partial cancellation, enforces concurrency and recovers interrupted sessions (199.1981ms)
+✔ schema 4 migration preserves schema 3 tables and failed migration rolls back (98.9498ms)
+(node:30388) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ human review starts untested and completed records require explicit observations and confirmation (4.7927ms)
+✔ schema 1 audits migrate unchanged and all review states survive independent stores and restart (176.6836ms)
+✔ review API preserves audit evidence, rejects invalid or stale writes and isolates each audit (1229.5071ms)
+✔ a failed review migration closes the database and preserves existing tables and version (77.9834ms)
+✔ observed traversal exposes positive tabindex, missing style evidence and a controlled Tab trap (944.4118ms)
+✔ a single tab stop reaches the document boundary without being called a trap (1064.0168ms)
+✔ probe restores focus, scroll and body attributes and discloses step or time limits (674.5799ms)
+✔ candidate truncation and invisible focused controls remain review evidence (1163.3865ms)
+✔ intercepted preparation keys leave an incomplete sample and remove temporary markers (938.3204ms)
+(node:3640) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ local-copy selection rejects semantic, arbitrary, missing, corrupt and cancelled inputs (1274.8312ms)
+✔ schema 2 history and human notes survive copy creation, undo, rescan, competing writes and restart (3664.5132ms)
+✔ offline copies suppress active content and external requests and use a fresh consistent policy (2686.2147ms)
+✔ stale language context and oversized captured HTML cannot be used as local corrections (1680.7323ms)
+✔ failed schema 3 migration preserves prior data and closes its transaction (88.5685ms)
+✔ private, loopback, reserved, mapped and unusual IP forms are blocked (12.2436ms)
+✔ mixed DNS responses and redirects into internal networks are rejected (1.6851ms)
+✔ validated addresses are pinned and rebound DNS answers are rejected on the next hop (2.0644ms)
+✔ redirect, request and byte budgets are enforced (7.0182ms)
+✔ the transport connects to the pinned socket address and preserves the Host header (26.8764ms)
+✔ aborted requests stop before invoking the transport (0.943ms)
+✔ five known defect categories have contextual diffs without invented meanings or applied fixes (2621.7243ms)
+✔ mechanical candidates preserve declared content and the read-only audit leaves the document unchanged (1439.4557ms)
+✔ ambiguous, oversized, nested and unsupported targets fail closed and preview limits are explicit (812.3269ms)
+✔ uncertain or incomplete contrast never receives a calculated passing color (865.2163ms)
+✔ opening-tag diffs preserve quoted markup and reserve distinct label IDs without changing live HTML (631.2362ms)
+✔ known issues are detected and the corrected fixture has no automatic violations (2699.2956ms)
+✔ static URL scan intercepts private subresources and excludes page scripts (1639.7934ms)
+✔ a scan deadline interrupts DNS resolution (59.5473ms)
+✔ name, label, role and state defects receive distinct explanations and retain rule evidence (1431.2774ms)
+✔ empty, missing, existing and linked image alternatives all remain human decisions (1202.3202ms)
+✔ image context preserves declared ARIA text, excludes hidden elements and discloses the review cap (1094.3568ms)
+(node:26944) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ invalid port settings fail before creating a history database (6690.3522ms)
+✔ an occupied port exits cleanly and releases the history database (1209.0487ms)
+✔ startup refuses an unusable database and preserves a newer schema byte for byte (2384.9211ms)
+✔ missing Chromium fails scans without saving false results or blocking subsequent requests (1351.4491ms)
+✔ the packaged entry point binds locally and preserves an audit and untested checklist after restart (3283.2575ms)
+ℹ tests 56
+ℹ suites 0
+ℹ pass 56
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30518.6273

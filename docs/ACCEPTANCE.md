@@ -24,3 +24,7 @@ This is the project's evidence review. It is not an instructor grade, certificat
 The package builder requires a passing current-version installation with verify, UI, keyboard regression and delivery demonstration steps. The PDF must have been rendered and inspected; its structure and metadata are checked. The source archive checksum must match the recorded installation, or a separate final validation must show that only project-tracking files changed after that installation. Every bundled file is re-read and hashed from the finished ZIP, and excluded data paths are rejected.
 
 Completion does not imply that future maintenance, real assistive technology checks or instructor approval have occurred. Those limits remain in LIMITATIONS.md. Proposed member roles are kept distinct from observed contributions. R01 and its ledger remain unchanged; no new progress-report ID or peer evaluation is created by this handoff.
+
+## Final instructor submission
+
+The historical stage-14 handoff above predates final R05. R05 adds the instructor-template final report and self-contained Windows Desktop package with fresh verification and an explicitly requested final illustrative assessment. It preserves earlier report files and production history; no instructor grade, human accessibility sign-off or wider platform acceptance is inferred. See PORTABLE.md and reports/evidence/R05_Final/.

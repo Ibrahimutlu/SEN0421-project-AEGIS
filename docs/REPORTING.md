@@ -14,11 +14,13 @@ The instructor's three unmodified templates are retained under reports/templates
 
 Use sequential IDs R01, R02 and so on. At the user's explicit request, the former current report was reassigned as the first report R01. R01 covers stages 1 through 9 in release 0.6.0. Create a new report only when the user requests it; scheduled development does not issue reports or scores.
 
-The active ledger contains R01, R02 and R03. R01 retains scores 10, 8, 9, 8, 10 and 9 in roster order. R02 records 9 for all six members. R03 records 8, 9, 9, 9, 9 and 10 in roster order. All scores are illustrative. Earlier withdrawn drafts and their ledger are archived under reports/archive/before-first-report-reset/ and do not contribute to active totals. The next report ID is R04; --final applies only when the user requests the final report.
+The active ledger contains R01, R02, R03, R04 and final R05. R01 retains scores 10, 8, 9, 8, 10 and 9 in roster order. R02 records 9 for all six members. R03 records 8, 9, 9, 9, 9 and 10 in roster order. R04 records 9 for every member. All scores are illustrative. Earlier withdrawn drafts and their ledger are archived under reports/archive/before-first-report-reset/ and do not contribute to active totals. The user requested the final report. R05 records 9, 10, 9, 10, 8 and 8 in roster order and closes the series; each member totals 45 across five reports, averaging exactly 9.00.
 
 The matching IKU progress report editions are in reports/instructor-template/progress/ as editable Word files and PDFs. R01 preserves the stage 1–9 baseline. R02 covers the next reporting period, stages 10–12, and leaves regression, packaging and delivery evidence for later reporting. Its percentage is cumulative milestone coverage, not a new assertion about implementation state. All roadmap stages were already implemented and verified independently of these report periods. The original R01, earlier template adaptation, final delivery package and unmodified instructor templates are retained. Evidence for the new editions is in reports/evidence/R02_IKU/. Actual submission dates are left blank.
 
 R03 covers stages 13–14: startup and regression verification, packaging, installation and handoff documentation. It follows the same IKU template and records the work packages, assigned responsibilities, risks and follow-up validation. It does not certify accessibility or claim that real screen reader checks were performed. Existing reports are unchanged. Evidence for R03 is in reports/evidence/R03_IKU/. The assessment series remains open.
+
+R04 follows R03 with fresh revalidation of existing workflows across stages 1–14, requirements and standards review, risk follow-up and integrity checks on the retained delivery archive. It adds no implementation stage or final acceptance claim. TypeScript and all 56 automated tests, the six-fixture interface suite, the 14-state regression suite and the controlled demonstration passed again. Archive checksum and CRC validation is current; fresh installation evidence remains historical in R03. Actual human keyboard and screen reader checks remain pending. R04 uses the same instructor template, omits calendar dates and reporting frequency, and preserves every earlier report and assessment. Evidence is in reports/evidence/R04_IKU/. The series remains open; next report R05.
 
 For the standalone report rendering helper, set REPORT_RENDERER_PATH to the absolute path of render_docx.py. Put PDF tools on PATH, or supply PDF_TOOLS_DIR. This keeps machine-specific installation paths out of the repository.
 
@@ -29,13 +31,13 @@ Before describing an individual contribution as completed, obtain evidence such 
 For an illustrative score entry:
 
 ```powershell
-node.exe --import tsx scripts/evaluate-team.ts R04
+node.exe --import tsx scripts/evaluate-team.ts R05
 ```
 
 On the final report only:
 
 ```powershell
-node.exe --import tsx scripts/evaluate-team.ts R04 --final
+node.exe --import tsx scripts/evaluate-team.ts R05 --final
 ```
 
 The ID is an example; use the next actual sequential ID. Existing IDs return their existing entry without changing the ledger. Do not overwrite historical report files unless the user explicitly requests a revision; preserve a backup and revision record. The active Markdown is the authoring source for the reassigned R01. Earlier prepare-report.py and prepare-report-r02.py templates are historical snapshots preserved in the archive; do not use them to overwrite this report. Adapt the layout and content explicitly for later reports.
@@ -51,3 +53,11 @@ The user requested removal of the word simulation from the visible R01 heading. 
 Reports omit calendar dates, creation timestamps and any development or report-generation schedule or frequency. The internal development log and technical request timeouts remain operational records. Distinguish standard editions by their adopted WCAG version without displaying edition years. PDF metadata must not contain creation or modification dates.
 
 The earlier scale conversion and the later first-report reset are both recorded in the ledger revision history. The active R01 totals 54 points. Scores remain illustrative simulations, not measured contributions or instructor grades. The reassignment changes report identity and assessment history; it does not change implemented stages or the scope of the supplied report.
+
+## Final R05 and Desktop package
+
+Final R05 uses the supplied IKU final-project template and covers stages 1–14 with the final RTM, context/information diagrams, quality evidence, verification groups, WCAG mapping, deployment and retrospective. Its nine-page Word/PDF pair and authoring source are in reports/instructor-template/final/. All pages were visually inspected. Source template fonts, table patterns and package parts are preserved except the documented content/core/link/diagram additions. Dates and timestamps are omitted. Real human accessibility validation remains pending.
+
+The separate Windows x64 Desktop package includes Node.js 24.12, the locked dependency tree, matching Chromium downloads, source, tests, reports, a readable guide and START/STOP/RUN-TESTS command files. Type checks, all 56 tests, the interface suite, 14-state regression and demonstration passed using its bundled runtime. Actual command-file startup/shutdown, fixture scans and history restart passed after relocation to a path containing spaces. No global runtime, npm installation command or browser download was required. Existing installed components were copied; a fresh operating system is not claimed. Existing workspace history is excluded. Evidence is in reports/evidence/R05_Final/.
+
+The user revised the R05 front matter: contribution shares are approximate team allocations of 17, 17, 16, 17, 16 and 17 percent in roster order, totaling 100 percent. The demonstration metadata is now Live Demo / Presentation Video Link with a pending-link value. The URL will be supplied by the user. The original report is backed up locally; the report identity, peer-score ledger and remaining sections are unchanged. GitHub publication remains paused.

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "scope": "Final square-cornered interface and instructor evaluation entry points",
+  "testsPassed": 56,
+  "interfaceFixtures": 6,
+  "regressionStates": 14,
+  "reviewedScreenshots": [
+    "workspace.png",
+    "findings.png",
+    "mobile.png",
+    "stage10-applied-desktop.png",
+    "stage10-applied-mobile.png",
+    "stage8-review-mobile.png",
+    "stage11-results-desktop.png",
+    "stage12-controls-mobile.png",
+    "local-copy-focus-320.png",
+    "responsive-768.png",
+    "mobile-table-scroll.png"
+  ],
+  "files": {
+    "demonstration.json": "a6c29a0eee43ea4306607e2e99a9c38823f7f4e5afbfe02d01429e122b1e2e3a",
+    "demonstration.txt": "496079ea9d0d0651d348038cad4f2cd0794607aecced49634b894c257c003741",
+    "interface.json": "8194b48ce20c0d49b768fdfeb6f313400a46659ac7bfd7b9a9406cffaab2a4ab",
+    "interface.txt": "8d2516fccae6b3a34a2975232eab4101c85f75827c8f64d5224de140b98f57c1",
+    "regression.json": "29612b9bfee6445093abf305a5ab8d36b9be73863fe0a03c0ec31e17b2570661",
+    "regression.txt": "d24dd25934fc1e64d6c73185895122cf6f50ee7e1906f217cf535f942cd4a5fa",
+    "tests.txt": "a05f644548a4f5308a49717fa1b6dc74d26057bf93f6b83fc80ca24082663e98",
+    "types.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "verification-result.json": "3594fba5bb60351bccd3760691d62232c69a6eb99da979bfd70d54ea24422c88"
+  }
+}

@@ -1,0 +1,3 @@
+(node:24796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Regression passed: 14 application states; keyboard-only audit/filter/local-copy/note/export/history/error/retry workflows at 1440px and 320px; additional 390px and 768px layouts. Human checks remain untested.

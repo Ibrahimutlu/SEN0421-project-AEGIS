@@ -1,0 +1,444 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "state": "empty",
+      "width": 1440,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "findings",
+      "width": 1440,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "local-copy",
+      "width": 1440,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "saved-review",
+      "width": 1440,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "scan-failure",
+      "width": 1440,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "scan-recovered",
+      "width": 1440,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "empty",
+      "width": 320,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "findings",
+      "width": 320,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "local-copy",
+      "width": 320,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "saved-review",
+      "width": 320,
+      "automaticViolations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "scan-failure",
+      "width": 320,
+      "automaticViolations": 0,
+      "incompleteRules": []
+    },
+    {
+      "state": "scan-recovered",
+      "width": 320,
+      "automaticViolations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "responsive",
+      "width": 390,
+      "automaticViolations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    },
+    {
+      "state": "responsive",
+      "width": 768,
+      "automaticViolations": 0,
+      "incompleteRules": [
+        "color-contrast"
+      ]
+    }
+  ],
+  "focusObservations": [
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "Skip to content",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "rule",
+      "label": "",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "Remediation: Normalize the declared language tag",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "Local remediation workspace",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "copy-create",
+      "label": "Create local copy",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "copy-diff",
+      "label": "Local HTML change",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "Contrast evidence",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "Contrast sample table",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "Human verification checklist",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "review-notes",
+      "label": "",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "review-save",
+      "label": "Save check",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Shift+Tab",
+      "id": "download",
+      "label": "Download JSON report",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "",
+      "label": "fixture:remediation · 6 violations",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Shift+Tab",
+      "id": "example",
+      "label": "Example with known issues\n            Corrected example\n            Contrast test cases\n  ",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 1440,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "Skip to content",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "rule",
+      "label": "",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "Remediation: Normalize the declared language tag",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "Local remediation workspace",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "copy-create",
+      "label": "Create local copy",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "copy-diff",
+      "label": "Local HTML change",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "Contrast evidence",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "Contrast sample table",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "Human verification checklist",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "review-notes",
+      "label": "",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "review-save",
+      "label": "Save check",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Shift+Tab",
+      "id": "download",
+      "label": "Download JSON report",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "",
+      "label": "fixture:remediation · 6 violations",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Shift+Tab",
+      "id": "example",
+      "label": "Example with known issues\n            Corrected example\n            Contrast test cases\n  ",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    },
+    {
+      "width": 320,
+      "direction": "Tab",
+      "id": "scan-button",
+      "label": "Start audit ↗",
+      "outline": "solid",
+      "outlineWidth": 3,
+      "inViewport": true
+    }
+  ],
+  "pageErrors": [],
+  "humanChecksPerformed": false,
+  "limitations": "Automated Chromium keyboard, computed focus styles, axe checks and viewport observations. No real assistive technology session or full conformance claim."
+}

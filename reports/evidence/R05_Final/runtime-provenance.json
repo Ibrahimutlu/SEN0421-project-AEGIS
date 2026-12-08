@@ -1,0 +1,22 @@
+{
+  "platform": "Windows x64",
+  "nodeVersion": "24.12.0",
+  "nodeSha256": "2ffe3acc0458fdde999f50d11809bbe7c9b7ef204dcf17094e325d26ace101d8",
+  "browserRevision": "1248",
+  "browserFolders": [
+    "chromium-1248",
+    "chromium_headless_shell-1248",
+    "ffmpeg-1013",
+    "winldd-1007"
+  ],
+  "dependencies": {
+    "axe-core": "4.14.0",
+    "express": "5.3.0",
+    "ipaddr.js": "2.5.0",
+    "playwright": "1.64.1"
+  },
+  "lockfileSha256": "f7f8b2cfeba673cadf11cdd689d01efb25ea97b0108d16385a8389818d51a890",
+  "source": "Existing installed runtime, lockfile dependencies and matching browser downloads",
+  "installationRequired": false,
+  "externalWebsiteInternetRequired": true
+}

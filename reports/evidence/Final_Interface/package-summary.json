@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "files": 4405,
+  "staticPayloadBytes": 928588851,
+  "packageManifestSha256": "8548cd4a7ae072f6b04900ace688a6302bb817aa0469c884bbaea1282ec3d8cc",
+  "changedPayloadEntriesVerified": 57,
+  "scope": "Current UI, evaluation documentation and verification records; runtime binaries retained."
+}

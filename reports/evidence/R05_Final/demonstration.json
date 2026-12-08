@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "mode": "controlled fixtures and pinned in-memory transport; no external website requested",
+  "knownIssueRules": 5,
+  "correctedRules": 0,
+  "offlineBaselineRules": 6,
+  "appliedRules": 5,
+  "restoredRules": 6,
+  "crawlCompletedPages": 2,
+  "crawlFailedPages": 1,
+  "humanChecksPerformed": false,
+  "humanRecords": [
+    {
+      "target": "fixture:issues",
+      "total": 7,
+      "notTested": 7,
+      "pass": 0,
+      "fail": 0
+    },
+    {
+      "target": "fixture:accessible",
+      "total": 7,
+      "notTested": 7,
+      "pass": 0,
+      "fail": 0
+    },
+    {
+      "target": "fixture:remediation",
+      "total": 7,
+      "notTested": 7,
+      "pass": 0,
+      "fail": 0
+    }
+  ]
+}
