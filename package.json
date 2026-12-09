@@ -1,5 +1,6 @@
 {
   "name": "sds-09-accessibility-platform",
+  "description": "SDS-09: Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform; implemented as AEGIS for SEN0421.",
   "version": "1.1.0",
   "private": true,
   "type": "module",

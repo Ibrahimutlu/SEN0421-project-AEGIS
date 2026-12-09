@@ -2,6 +2,8 @@
 
 ## Project brief
 
+**Original title:** Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. **Project code:** SDS-09 · **Course:** SEN0421 · **Product:** AEGIS. This full title remains authoritative; see [project identity](PROJECT_IDENTITY.md).
+
 SDS-09 is an accessibility audit and automatic remediation platform for course SEN0421. The brief names contrast, screen reader compatibility and keyboard navigation. Its deliverables section is empty, so the roadmap defines the implementation scope.
 
 ## Target and standards

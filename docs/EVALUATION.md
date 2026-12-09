@@ -1,4 +1,6 @@
-# Instructor evaluation walkthrough
+# SDS-09 — Instructor evaluation walkthrough
+
+**Project:** Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. **Product:** AEGIS · **Course:** SEN0421. See [project identity](PROJECT_IDENTITY.md).
 
 This guide is the shortest path from the repository to observable project results. Start the application using the README's Windows source instructions, or START.cmd from the separately supplied Desktop package. Open the local address printed by the server.
 

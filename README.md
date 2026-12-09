@@ -1,6 +1,8 @@
-# AEGIS — Accessibility Evaluation and Guided Improvement System
+# SDS-09 — Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform
 
-**Original assignment:** Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. **Course project title:** Accessibility Audit and Local Remediation Platform. **Group:** SDS-09 · **Course:** SEN0421. AEGIS is the product name; these academic identifiers remain part of the delivery.
+**Course:** SEN0421 · **Project code:** SDS-09 · **Product name:** AEGIS (Accessibility Evaluation and Guided Improvement System).
+
+The heading above is the original course topic and the authoritative project title. AEGIS names its implementation; it does not replace SDS-09 or the original assignment name in the repository, documentation or final submission. See [project identity](docs/PROJECT_IDENTITY.md).
 
 **Windows delivery:** Extract `AEGIS_SDS09_Final.zip`, read `START_HERE.txt` and run `AEGIS-Setup.exe`. The installer includes the runtime and browser, six examples, guide, tour, terms and notices. No separate Node.js installation is needed by the evaluator. The ZIP excludes course reports. See [installation instructions](installer/README.md).
 
@@ -15,8 +17,8 @@
 Install **Node.js 24.12 or newer**. Then open PowerShell:
 
 ```powershell
-git clone https://github.com/Ibrahimutlu/SEN0421-project.git
-cd SEN0421-project
+git clone https://github.com/Ibrahimutlu/SEN0421-project-AEGIS.git SDS-09
+cd SDS-09
 npm.cmd ci
 npm.cmd run setup
 npm.cmd start

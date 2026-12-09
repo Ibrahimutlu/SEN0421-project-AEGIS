@@ -1,13 +1,15 @@
 ---
-name: "AEGIS"
-description: "Accessibility Evaluation and Guided Improvement System — a precise, restrained-radius, carbon/platinum technical workspace for WCAG 2.1 A/AA auditing and reversible local-copy remediation."
+name: "SDS-09 — Accessibility Audit and Automatic Remediation Platform — AEGIS"
+description: "SDS-09: Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. AEGIS is the product name and design system of this SEN0421 implementation."
 ---
 
-# AEGIS design system
+# SDS-09 — Accessibility Audit and Automatic Remediation Platform: AEGIS design system
+
+**Original course topic:** Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. See [project identity](PROJECT_IDENTITY.md).
 
 ## Overview
 
-AEGIS means Accessibility Evaluation and Guided Improvement System. SDS-09 is the course group code, not the product name. The product audits static public web pages against selected WCAG 2.1 A/AA rules, preserves evidence and supports reviewed corrections on offline copies.
+AEGIS means Accessibility Evaluation and Guided Improvement System. It is the product implementation of the SDS-09 course project; the full original topic remains the academic project title. The product audits static public web pages against selected WCAG 2.1 A/AA rules, preserves evidence and supports reviewed corrections on offline copies.
 
 ### Product & Visual Language
 Use a precise modern security-inspired professional tool, not a marketing landing page. Use the supplied restrained radii: 8px panels, 6px controls and 4px badges, as authorized by the user. Use deep carbon-obsidian backgrounds (`#090a0d`, `#111318`) with subtle translucent surface layering (`75%–85%` opacity + `backdrop-blur`), calm brushed platinum actions (`#c9cdd6`), muted mauve-slate metadata (`#9e95b0`), crisp zinc-white text (`#f4f4f5`), muted zinc text (`#a1a1aa`), muted ochre caution (`#cfa86e`) and dusty rose errors (`#cf7e89`). Color supplements readable status labels. Keep body text readable rather than making every label terminal-sized.

@@ -1,4 +1,6 @@
-# AEGIS Windows installer
+# SDS-09 — Windows installer for the Accessibility Audit and Automatic Remediation Platform
+
+**Original course topic:** Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. **Course:** SEN0421. **Product:** AEGIS. See [project identity](../docs/PROJECT_IDENTITY.md).
 
 AEGIS 1.1.0 is a per-user Windows 10/11 x64 academic application. The installer includes Node.js 24.12.0, the matching Chromium build, application dependencies, six example fixtures, the eight-step tour, guide, terms, privacy information and upstream notices. No npm command or separate browser installation is needed by the evaluator. The installer and launcher are not digitally signed.
 

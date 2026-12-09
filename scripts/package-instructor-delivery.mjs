@@ -13,8 +13,8 @@ const portable = resolve(process.env.AEGIS_PORTABLE_ROOT || join(desktop, 'SDS-0
 const archive = resolve(process.env.AEGIS_DELIVERY_ZIP || join(desktop, 'AEGIS_SDS09_Final.zip'));
 const archiveChecksum = archive + '.sha256', archiveInventory = archive + '.inventory.json';
 const label = 'AEGIS_SDS09_Final';
-const projectTitle = 'Accessibility Audit and Local Remediation Platform';
 const assignmentTitle = 'Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform';
+const projectTitle = assignmentTitle;
 const version = JSON.parse(await readFile(join(root, 'package.json'), 'utf8')).version;
 const json = async path => JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
 const forbiddenSegment = /^(?:reports?|sources|node_modules|browser-profile|data|logs?|artifacts?|tmp|\.git|\.env)$/i;

@@ -1,4 +1,6 @@
-# AEGIS online feasibility
+# SDS-09 — Online feasibility for the Accessibility Audit and Automatic Remediation Platform
+
+**Original course topic:** Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. **Product:** AEGIS · **Course:** SEN0421. See [project identity](PROJECT_IDENTITY.md).
 
 AEGIS can technically become a hosted service, but this revision is a local application. This assessment does not publish or expose it.
 
