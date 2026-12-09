@@ -12,8 +12,11 @@ const includes = ['package.json', 'package-lock.json', 'tsconfig.json', 'Start.c
   'scripts/check-runtime.mjs', 'scripts/demo.ts', 'scripts/progress.mjs', 'scripts/evaluate-team.ts',
   'scripts/verify-public-url.ts', 'scripts/verify-ui.ts', 'scripts/verify-regression.ts',
   'scripts/package-release.mjs', 'scripts/verify-install.mjs'];
-includes.push('scripts/demo-delivery.ts', 'scripts/build-course-report.py', 'scripts/package-delivery.py');
-includes.push('scripts/capture-interface.ts');
+includes.push('scripts/demo-delivery.ts', 'installer', 'portable');
+includes.push('scripts/capture-interface.ts', 'scripts/verify-ergonomics.ts');
+includes.push('scripts/verify-feedback.ts');
+includes.push('scripts/verify-onboarding.ts', 'scripts/build-handbook.mjs');
+includes.push('scripts/prepare-installer.mjs', 'scripts/verify-installer.mjs', 'scripts/package-instructor-delivery.mjs');
 const artifacts = join(root, 'artifacts'); await mkdir(artifacts, { recursive: true });
 const scratch = join(root, 'tmp'); await mkdir(scratch, { recursive: true });
 const staging = await mkdtemp(join(scratch, 'sds09-release-')), folder = join(staging, 'SDS-09');

@@ -1,0 +1,106 @@
+{
+  "passed": true,
+  "scope": "Ergonomic UI revision; existing audit engine, API and saved-data schema retained.",
+  "automatedTests": 56,
+  "fixtureInterfaceWorkflows": 6,
+  "keyboardResponsiveStates": 14,
+  "ergonomicsWidths": [
+    1440,
+    768,
+    390,
+    320
+  ],
+  "offlineCorrectionCounts": [
+    6,
+    5,
+    6
+  ],
+  "squareCorners": true,
+  "reducedMotion": true,
+  "directRecommendationNavigation": true,
+  "installedFilesMatchSource": true,
+  "humanChecksPerformed": false,
+  "visualReview": "Reviewed the 41 UI/keyboard regression screenshots and dedicated recommendation/mobile captures.",
+  "files": [
+    {
+      "path": "public/index.html",
+      "bytes": 18657,
+      "sha256": "e8b507d16a4b61a6fe7b3abad3839ac75c53750c56d5f41630854f1c78e85892"
+    },
+    {
+      "path": "public/styles.css",
+      "bytes": 29794,
+      "sha256": "f52785b26fe040fd81b601f238160dabca5455fc1a809df719bda6782c8943df"
+    },
+    {
+      "path": "public/app.js",
+      "bytes": 46898,
+      "sha256": "0e1c4e6fcfd4ccaf9b52b29f2623b58c673acfe4b75583c3c5c3b6f139e54a89"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1307,
+      "sha256": "c37656186a294f0037563d37f94da3137860abc1a3c5003619e16894d4ac99a3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8363,
+      "sha256": "a358f4a44d17e012c654a482b96150247781f87ab137dd46dbb4c0f20319c406"
+    },
+    {
+      "path": "scripts/verify-ergonomics.ts",
+      "bytes": 6980,
+      "sha256": "58bdea5c47ff9269a5c34375b378c0091ec8a0bf41b3f87d23337785c4730af6"
+    },
+    {
+      "path": "scripts/verify-regression.ts",
+      "bytes": 8996,
+      "sha256": "8aa9d0fdd9f8d05d6eb8d6019b1d38d30657d8f6ae742c4ad8676f9526430154"
+    },
+    {
+      "path": "scripts/package-release.mjs",
+      "bytes": 3390,
+      "sha256": "b95f6c3fc40c62bf22b7adf78b5b33b76a9e39ba8d09fd9221e9e46baca5242d"
+    },
+    {
+      "path": "docs/EVALUATION.md",
+      "bytes": 6590,
+      "sha256": "e76c72cfc39b8f01bd2c9a1523cfc9a432320383781b91ea9c70c007602aed9f"
+    },
+    {
+      "path": "docs/PORTABLE.md",
+      "bytes": 2368,
+      "sha256": "32a8d984791c9a9cfa367767e18a8d7d06d381cdd18c2697d06354096215d7eb"
+    },
+    {
+      "path": "docs/DAILY_LOG.md",
+      "bytes": 77270,
+      "sha256": "fcce5842215fad552223a2cf0a2f813a72a08ce32d635b2b5040291cc068f977"
+    },
+    {
+      "path": "docs/TEST_EVIDENCE.md",
+      "bytes": 5650,
+      "sha256": "fcc4c2b9bd6cf1010809bab9308d7c368e0c6426a55e4c8b8218f85e071626ba"
+    },
+    {
+      "path": "docs/images/workspace.png",
+      "bytes": 175668,
+      "sha256": "083a8e3114740571877a42848b3dd58f9d3797a9fc954e364ee8ced5d9a3ab0f"
+    },
+    {
+      "path": "docs/images/findings.png",
+      "bytes": 238896,
+      "sha256": "ca5176d88f73207c3ad90c6cbb05ce1a78afca2bd191034114e391eb2350baa5"
+    },
+    {
+      "path": "docs/images/mobile.png",
+      "bytes": 67674,
+      "sha256": "db5d72d78d331f70d1ea1cacdfd0cd0132a24795995b717ec72f13d2d50619d0"
+    },
+    {
+      "path": "docs/images/improvements.png",
+      "bytes": 199500,
+      "sha256": "0f66299436ccdea5ee456d666eaaee2869d8b20e7f9d44a0ef8e973cbcd8339f"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "oneVisibleFinding": true,
+  "indexAndPreviousNext": true,
+  "mobileSelector": true,
+  "rawEvidenceDisclosure": true,
+  "driftingGlow": true,
+  "persistentPause": true,
+  "customCursorRemoved": true,
+  "reducedMotion": true,
+  "automatedTests": 56,
+  "keyboardStates": 14,
+  "humanChecksPerformed": false,
+  "backendChanges": false,
+  "visualReview": "Navigator and notification captures reviewed."
+}

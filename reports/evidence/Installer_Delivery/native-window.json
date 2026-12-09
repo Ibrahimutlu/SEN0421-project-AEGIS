@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "scope": "Actual native WinExe with a fresh isolated user profile; observed with Windows UI automation; not a human assistive-technology test.",
+  "firstWindowLoaded": true,
+  "initialHelpShortcutLoadedGuide": true,
+  "repeatedHelpRequestWhileHelpOpen": true,
+  "duplicateHelpRequestUsedExistingWindow": true,
+  "nativeTourOpenedStep1of8": true,
+  "lastWindowClosed": true,
+  "localServiceStoppedAfterWindowClose": true,
+  "launcherSha256": "39e9104244c5f3e1bac3c2a615c0587609ed775c439a2f9ea6e4098aae06ea3b",
+  "nativeExecutableSha256": "794323e5c4d1a6be0ea17193830e25f03e00f960ce239cdb6e54acf42e78703c",
+  "humanChecksPerformed": false
+}

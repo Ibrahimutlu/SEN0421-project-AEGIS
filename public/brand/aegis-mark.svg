@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" role="img" aria-labelledby="aegis-modern-mark-title">
+  <title id="aegis-modern-mark-title">AEGIS Mark</title>
+  <defs>
+    <filter id="mark-red-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#dc2626" flood-opacity="0.75" result="glowColor"/>
+      <feComposite in="glowColor" in2="blur" operator="in" result="softGlow"/>
+      <feMerge>
+        <feMergeNode in="softGlow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="56" height="56" fill="#090a0d"/>
+  <rect x="1" y="1" width="54" height="54" fill="none" stroke="#27272a" stroke-width="2"/>
+  <path fill="#9e1c24" filter="url(#mark-red-glow)" fill-rule="evenodd" d="M8 44 23.5 11H32.5L48 44H39.5L36 35.5H20L16.5 44ZM23 28.5H33L28 17.5Z"/>
+</svg>

@@ -1,8 +1,14 @@
-# SDS-09 Accessibility Audit and Local Remediation
+# AEGIS — Accessibility Evaluation and Guided Improvement System
 
-**SEN0421 final project.** A local workspace for WCAG 2.1 A/AA audits, saved evidence, explicit human review and reversible corrections to an offline copy. The interface uses a Linux-inspired dark workspace with square corners.
+**Original assignment:** Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. **Course project title:** Accessibility Audit and Local Remediation Platform. **Group:** SDS-09 · **Course:** SEN0421. AEGIS is the product name; these academic identifiers remain part of the delivery.
+
+**Windows delivery:** Extract `AEGIS_SDS09_Final.zip`, read `START_HERE.txt` and run `AEGIS-Setup.exe`. The installer includes the runtime and browser, six examples, guide, tour, terms and notices. No separate Node.js installation is needed by the evaluator. The ZIP excludes course reports. See [installation instructions](installer/README.md).
+
+**SEN0421 final project / group SDS-09.** AEGIS is a local workspace for WCAG 2.1 A/AA audits, saved evidence, explicit human review and reversible corrections to an offline copy. The Stitch-based carbon/platinum interface provides separate workspace modules, a mobile navigation menu, a visible improvement directory, recommendation search and removable filters. Controls use 6px radii and panels use 8px radii. Short transitions respect reduced-motion preferences. Product branding uses AEGIS; historical report titles, storage identifiers and package paths retain SDS-09.
 
 **For the instructor:** [Run and evaluate the project](docs/EVALUATION.md) · [Final report (PDF)](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.pdf) · [Final report (Word)](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.docx)
+
+**Design handoff:** [Design rules](docs/DESIGN.md) · [Stitch brief](docs/STITCH_PROMPT.txt) · [Online feasibility](docs/ONLINE_READINESS.md). The current app remains local; a published design preview does not deploy the audit backend.
 
 ## Run on Windows
 
@@ -32,7 +38,7 @@ All controlled examples below work without contacting an external website.
 | --- | --- |
 | Select **Example with known issues**, then **Start audit**. | **5** automatic rule groups; inspect the affected HTML, selector and WCAG criterion. |
 | Select **Corrected example**, then **Start audit**. | **0** selected automatic violations for that fixture. |
-| Run **Remediation preview examples**. Expand **Normalize the declared language tag**, select its reviewed-correction checkbox and create a local copy. | Offline baseline **6** → applied copy **5**. Inspect the diff; **Undo local change** and **Rescan local copy** restore **6**. |
+| Run **Remediation preview examples**. In **Suggested improvements**, select **Normalize the declared language tag**. Review its conditions, select the correction checkbox, then **Continue to local copy** → **Create local copy**. | The exact finding opens automatically. Offline baseline **6** → applied copy **5**. Inspect the diff; **Undo local change** and **Rescan local copy** restore **6**. |
 | Save a note under **Human verification checklist**, keeping the result **Not tested**. | The note persists without inventing a human pass. |
 | Download JSON/HTML or open the printable report. | Saved findings, human status and current local-copy comparison are included. |
 | Stop and restart, then open **Saved audits**. | Original audits and saved notes remain available. |
@@ -43,9 +49,9 @@ Use the [evaluation walkthrough](docs/EVALUATION.md) for exact steps, public URL
 
 Screenshots use temporary, controlled fixture data.
 
-![Linux-inspired accessibility audit workspace with square panels and clear source controls](docs/images/workspace.png)
+![AEGIS carbon/platinum workspace with source controls and modular tool access](docs/images/workspace.png)
 
-[Finding details and live summary cards](docs/images/findings.png) · [Mobile layout](docs/images/mobile.png)
+[Finding navigator](docs/images/finding-navigator.png) · [Improvement directory](docs/images/improvements.png) · [Finding details and live summary cards](docs/images/findings.png) · [Mobile layout](docs/images/mobile.png)
 
 ## Run automated verification
 
@@ -53,10 +59,12 @@ Screenshots use temporary, controlled fixture data.
 npm.cmd run verify
 npm.cmd run test:ui
 npm.cmd run test:regression
+npm.cmd run test:ergonomics
+npm.cmd run test:feedback
 npm.cmd run demo:delivery
 ```
 
-The gates check TypeScript and **56 automated tests**, six-fixture interface workflows, **14 responsive/keyboard application states**, and a controlled correction/crawl demonstration. Any failed check exits with a nonzero status. Screenshots and generated demonstration evidence appear under `artifacts/`.
+The gates check TypeScript and **56 automated tests**, six-fixture interface workflows, **14 responsive/keyboard application states**, improvement discovery/filter recovery at four widths, reduced motion, and a controlled correction/crawl demonstration. Any failed check exits with a nonzero status. Screenshots and generated demonstration evidence appear under `artifacts/`.
 
 The controlled demonstration reproduces findings **5/0**, offline correction **6/5/6**, and a crawl with **two completed pages and one failed page**. Failures preserve completed evidence.
 
@@ -121,3 +129,6 @@ Further detail: [user guide](docs/USER_GUIDE.md) · [human verification](docs/HU
 | `portable/` | Source helpers for the separately prepared Windows package |
 
 Run `npm.cmd run docs:screenshots` to recreate the documentation images from an in-memory test store. The [roadmap](docs/ROADMAP.md) defines the 14-stage delivery scope; [progress.json](docs/progress.json) records the final reporting state.
+## Windows installer delivery
+
+Evaluators can use **AEGIS-Setup.exe** without installing Node.js or a browser. The per-user installer bundles the runtime, six examples, an eight-step guided tour, usage guide, academic evaluation terms, privacy information and third-party notices. Start with **Start guided tour** on the home screen. See [installation and evaluator instructions](installer/README.md) for data locations, the 5/0 and 6/5/6 verification journeys, automated checks and uninstall behavior. The executable is not digitally signed. The final course report is a separate deliverable.

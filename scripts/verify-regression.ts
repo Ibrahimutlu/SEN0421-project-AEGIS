@@ -54,6 +54,7 @@ try {
     assert.equal(await page.locator('#example').inputValue(), 'remediation');
     await tabTo(page, page.locator('#scan-button')); await page.keyboard.press('Enter');
     await page.getByText('Audit completed and saved.', { exact: true }).waitFor({ timeout: 40_000 });
+    await tabTo(page, page.locator('.result-nav a[href="#all-tools"]')); await page.keyboard.press('Enter');
     const id = String(store.list(1).items[0].id);
     await tabTo(page, page.locator('#rule')); await page.keyboard.insertText('image-alt');
     assert.equal(await page.locator('.finding').count(), 1);
@@ -87,13 +88,14 @@ try {
     assert.equal(store.getReview(id)?.summary.notTested, 7);
     assert.ok(store.getReview(id)?.items.some(item => item.record.notes === note));
     await check(page, 'saved-review'); await shot(page, `review-${width}`);
-    await tabTo(page, page.locator('#download'), 'Shift+Tab');
+    await tabTo(page, page.locator('#download'));
     const download = page.waitForEvent('download'); await page.keyboard.press('Enter');
     const path = await (await download).path(); assert.ok(path);
     const json = JSON.parse(await readFile(path, 'utf8'));
     assert.equal(json.id, id); assert.equal(json.humanReview.summary.notTested, 7);
     await tabTo(page, page.locator('#history button').first()); await page.keyboard.press('Enter');
     await page.getByText('Saved audit loaded.', { exact: true }).waitFor();
+    await tabTo(page, page.locator('.result-nav a[href="#all-tools"]')); await page.keyboard.press('Enter');
     await page.route('**/api/scans/demo', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":"Synthetic scan unavailable"}' }));
     await tabTo(page, page.locator('#scan-button')); await page.keyboard.press('Enter');
     await page.locator('#error').filter({ hasText: 'Synthetic scan unavailable' }).waitFor();
@@ -104,6 +106,7 @@ try {
     await tabTo(page, page.locator('#example'), 'Shift+Tab'); await page.keyboard.press('Home'); await page.keyboard.press('ArrowDown');
     await tabTo(page, page.locator('#scan-button')); await page.keyboard.press('Enter');
     await page.getByText('Audit completed and saved.', { exact: true }).waitFor({ timeout: 40_000 });
+    await tabTo(page, page.locator('.result-nav a[href="#all-tools"]')); await page.keyboard.press('Enter');
     assert.equal(await page.locator('.finding').count(), 0); await check(page, 'scan-recovered');
     for (const extra of width === 320 ? [390, 768] : []) {
       await page.setViewportSize({ width: extra, height: 960 }); await check(page, 'responsive'); await shot(page, `responsive-${extra}`);

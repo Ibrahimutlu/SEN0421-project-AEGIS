@@ -1,6 +1,6 @@
 {
   "name": "sds-09-accessibility-platform",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -19,6 +19,12 @@
     "demo:delivery": "tsx scripts/demo-delivery.ts",
     "test:ui": "tsx scripts/verify-ui.ts",
     "test:regression": "tsx scripts/verify-regression.ts",
+    "test:ergonomics": "tsx scripts/verify-ergonomics.ts",
+    "test:feedback": "tsx scripts/verify-feedback.ts",
+    "test:onboarding": "tsx scripts/verify-onboarding.ts",
+    "docs:handbook": "node scripts/build-handbook.mjs",
+    "installer:prepare": "node scripts/prepare-installer.mjs",
+    "release:instructor": "node scripts/package-instructor-delivery.mjs",
     "docs:screenshots": "tsx scripts/capture-interface.ts",
     "release:package": "node scripts/package-release.mjs",
     "release:verify": "node scripts/verify-install.mjs",

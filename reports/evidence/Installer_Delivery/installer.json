@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "installation": "Isolated QA program folder",
+  "userData": "Separate retained QA data folder",
+  "steps": [
+    {
+      "name": "install",
+      "exitCode": 0
+    },
+    {
+      "name": "installed-fixtures-and-local-copy",
+      "counts": [
+        5,
+        0,
+        6,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "single-instance",
+      "exitCode": 0
+    },
+    {
+      "name": "native-stop",
+      "exitCode": 0
+    },
+    {
+      "name": "restart-preserves-original-audit",
+      "passed": true
+    },
+    {
+      "name": "reinstall",
+      "exitCode": 0
+    },
+    {
+      "name": "reinstall-preserves-original-audit",
+      "passed": true
+    },
+    {
+      "name": "native-stop",
+      "exitCode": 0
+    },
+    {
+      "name": "uninstall",
+      "exitCode": 0
+    },
+    {
+      "name": "uninstall-preserves-user-data",
+      "passed": true
+    }
+  ],
+  "humanChecksPerformed": false,
+  "scope": "Windows x64 same-machine clean path, reinstall, restart and uninstall; no fresh operating system or signature reputation claim.",
+  "setupBytes": 350144339,
+  "setupSha256": "cde2e3d9874ab30ce9fd17c3e0d50c1e3e019503319f61de9b8dad5fcda35e44"
+}

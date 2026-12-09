@@ -1,0 +1,13 @@
+Redesign AEGIS (Accessibility Evaluation and Guided Improvement System), an existing accessibility audit application. Read DESIGN.md and the attached current-state screenshots before designing. Current screenshots show existing functionality, not a layout to copy exactly. Wavelength reference images, if supplied separately, indicate visual quality and motion coherence; adapt their principles to AEGIS rather than copying their identity.
+
+Keep the geometric AEGIS wordmark, English UI, graphite/mint/cyan Linux-inspired visual language and exactly zero corner radius on every component. Improve typography, spacing, visual hierarchy and navigation substantially. This is a working technical application, not a landing page. Prioritize useful task flows over decorative dashboard charts.
+
+Deliver coherent desktop and mobile designs for: (1) new audit/source selection, (2) audit summary and searchable findings, (3) Suggested improvements and an opened language-tag correction, (4) local-copy selection, diff, rescan and undo, (5) human verification with Not tested/pass/fail and saved observations, (6) history and export. Include loading, error, empty and no-match states. Keep these screens within one consistent design system.
+
+Primary acceptance task: a first-time reviewer runs Remediation preview examples, immediately finds Normalize the declared language tag, opens its exact finding, reviews the proposal, selects the correction, creates a local copy and sees offline counts 6 -> 5. Undo and rescan show 6 again. Make this understandable without external instructions. A recommendation must remain reachable even when previous filters would hide it.
+
+Retain rule/criterion and element search, impact/type filters, removable filter chips, evidence details, saved history, human notes and JSON/HTML/print exports. Do not invent a working AI auto-fix for every finding, a compliance percentage, authentication or collaboration features. A future hosted mode can be considered separately; this version is local.
+
+Use restrained and consistent 140-220 ms motion, accessible contrast, visible keyboard focus and reduced-motion alternatives. Support 1440, 768, 390 and 320 px widths. Keep the information architecture flexible if a better arrangement helps discovery. Explain how each primary task is reached.
+
+Return the editable design, all relevant screens, design-system rules (DESIGN.md) and HTML/CSS or available frontend export. Preserve integration affordances for the existing vanilla HTML/CSS/JavaScript application; do not rewrite the audit engine or claim that a published visual prototype is a working scanning service.

@@ -1,0 +1,3 @@
+(node:24340) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+UI passed: six fixture audits, saved JSON/HTML export, script-free printable report and A4 PDF check, current offline comparisons, export failure/recovery, same-origin crawl/cancellation, local correction/undo/rescan, human review workflows, keyboard evidence, semantic guidance, contrast, private URL rejection and desktop/mobile accessibility checks. No human or screen reader results were asserted.

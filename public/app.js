@@ -14,8 +14,187 @@ const reviewLabels = { 'not-tested': 'Not tested', pass: 'Pass', fail: 'Fail' };
 let historyOffset = 0;
 const labels = { critical: 'Critical', serious: 'Serious', moderate: 'Moderate', minor: 'Minor' };
 const byId = id => document.getElementById(id);
+document.querySelector('aside').prepend(document.querySelector('.workflow-card'));
+let workspaceView = 'home';
+let selectedFindingKey;
+const workspaceModules = {
+  findings: 'findings-panel', improvements: 'improvements', copies: 'local-copy-details',
+  evidence: 'evidence-panel', human: 'human-review-details', export: 'audit-export'
+};
+function setWorkspaceView(view) {
+  if (Object.hasOwn(workspaceModules, view) && !latestReport) view = 'home';
+  workspaceView = view; document.body.dataset.view = view;
+  const home = view === 'home' || view === 'all';
+  document.querySelector('.hero').hidden = !home;
+  document.querySelector('.workflow-card').hidden = !home;
+  document.querySelector('.source-panel').hidden = !home;
+  document.querySelector('.tool-launcher').hidden = !home;
+  byId('audit-empty').hidden = !home || !!latestReport;
+  byId('crawl-workspace').hidden = !home && view !== 'crawl';
+  const aside = document.querySelector('aside'); aside.hidden = !home && !['history', 'project'].includes(view);
+  byId('history-title').closest('section').hidden = view === 'project';
+  byId('progress-title').closest('section').hidden = view === 'history';
+  results.hidden = !latestReport || !['all', ...Object.keys(workspaceModules)].includes(view);
+  for (const [key, id] of Object.entries(workspaceModules)) byId(id).hidden = view !== 'all' && view !== key;
+  document.querySelector('.tool-heading').hidden = !['all', 'copies', 'evidence', 'human'].includes(view);
+  document.querySelector('.next-step').hidden = view !== 'all';
+  for (const nav of document.querySelectorAll('nav')) {
+    for (const link of nav.querySelectorAll('a')) {
+      const active = viewForTarget(link.getAttribute('href')?.slice(1)) === view;
+      link.classList.toggle('nav-active', active);
+      if (active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    }
+  }
+  syncFindingSelection(); refreshAmbient();
+  document.dispatchEvent(new CustomEvent('aegis:view-changed', { detail: { view } }));
+}
+function viewForTarget(id) {
+  if (id === 'main') return 'home';
+  if (id === 'all-tools') return 'all';
+  if (id === 'history-title') return 'history';
+  if (id === 'progress-title') return 'project';
+  if (id === 'crawl-workspace') return 'crawl';
+  return Object.keys(workspaceModules).find(key => workspaceModules[key] === id);
+}
+document.addEventListener('aegis:preview-tool', event => {
+  const view = viewForTarget(event.detail?.target);
+  if (view) setWorkspaceView(view);
+});
+function closeNavigation(restoreFocus = false) {
+  byId('navigation-toggle').setAttribute('aria-expanded', 'false');
+  byId('workspace-navigation').classList.remove('is-open');
+  if (restoreFocus) byId('navigation-toggle').focus();
+}
+byId('navigation-toggle').addEventListener('click', () => {
+  const open = byId('navigation-toggle').getAttribute('aria-expanded') !== 'true';
+  byId('navigation-toggle').setAttribute('aria-expanded', String(open));
+  byId('workspace-navigation').classList.toggle('is-open', open);
+});
+document.addEventListener('keydown', event => { if (event.key === 'Escape' && byId('navigation-toggle').getAttribute('aria-expanded') === 'true') closeNavigation(true); });
 function element(tag, text) { const node = document.createElement(tag); node.textContent = text; return node; }
 function showError(message) { error.textContent = message; error.hidden = false; }
+function refreshAmbient() {
+  const visibleError = [...document.querySelectorAll('[role="alert"]')].some(node => !node.hidden && node.textContent.trim() && node.getClientRects().length);
+  const report = workspaceView === 'copies' && selectedCopy?.currentReport ? selectedCopy.currentReport : latestReport;
+  let signal = 'idle', hue = 265, opacity = .22, message = 'No audit yet';
+  if (document.body.dataset.scanning) {
+    signal = 'scanning'; hue = 220; opacity = .48; message = 'Audit in progress';
+  } else if (visibleError) {
+    signal = 'error'; hue = 355; opacity = .78; message = 'Operation failed · review the error message';
+  } else if (report) {
+    const violations = report.summary.violationRules, review = report.summary.needsReview;
+    const partial = !!report.network?.partial;
+    if (!violations && !review && !partial) {
+      signal = 'clear'; hue = 140; opacity = .62; message = 'No automated findings';
+    } else {
+      const total = Math.max(1, violations + review + report.summary.passedRules);
+      const weights = { critical: 4, serious: 3, moderate: 2, minor: 1 };
+      const impact = report.violations.reduce((sum, item) => sum + (weights[item.impact] ?? 1), 0) / Math.max(1, violations * 4);
+      const volume = 1 - Math.exp(-(violations + review * .5) / 12);
+      const risk = Math.min(1, Math.max(partial || review ? .35 : .08, .6 * (violations + review * .5) / total + .3 * volume + .1 * impact));
+      hue = Math.round(132 * (1 - risk)); opacity = .58 + risk * .2;
+      signal = risk >= .7 ? 'high' : risk >= .4 ? 'moderate' : 'low';
+      message = `${signal === 'high' ? 'High' : signal === 'moderate' ? 'Moderate' : 'Low'} finding load · ${violations} violations · ${review} need review${partial ? ' · Partial scan' : ''}`;
+    }
+  }
+  document.body.dataset.findingSignal = signal;
+  document.body.style.setProperty('--ambient-hue', String(hue));
+  document.body.style.setProperty('--ambient-opacity', String(opacity));
+  if (byId('ambient-status').textContent !== message) byId('ambient-status').textContent = message;
+}
+const alertObserver = new MutationObserver(refreshAmbient);
+for (const node of document.querySelectorAll('[role="alert"]')) alertObserver.observe(node, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true, characterData: true });
+function setGlowPaused(paused) {
+  document.body.dataset.glowPaused = String(paused);
+  byId('glow-motion').setAttribute('aria-pressed', String(paused));
+  byId('glow-motion').textContent = paused ? 'Resume glow' : 'Pause glow';
+}
+try { setGlowPaused(localStorage.getItem('aegis-glow-paused') === 'true'); } catch { setGlowPaused(false); }
+byId('glow-motion').addEventListener('click', () => {
+  const paused = document.body.dataset.glowPaused !== 'true'; setGlowPaused(paused);
+  try { localStorage.setItem('aegis-glow-paused', String(paused)); } catch { /* The preference remains valid for this session. */ }
+});
+const sourceDescriptions = {
+  issues: 'Five known issues. A useful starting point for exploring findings and evidence.',
+  accessible: 'A corrected example with zero automated rule violations. Human checks remain separate.',
+  contrast: 'Text contrast cases with color samples, ratios and manual-review boundaries.',
+  semantics: 'Accessible names, image alternatives, labels and ARIA states that need review.',
+  keyboard: 'Inspect bounded keyboard traversal and focus evidence.',
+  remediation: 'Six improvement previews, including a language-format correction you can test on a local copy.',
+  url: 'Inspect a public page in static mode. Site scripts and signed-in states are excluded.'
+};
+function jumpTo(target) {
+  const module = Object.keys(workspaceModules).find(key => target.id === workspaceModules[key] || target.closest(`#${workspaceModules[key]}`));
+  if (workspaceView !== 'all' && module) setWorkspaceView(module);
+  const finding = target.closest('.finding');
+  if (finding) { selectedFindingKey = finding.dataset.findingKey; syncFindingSelection(); }
+  if (target.matches('details')) target.open = true;
+  const destination = target.classList.contains('remediation') ? 'findings-panel' : target.id;
+  for (const nav of document.querySelectorAll('nav')) {
+    const active = nav.querySelector(`a[href="#${destination}"]`);
+    if (!active) continue;
+    for (const link of nav.querySelectorAll('a')) { link.removeAttribute('aria-current'); link.classList.remove('nav-active'); }
+    active.setAttribute('aria-current', 'location'); active.classList.add('nav-active');
+  }
+  target.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  (target.matches('details') ? target.querySelector('summary') : target).focus({ preventScroll: true });
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || link.classList.contains('skip') || link.getAttribute('href') === '#') return;
+  const targetId = link.getAttribute('href').slice(1);
+  const view = viewForTarget(targetId);
+  if (view) setWorkspaceView(view);
+  closeNavigation();
+  const target = targetId === 'all-tools' ? results : byId(targetId);
+  if (!target || target.hidden || target.closest('[hidden]')) return;
+  event.preventDefault();
+  if (!target.matches('details') && !target.hasAttribute('tabindex')) target.tabIndex = -1;
+  jumpTo(target);
+});
+setWorkspaceView('home');
+function clearFilters() {
+  for (const id of ['kind', 'impact']) byId(id).value = 'all';
+  for (const id of ['rule', 'element']) byId(id).value = '';
+}
+byId('clear-filters').addEventListener('click', () => { clearFilters(); renderFindings(); byId('rule').focus(); });
+function renderActiveFilters() {
+  const list = byId('active-filters'); list.replaceChildren();
+  const names = { kind: 'Type', impact: 'Impact', rule: 'Search', element: 'Element' };
+  for (const id of Object.keys(names)) {
+    const control = byId(id), value = control.value.trim();
+    if (!value || value === 'all') continue;
+    const label = control.tagName === 'SELECT' ? control.selectedOptions[0].textContent : value;
+    const remove = element('button', `${names[id]}: ${label} ×`); remove.type = 'button'; remove.className = 'filter-chip';
+    remove.title = `Remove ${names[id].toLowerCase()} filter`;
+    remove.addEventListener('click', () => { control.value = control.tagName === 'SELECT' ? 'all' : ''; renderFindings(); control.focus(); });
+    list.append(remove);
+  }
+  byId('clear-filters').hidden = !list.childElementCount;
+}
+function renderImprovements() {
+  const items = latestReport.remediation?.items ?? [], list = byId('improvement-list'); list.replaceChildren();
+  byId('improvement-count').textContent = `${items.length} ${items.length === 1 ? 'recommendation' : 'recommendations'}`;
+  if (!items.length) {
+    const empty = element('p', latestReport.summary.violationRules === 0 && latestReport.summary.needsReview === 0
+      ? 'No automated improvement previews for this audit. Continue with human checks before drawing a conformance conclusion.'
+      : 'No supported improvement previews for this audit. Review the findings and supporting evidence.');
+    empty.className = 'hint'; list.append(empty);
+  }
+  for (const suggestion of items) {
+    const open = element('button', ''); open.type = 'button'; open.className = 'improvement-link';
+    open.title = 'Open this improvement in its finding';
+    const title = element('strong', suggestion.title), meta = element('span', `${suggestion.ruleId} · ${suggestion.decision === 'deterministic-candidate' ? 'Local correction available' : 'Human decision required'}`);
+    open.append(title, meta, element('i', '↗')); open.lastChild.setAttribute('aria-hidden', 'true');
+    open.addEventListener('click', () => {
+      clearFilters(); byId('rule').value = suggestion.ruleId; renderFindings();
+      const details = [...byId('findings').querySelectorAll('.remediation')].find(node => node.dataset.suggestionId === suggestion.id);
+      if (details) jumpTo(details);
+    });
+    list.append(open);
+  }
+  byId('next-step-text').textContent = items.length ? 'Choose an improvement below, or search the findings by rule, element or recommendation.' : 'Review the audit evidence and record the human checks you perform.';
+}
 function exportButtons(disabled) {
   for (const id of ['download', 'download-html', 'print-report']) byId(id).disabled = disabled;
 }
@@ -25,6 +204,11 @@ function copyButtons() {
   byId('copy-reload').disabled = copyBusy; byId('copy-select').disabled = copyBusy;
   byId('copy-undo').disabled = copyBusy || !selectedCopy || selectedCopy.state !== 'applied';
   byId('copy-rescan').disabled = copyBusy || !selectedCopy;
+  byId('copy-selection').textContent = selectedCorrections.size
+    ? '1 reviewed correction selected. Create a local copy to compare the change and run an offline audit.'
+    : 'No correction selected. Open a recommendation in Suggested improvements to begin.';
+  document.querySelectorAll('.copy-next').forEach(node => { node.hidden = !selectedCorrections.has(node.dataset.suggestionId); });
+  refreshAmbient();
 }
 function renderCopy(copy) {
   selectedCopy = copy; byId('copy-current').hidden = false;
@@ -189,25 +373,66 @@ byId('example').addEventListener('change', () => {
   byId('url-field').hidden = !url;
   byId('url').required = url;
   byId('url').disabled = !url;
+  byId('source-help').textContent = sourceDescriptions[byId('example').value];
 });
 
+function syncFindingSelection(focus = false) {
+  const articles = [...byId('findings').querySelectorAll('.finding')];
+  if (!articles.some(node => node.dataset.findingKey === selectedFindingKey)) selectedFindingKey = articles[0]?.dataset.findingKey;
+  const index = articles.findIndex(node => node.dataset.findingKey === selectedFindingKey);
+  for (const article of articles) {
+    article.hidden = workspaceView === 'findings' && article.dataset.findingKey !== selectedFindingKey;
+    for (const evidence of article.querySelectorAll('.node-evidence')) if (workspaceView === 'all') evidence.open = true;
+  }
+  for (const button of byId('finding-index').querySelectorAll('button')) {
+    const active = button.dataset.findingKey === selectedFindingKey;
+    if (active) button.setAttribute('aria-current', 'true'); else button.removeAttribute('aria-current');
+  }
+  byId('finding-select').value = selectedFindingKey ?? '';
+  byId('finding-select').disabled = !articles.length;
+  byId('finding-previous').disabled = index <= 0;
+  byId('finding-next').disabled = index < 0 || index >= articles.length - 1;
+  byId('finding-position').textContent = articles.length ? `${index + 1} / ${articles.length}` : '0 / 0';
+  if (focus && index >= 0) {
+    byId('findings').scrollTop = 0;
+    articles[index].querySelector('h4').focus({ preventScroll: true });
+  }
+}
+function moveFinding(direction) {
+  const articles = [...byId('findings').querySelectorAll('.finding')];
+  const index = articles.findIndex(node => node.dataset.findingKey === selectedFindingKey);
+  const next = articles[index + direction];
+  if (next) { selectedFindingKey = next.dataset.findingKey; syncFindingSelection(true); }
+}
+byId('finding-previous').addEventListener('click', () => moveFinding(-1));
+byId('finding-next').addEventListener('click', () => moveFinding(1));
+byId('finding-select').addEventListener('change', () => { selectedFindingKey = byId('finding-select').value; syncFindingSelection(true); });
 function renderFindings() {
   if (!latestReport) return;
   const kind = byId('kind').value, impact = byId('impact').value;
   const rule = byId('rule').value.trim().toLowerCase(), query = byId('element').value.trim().toLowerCase();
   const findings = byId('findings'); findings.replaceChildren();
+  byId('finding-index').replaceChildren(); byId('finding-select').replaceChildren();
+  renderActiveFilters();
   const all = [...latestReport.violations.map(item => ({ ...item, kind: 'violation' })), ...latestReport.incomplete.map(item => ({ ...item, kind: 'incomplete' }))];
   let count = 0;
   for (const finding of all) {
     if (kind !== 'all' && finding.kind !== kind) continue;
     if (impact !== 'all' && (finding.impact ?? 'unknown') !== impact) continue;
-    if (rule && !`${finding.id} ${finding.help} ${finding.criteria.map(item => item.code).join(' ')}`.toLowerCase().includes(rule)) continue;
+    const recommendationText = latestReport.remediation?.items.filter(item => item.ruleId === finding.id && item.findingKind === finding.kind).map(item => `${item.title} ${item.recommendation}`).join(' ') ?? '';
+    if (rule && !`${finding.id} ${finding.help} ${finding.criteria.map(item => item.code).join(' ')} ${recommendationText}`.toLowerCase().includes(rule)) continue;
     const nodes = finding.nodes.filter(node => !query || `${node.html} ${JSON.stringify(node.target)}`.toLowerCase().includes(query));
     if (!nodes.length) continue;
     count++;
     const article = element('article', ''); article.className = 'finding';
+    article.id = `finding-${count}`; article.dataset.findingKey = `${finding.kind}:${finding.id}`;
     article.dataset.impact = finding.impact ?? 'unknown';
-    article.append(element('h4', finding.help));
+    const heading = element('h4', finding.help); heading.tabIndex = -1; article.append(heading);
+    const indexButton = element('button', ''); indexButton.type = 'button'; indexButton.dataset.findingKey = article.dataset.findingKey; indexButton.setAttribute('aria-controls', article.id);
+    indexButton.append(element('strong', finding.help), element('span', `${labels[finding.impact] ?? 'Review'} · ${nodes.length} elements · ${finding.id}`));
+    indexButton.addEventListener('click', () => { selectedFindingKey = article.dataset.findingKey; syncFindingSelection(true); });
+    byId('finding-index').append(indexButton);
+    const option = element('option', `${count}. ${finding.help}`); option.value = article.dataset.findingKey; byId('finding-select').append(option);
     article.append(element('p', `${finding.kind === 'incomplete' ? 'Needs review' : 'Violation'} · ${labels[finding.impact] ?? 'Unspecified impact'} · ${finding.id} · ${nodes.length} matching elements`));
     if (finding.guidance) {
       const details = document.createElement('details'); details.className = 'semantic-guidance';
@@ -219,11 +444,13 @@ function renderFindings() {
       article.append(details);
     }
     for (const node of nodes) {
-      article.append(element('code', node.html), element('p', `Selector: ${JSON.stringify(node.target)}`));
-      if (node.failureSummary) article.append(element('p', node.failureSummary));
+      const evidence = document.createElement('details'); evidence.className = 'node-evidence'; evidence.open = workspaceView === 'all';
+      evidence.append(element('summary', `Affected element: ${JSON.stringify(node.target)}`), element('code', node.html));
+      if (node.failureSummary) evidence.append(element('p', node.failureSummary));
+      article.append(evidence);
       const suggestions = latestReport.remediation?.items.filter(item => item.ruleId === finding.id && item.findingKind === finding.kind && JSON.stringify(item.target) === JSON.stringify(node.target)) ?? [];
       for (const suggestion of suggestions) {
-        const details = document.createElement('details'); details.className = 'remediation';
+        const details = document.createElement('details'); details.className = 'remediation'; details.dataset.suggestionId = suggestion.id;
         details.append(element('summary', `Remediation: ${suggestion.title}`));
         details.append(element('p', `${suggestion.decision === 'deterministic-candidate' ? 'Deterministic candidate' : 'Human decision required'} · Not applied`));
         details.append(element('p', suggestion.recommendation));
@@ -241,6 +468,8 @@ function renderFindings() {
           const choice = document.createElement('input'); choice.type = 'checkbox'; choice.checked = selectedCorrections.has(suggestion.id);
           choice.addEventListener('change', () => { if (choice.checked) selectedCorrections.add(suggestion.id); else selectedCorrections.delete(suggestion.id); copyButtons(); });
           label.append(choice, document.createTextNode('Apply this reviewed language-format correction to a local copy')); details.append(label);
+          const next = element('a', 'Continue to local copy →'); next.href = '#local-copy-details'; next.className = 'button-link copy-next'; next.dataset.suggestionId = suggestion.id; next.hidden = !choice.checked;
+          details.append(next);
         }
         article.append(details);
       }
@@ -251,7 +480,12 @@ function renderFindings() {
     article.append(links); findings.append(article);
   }
   byId('filtered-count').textContent = `${count} of ${all.length} finding groups shown.`;
-  if (!count) findings.append(element('p', 'No findings match these filters.'));
+  if (!count) {
+    const empty = element('div', ''); empty.className = 'empty-state';
+    empty.append(element('h4', all.length ? 'No findings match these filters.' : 'No automated findings in this audit.'), element('p', all.length ? 'Remove an active filter or clear all filters to see the other findings.' : 'Continue with the human verification checklist. Automated results cover only the tested rules and states.'));
+    findings.append(empty);
+  }
+  syncFindingSelection();
 }
 
 function showReport(report) {
@@ -261,6 +495,12 @@ function showReport(report) {
   byId('review-error').hidden = true; byId('review-status').textContent = ''; byId('review-summary').textContent = 'Loading checklist...';
   exportButtons(true); byId('export-status').textContent = ''; byId('export-error').hidden = true;
   latestReport = report;
+  selectedFindingKey = undefined;
+  for (const entry of byId('history').querySelectorAll('button')) {
+    if (entry.dataset.auditId === report.id) entry.setAttribute('aria-current', 'true'); else entry.removeAttribute('aria-current');
+  }
+  byId('audit-empty').hidden = true;
+  document.querySelectorAll('[data-audit-nav]').forEach(node => { node.hidden = false; });
   ++copyEpoch; selectedCopy = undefined; copyBusy = false; selectedCorrections.clear();
   byId('copy-current').hidden = true; byId('copy-saved').hidden = true; byId('copy-error').hidden = true; byId('copy-status').textContent = 'Loading saved local copies...';
   byId('copy-info').textContent = report.sourceSnapshot?.available
@@ -341,7 +581,7 @@ function showReport(report) {
   } else {
     byId('keyboard-info').textContent = 'This saved audit predates keyboard evidence. Run a new audit to collect a bounded traversal sample.';
   }
-  renderFindings(); results.hidden = false;
+  renderImprovements(); renderFindings(); setWorkspaceView('improvements');
   void loadReview(report.id, ++reviewEpoch);
 }
 
@@ -351,7 +591,12 @@ form.addEventListener('submit', async event => {
   ++copyEpoch; selectedCopy = undefined; selectedCorrections.clear(); copyBusy = false;
   rememberReviewDraft(); ++reviewEpoch; reviewState = undefined; selectedCheck = undefined;
   event.preventDefault(); button.disabled = true; error.hidden = true; results.hidden = true; latestReport = undefined;
+  setWorkspaceView('home');
+  document.body.dataset.scanning = 'true'; form.setAttribute('aria-busy', 'true');
+  byId('audit-empty').hidden = false; byId('audit-empty').querySelector('h3').textContent = 'Inspecting your page…'; byId('audit-empty').querySelector('p').textContent = 'Collecting automated findings and supporting evidence. Results will appear when the audit finishes.';
+  document.querySelectorAll('[data-audit-nav]').forEach(node => { node.hidden = true; });
   status.textContent = 'Auditing the page in Chromium...';
+  refreshAmbient();
   try {
     const example = byId('example').value;
     const response = await fetch(example === 'url' ? '/api/scans' : '/api/scans/demo', {
@@ -361,8 +606,8 @@ form.addEventListener('submit', async event => {
     const report = await response.json();
     if (!response.ok) throw new Error(report.error ?? 'The scan request failed.');
     showReport(report); status.textContent = 'Audit completed and saved.'; await loadHistory(true);
-  } catch (failure) { status.textContent = 'The audit could not be completed.'; showError(failure.message); }
-  finally { button.disabled = false; }
+  } catch (failure) { status.textContent = 'The audit could not be completed.'; showError(failure.message); byId('audit-empty').querySelector('h3').textContent = 'Ready to try again'; byId('audit-empty').querySelector('p').textContent = 'Check the message above, choose a source and start a new audit. Saved audits remain available in History.'; }
+  finally { button.disabled = false; form.removeAttribute('aria-busy'); delete document.body.dataset.scanning; refreshAmbient(); }
 });
 
 async function downloadAudit(format) {
@@ -401,6 +646,8 @@ async function loadHistory(reset = false) {
     const history = await response.json();
     for (const item of history.items) {
       const row = document.createElement('li'); const open = element('button', `${item.target} · ${item.violations} ${item.violations === 1 ? 'violation' : 'violations'}`); open.className = 'history-link';
+      open.dataset.auditId = item.id;
+      if (item.id === latestReport?.id) open.setAttribute('aria-current', 'true');
       open.addEventListener('click', async () => {
         try {
           const response = await fetch(`/api/scans/${encodeURIComponent(item.id)}`);
@@ -412,6 +659,7 @@ async function loadHistory(reset = false) {
     }
     historyOffset += history.items.length;
     byId('history-status').textContent = `${history.total} saved ${history.total === 1 ? 'audit' : 'audits'}.`;
+    byId('history-empty').hidden = history.total > 0;
     byId('load-history').hidden = historyOffset >= history.total;
   } catch { byId('history-status').textContent = 'History could not be loaded.'; }
 }

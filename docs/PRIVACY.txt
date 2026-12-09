@@ -1,0 +1,25 @@
+AEGIS - Privacy and Data Notice
+Document version: 1.0
+
+AEGIS is a local academic application, not a hosted account service. It does not implement analytics, advertising, cloud synchronization, online activation or an automatic application-update service.
+
+Data stored
+Saved audits can include target URLs, scan times, engine versions, HTML fragments, selectors, colors, keyboard observations and findings. Local-copy records include sanitized HTML, patches and hashes. Human verification records contain the reviewer, environment, notes and evidence references entered by the user. Crawl records retain requested page outcomes. A local log records application startup and diagnostics. The bundled browser stores a local profile, which can include UI preferences and browsing state.
+
+Where data is stored
+In the installed edition, the default Windows location is %LOCALAPPDATA%\AEGIS\data, with diagnostics in %LOCALAPPDATA%\AEGIS\logs. The database is scans.sqlite, and the browser profile is in data\browser-profile. Program files are installed separately. An explicitly configured data location may override that default.
+The portable SDS-09_Final folder instead keeps data and logs beside the application. The source checkout uses its configured SQLite path. A fresh installer does not include the developer's history or browser profile.
+
+Network activity
+Built-in examples, the guide and the tour are available locally. Public URL scans make DNS and website requests from the computer running AEGIS; remote services can observe those requests and the computer's network address. Following external reference links also contacts their websites. The operating system and bundled browser may have their own behavior and notices; AEGIS does not present their independent services as its own data collection.
+
+Sharing and exports
+AEGIS does not automatically upload saved audit records. JSON, HTML, patches and printed/PDF copies can contain evidence and human-entered text. The user decides where downloads are saved and with whom they are shared. Evidence references are text, not an attachment upload service. Other people with access to the Windows account, data folder or exports may be able to read them. The database is not claimed to be encrypted.
+
+Retention and deletion
+Records remain until the user deliberately removes the relevant local data. Close AEGIS and back up the entire data folder, including SQLite WAL/SHM files, before copying or removing it. Uninstall deliberately preserves the installed edition's user-data folder. To erase retained installed data after backup and shutdown, remove %LOCALAPPDATA%\AEGIS. Exported files remain wherever the user saved them and must be managed separately. No retention period or verified secure-erasure process is promised.
+
+Preferences
+Welcome-card dismissal and the glow pause preference are stored in the local browser profile. No tracking identifier is generated for an external analytics service. A changed localhost port can result in a separate browser storage origin; the tour can always be reopened from Help.
+
+This notice describes the application's implemented behavior. It is not a claim of privacy certification or a substitute for an institution's own data-handling rules.

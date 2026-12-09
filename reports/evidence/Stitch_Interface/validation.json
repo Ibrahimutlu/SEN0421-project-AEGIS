@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "referenceInputs": [
+    {
+      "name": "aegis_design_system.md",
+      "bytes": 9563,
+      "sha256": "d2f033a0691458ea37b6b5217b71bdabfef8b729aac9b40394c5395eb54b2f90"
+    },
+    {
+      "name": "code.html",
+      "bytes": 16206,
+      "sha256": "df5e4411d329ea9f4cb5966313ab544746d813ab4d6c564b2d993e2861791ead"
+    },
+    {
+      "name": "code (1).html",
+      "bytes": 22619,
+      "sha256": "2a66dac0bcb00018843994f9f619041e0a31370baf6d3cace777a6ef59d56135"
+    },
+    {
+      "name": "code (2).html",
+      "bytes": 31519,
+      "sha256": "563abae121ef521992303c5ddebca5d67eb48525d80af9e96fe8f009817f072b"
+    },
+    {
+      "name": "code (3).html",
+      "bytes": 16085,
+      "sha256": "a628bc3d2d85cc6a78e7ed81262fddec73d89169ba5263f8b7580f35c4617065"
+    },
+    {
+      "name": "screen.svg",
+      "bytes": 1349,
+      "sha256": "4b2c307c87f4c2f28affea7761ddfb46b53f0a8e589395dcbda5a1c0cf20682d"
+    },
+    {
+      "name": "stitch_prompt_7895b7.txt",
+      "bytes": 2638,
+      "sha256": "7895b7d433e56691a302b4577cc6280499a99b3aacbc65404c919659596737de"
+    }
+  ],
+  "product": "AEGIS",
+  "controlRadius": 6,
+  "panelRadius": 8,
+  "modules": [
+    "home",
+    "findings",
+    "improvements",
+    "copies",
+    "evidence",
+    "human",
+    "export",
+    "history",
+    "crawl",
+    "project",
+    "all"
+  ],
+  "backendChanges": false,
+  "deploymentPerformed": false,
+  "humanChecksPerformed": false,
+  "visualReview": "Generated UI/keyboard screenshots and dedicated desktop/mobile module captures reviewed.",
+  "automatedTests": 56,
+  "responsiveKeyboardStates": 14
+}

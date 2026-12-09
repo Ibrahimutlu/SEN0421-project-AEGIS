@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "product": "AEGIS",
+  "automatedTests": 56,
+  "fixtureUiSuite": true,
+  "desktopMobileBrandingVisuallyReviewed": true,
+  "stitchKit": "C:/Users/ibrah/Desktop/AEGIS_Stitch_Kit",
+  "onlineDeploymentPerformed": false,
+  "backendPoliciesChanged": false,
+  "humanChecksPerformed": false
+}

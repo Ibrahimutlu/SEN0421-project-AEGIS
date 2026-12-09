@@ -29,10 +29,15 @@ try {
   await page.goto(`http://127.0.0.1:${address.port}`);
   await page.getByText(/14 stages completed/).waitFor();
   await page.keyboard.press('Tab'); assert.equal(await page.locator(':focus').textContent(), 'Skip to content');
+  const allTools = async () => { await page.locator('.result-nav a[href="#all-tools"]').click(); };
   const run = async (source: string) => {
+    const home = page.locator('#workspace-navigation a[href="#main"]');
+    if (!await home.isVisible()) await page.locator('#navigation-toggle').click();
+    await home.click();
     await page.getByLabel('Scan source').selectOption(source);
     await page.getByRole('button', { name: 'Start audit' }).click();
     await page.getByText('Audit completed and saved.', { exact: true }).waitFor({ timeout: 30_000 });
+    await allTools();
   };
   await run('issues');
   assert.equal(await page.locator('.finding').count(), 5);
@@ -48,7 +53,7 @@ try {
   const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Download JSON report' }).click();
   assert.ok((await download).suggestedFilename().endsWith('.json'));
   await page.reload(); await page.getByRole('button', { name: 'fixture:issues', exact: false }).click();
-  await page.getByText('Saved audit loaded.', { exact: true }).waitFor(); assert.equal(await page.locator('.finding').count(), 5);
+  await page.getByText('Saved audit loaded.', { exact: true }).waitFor(); await allTools(); assert.equal(await page.locator('.finding').count(), 5);
   const report = await auditPage(page, 'local-interface'); assert.equal(report.violations.length, 0, JSON.stringify(report.violations));
   await mkdir(new URL('../artifacts/', import.meta.url), { recursive: true });
   await page.screenshot({ path: fileURLToPath(new URL('../artifacts/desktop.png', import.meta.url)), fullPage: true });
@@ -103,7 +108,7 @@ try {
   assert.equal(downloaded.keyboardReview.mode, 'controlled-fixture');
   assert.deepEqual(downloaded.keyboardReview.steps, store.get(downloaded.id)?.keyboardReview.steps);
   await page.reload(); await page.getByRole('button', { name: 'fixture:keyboard', exact: false }).click();
-  await page.getByText('Saved audit loaded.', { exact: true }).waitFor();
+  await page.getByText('Saved audit loaded.', { exact: true }).waitFor(); await allTools();
   await page.getByText('Keyboard behavior evidence', { exact: true }).click();
   assert.deepEqual(await page.locator('#keyboard-steps tr').allTextContents(), order);
   const keyboardUI = await auditPage(page, 'keyboard-interface');
@@ -167,7 +172,7 @@ try {
   assert.ok(exported.humanReview.items.find((item: { id: string }) => item.id === 'reader-controls').record.notes.includes('second-view record'));
   assert.ok(!JSON.stringify(exported.humanReview).includes(exportDraft));
   await page.reload(); await page.getByRole('button', { name: 'fixture:keyboard', exact: false }).click();
-  await page.getByText('Saved audit loaded.', { exact: true }).waitFor();
+  await page.getByText('Saved audit loaded.', { exact: true }).waitFor(); await allTools();
   await page.getByText('Human verification checklist', { exact: true }).click();
   await page.locator('#review-form').waitFor({ state: 'visible' });
   await page.getByLabel('Check to record', { exact: true }).selectOption('reader-controls');
@@ -203,7 +208,7 @@ try {
   assert.deepEqual(remediationReport.remediation, store.get(remediationReport.id)?.remediation);
   assert.equal(remediationReport.humanReview.summary.notTested, 7);
   await page.reload(); await page.getByRole('button', { name: 'fixture:remediation', exact: false }).click();
-  await page.getByText('Saved audit loaded.', { exact: true }).waitFor();
+  await page.getByText('Saved audit loaded.', { exact: true }).waitFor(); await allTools();
   await page.getByText('Remediation: Normalize the declared language tag', { exact: true }).click();
   assert.ok((await page.locator('.remediation[open] pre code').textContent())?.includes('en_US'));
   await page.getByLabel('Apply this reviewed language-format correction to a local copy', { exact: true }).check();
@@ -292,7 +297,7 @@ try {
   await page.setViewportSize({ width: 1440, height: 1080 });
   await page.locator('#local-copy-details').screenshot({ path: fileURLToPath(new URL('../artifacts/stage10-restored-desktop.png', import.meta.url)) });
   await page.reload(); await page.getByRole('button', { name: 'fixture:remediation', exact: false }).click();
-  await page.getByText('Saved audit loaded.', { exact: true }).waitFor();
+  await page.getByText('Saved audit loaded.', { exact: true }).waitFor(); await allTools();
   await page.getByText('Local remediation workspace', { exact: true }).click();
   await page.getByRole('heading', { name: /Local copy · Baseline restored/ }).waitFor();
   assert.equal(await page.getByLabel('Saved local copy', { exact: true }).inputValue(), copyId);
@@ -303,7 +308,7 @@ try {
   for (const finding of [...legacy.violations, ...legacy.incomplete]) delete finding.guidance;
   store.save(legacy);
   await page.reload(); await page.getByRole('button', { name: 'legacy-saved-audit', exact: false }).click();
-  await page.getByText('Saved audit loaded.', { exact: true }).waitFor();
+  await page.getByText('Saved audit loaded.', { exact: true }).waitFor(); await allTools();
   assert.equal(await page.locator('.finding').count(), 5);
   assert.ok((await page.locator('#image-review-info').textContent())?.includes('predates image context review'));
   assert.ok((await page.locator('#keyboard-info').textContent())?.includes('predates keyboard evidence'));
@@ -337,6 +342,7 @@ try {
   assert.ok((await page.locator('#crawl-skipped').textContent())?.includes('1 duplicates, 1 outside origin'));
   await page.getByRole('button', { name: `Open page audit: ${crawlOrigin}/child`, exact: true }).click();
   await page.locator('#target').filter({ hasText: '/child' }).waitFor();
+  await allTools();
   assert.ok((await page.locator('#target').textContent())?.includes('/child'));
   await page.locator('#review-summary').filter({ hasText: '7 not tested' }).waitFor();
   await page.setViewportSize({ width: 1440, height: 1600 });

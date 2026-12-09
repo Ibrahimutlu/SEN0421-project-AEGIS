@@ -1,0 +1,188 @@
+{
+  "guide": {
+    "title": "AEGIS usage guide",
+    "blocks": [
+      {
+        "heading": "Start and stop",
+        "text": "Open AEGIS from the Desktop or Start menu. The bundled local service and browser start together; no separate Node.js installation or account is required. In the installed edition, closing all AEGIS app windows stops the local service. The Start menu also provides Stop AEGIS. The portable START.cmd/STOP.cmd workflow remains available."
+      },
+      {
+        "heading": "Choose a sample or public page",
+        "items": [
+          "Example with known issues: five automatic rule groups.",
+          "Corrected example: zero selected automatic violations; human checks remain separate.",
+          "Contrast test cases: inspect exact ratios and uncertain visual cases.",
+          "Accessible names and ARIA examples: review names, labels, roles and image context.",
+          "Keyboard behavior examples: inspect bounded Tab/Shift+Tab evidence.",
+          "Remediation preview examples: six recommendations and a reviewed language-format correction.",
+          "Public web address: static public HTTP/HTTPS scan with network restrictions; Internet access is needed."
+        ]
+      },
+      {
+        "heading": "Finding navigation",
+        "text": "After an audit, Improvements opens first. Choose a recommendation to open its exact finding. Findings provides an index, Previous/Next controls and a mobile selector. Affected element discloses raw HTML and failure evidence. Filters change the display only. The combined All tools view is available for a full inspection."
+      },
+      {
+        "heading": "Reversible correction",
+        "text": "Run Remediation preview examples. Select Normalize the declared language tag, inspect its conditions and diff, and select the reviewed-language checkbox. Continue to local copy, then Create local copy. The isolated offline counts are 6 before and 5 after. Undo and Rescan return to 6. A local copy never edits the external site or original audit."
+      },
+      {
+        "heading": "Human checks and sharing",
+        "text": "Leave unperformed human checks as Not tested. Save actual observations before export. Pass/Fail requires reviewer, environment, notes, evidence and confirmation that the check was performed. Export JSON, HTML or a printable report from Export report. Exports include saved records; unsaved drafts are excluded."
+      },
+      {
+        "heading": "History and local data",
+        "text": "History reopens saved audits. Installed data normally lives at %LOCALAPPDATA%\\AEGIS\\data, with logs at %LOCALAPPDATA%\\AEGIS\\logs. The portable edition uses its own data/logs folders. Stop AEGIS before backing up the entire data folder. Uninstall preserves installed user data."
+      },
+      {
+        "heading": "Crawls and limits",
+        "text": "Use Site crawl from New audit for a bounded exact-origin crawl: up to 10 page attempts and depth 2. Completed work survives page failures or cancellation. A single scan/crawl/copy job runs at a time; wait for the current job to finish. Network failures are explicit errors, not successful empty audits."
+      },
+      {
+        "heading": "Notification glow and accessibility",
+        "text": "The bottom glow reflects original automated findings and their impact. Green means no automated findings, not certified accessibility. Larger loads move toward amber/red. Pause glow stops drifting motion. Reduced-motion preferences keep it static. Native pointer and keyboard focus remain available."
+      },
+      {
+        "heading": "Troubleshooting",
+        "text": "If launch fails, open the installed logs folder and check application.log. Keep the installed files together and use the included Stop AEGIS command before retrying. Public scans need Internet; use built-in examples to separate a network issue from an installation issue. Restart does not erase audits. The runtime was verified on Windows x64; assistive-technology sessions remain separate."
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms and conditions",
+    "blocks": [
+      {
+        "heading": "AEGIS - Academic Evaluation Terms and Conditions",
+        "text": "Document version: 1.0 | Application delivery: 1.1.0"
+      },
+      {
+        "heading": "1. Purpose and permitted use",
+        "text": "AEGIS (Accessibility Evaluation and Guided Improvement System) is the SEN0421 / SDS-09 academic project. This package is supplied for teaching, project assessment, demonstrations and local accessibility review. You may install and run the supplied application for those purposes. No subscription, payment, hosted account or online activation is provided. Uses or redistribution outside the course should be agreed with the project team, subject to the independent rights granted by third-party licenses."
+      },
+      {
+        "heading": "2. What the application does",
+        "text": "The application runs a local web service and uses a bundled browser. Built-in examples can be audited without Internet access. Public URL scans require a network connection and inspect a bounded static representation. Author scripts, signed-in states, frames and many dynamic interactions are excluded. Results identify selected WCAG 2.1 A/AA rule findings and supporting observations; they are not an exhaustive evaluation or certification."
+      },
+      {
+        "heading": "3. Responsible scanning",
+        "text": "Use public scanning only for sites you own, are authorized to assess, or may legitimately inspect. Respect applicable site terms and access restrictions. Do not submit credentials, private network addresses, confidential material or addresses containing secrets. Do not use AEGIS to bypass access controls, overload a service or attack another system. The application's request limits and network restrictions remain in effect."
+      },
+      {
+        "heading": "4. Review and remediation limits",
+        "text": "Zero automated findings does not establish full WCAG conformance, legal compliance, screen reader compatibility or fitness for a particular user. Human observations must describe checks actually performed. Leave unperformed checks as Not tested. Supported deterministic corrections affect a separate sanitized offline copy only. Semantic recommendations require a reviewer decision. External websites and their source files are not changed. Offline before/after counts describe the same offline baseline, not the original live website."
+      },
+      {
+        "heading": "5. Data and user responsibilities",
+        "text": "Audits may contain URLs, page fragments, selectors, hashes, notes and evidence references. Keep sensitive material out of scans and notes, protect your Windows account, and review exported reports before sharing them. Data is stored locally as explained in the Privacy and Data Notice. Stop AEGIS before backing up or moving its data. Keep your own backup of work you need to retain."
+      },
+      {
+        "heading": "6. Academic status, accuracy and support",
+        "text": "This is an academic delivery with documented automated checks and declared limits. The team does not promise uninterrupted operation, complete defect detection or suitability for regulated decisions. Independently verify important findings before relying on them. No paid support, service-level agreement, certification or institutional endorsement is offered. Nothing here removes rights that cannot lawfully be excluded."
+      },
+      {
+        "heading": "7. Project responsibility",
+        "text": "The delivery is a group project. İbrahim Mutlu (2200005270) is the group leader and primary coordinator for planning, cross-module integration, release preparation and instructor delivery. The leader has confirmed that these cross-cutting responsibilities form the larger part of his project role. This statement records responsibility allocation; it is not a measured percentage, timesheet, sole-authorship claim or personal assumption of unlimited legal liability. Other team roles remain acknowledged in About and Team."
+      },
+      {
+        "heading": "8. Third-party software and rights",
+        "text": "Node.js, Chromium, Playwright, axe-core, dependencies and fonts remain subject to their own licenses and notices. These terms do not restrict rights granted by those licenses or transfer third-party ownership. License texts and notices are included in THIRD_PARTY_NOTICES and dependency folders. The unmodified axe-core JavaScript source and MPL 2.0 license are included under app/node_modules/axe-core; the installed source can be inspected without contacting the project team."
+      },
+      {
+        "heading": "9. Installation and removal",
+        "text": "The installer requests acknowledgement of these terms before interactive installation. Software files and user data are kept separately in installed mode. Uninstall removes the program and shortcuts while retaining user data for deliberate backup or deletion. The portable package retains its own data folder. See the Guide for paths and removal instructions. The final course report is delivered separately and is not revised by installing this application."
+      },
+      {
+        "heading": "10. Questions and project contact",
+        "text": "For course-delivery questions, contact group leader İbrahim Mutlu through the established course or project communication channel. No public support email or company contact is asserted by this package."
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy and data",
+    "blocks": [
+      {
+        "heading": "AEGIS - Privacy and Data Notice",
+        "text": "Document version: 1.0"
+      },
+      {
+        "text": "AEGIS is a local academic application, not a hosted account service. It does not implement analytics, advertising, cloud synchronization, online activation or an automatic application-update service."
+      },
+      {
+        "heading": "Data stored",
+        "text": "Saved audits can include target URLs, scan times, engine versions, HTML fragments, selectors, colors, keyboard observations and findings. Local-copy records include sanitized HTML, patches and hashes. Human verification records contain the reviewer, environment, notes and evidence references entered by the user. Crawl records retain requested page outcomes. A local log records application startup and diagnostics. The bundled browser stores a local profile, which can include UI preferences and browsing state."
+      },
+      {
+        "heading": "Where data is stored",
+        "text": "In the installed edition, the default Windows location is %LOCALAPPDATA%\\AEGIS\\data, with diagnostics in %LOCALAPPDATA%\\AEGIS\\logs. The database is scans.sqlite, and the browser profile is in data\\browser-profile. Program files are installed separately. An explicitly configured data location may override that default. The portable SDS-09_Final folder instead keeps data and logs beside the application. The source checkout uses its configured SQLite path. A fresh installer does not include the developer's history or browser profile."
+      },
+      {
+        "heading": "Network activity",
+        "text": "Built-in examples, the guide and the tour are available locally. Public URL scans make DNS and website requests from the computer running AEGIS; remote services can observe those requests and the computer's network address. Following external reference links also contacts their websites. The operating system and bundled browser may have their own behavior and notices; AEGIS does not present their independent services as its own data collection."
+      },
+      {
+        "heading": "Sharing and exports",
+        "text": "AEGIS does not automatically upload saved audit records. JSON, HTML, patches and printed/PDF copies can contain evidence and human-entered text. The user decides where downloads are saved and with whom they are shared. Evidence references are text, not an attachment upload service. Other people with access to the Windows account, data folder or exports may be able to read them. The database is not claimed to be encrypted."
+      },
+      {
+        "heading": "Retention and deletion",
+        "text": "Records remain until the user deliberately removes the relevant local data. Close AEGIS and back up the entire data folder, including SQLite WAL/SHM files, before copying or removing it. Uninstall deliberately preserves the installed edition's user-data folder. To erase retained installed data after backup and shutdown, remove %LOCALAPPDATA%\\AEGIS. Exported files remain wherever the user saved them and must be managed separately. No retention period or verified secure-erasure process is promised."
+      },
+      {
+        "heading": "Preferences",
+        "text": "Welcome-card dismissal and the glow pause preference are stored in the local browser profile. No tracking identifier is generated for an external analytics service. A changed localhost port can result in a separate browser storage origin; the tour can always be reopened from Help."
+      },
+      {
+        "text": "This notice describes the application's implemented behavior. It is not a claim of privacy certification or a substitute for an institution's own data-handling rules."
+      }
+    ]
+  },
+  "team": {
+    "title": "AEGIS 1.1.0 · SEN0421 / SDS-09",
+    "blocks": [
+      {
+        "heading": "Project leadership and delivery responsibility",
+        "leader": "İbrahim Mutlu · 2200005270 · Group leader and primary coordinator for overall planning, cross-module integration, release preparation and instructor delivery.",
+        "text": "The group leader reports carrying the principal cross-cutting coordination, integration and delivery workload. This statement records the leader-confirmed responsibility allocation. It does not assert a measured effort percentage or sole authorship, and it does not replace the other members’ acknowledged roles."
+      },
+      {
+        "heading": "Academic project identity",
+        "text": "Original assignment: Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. Course project title: Accessibility Audit and Local Remediation Platform. AEGIS is the product name; SDS-09 remains the group identifier and SEN0421 remains the course identifier."
+      },
+      {
+        "heading": "Team roles",
+        "items": [
+          "Emre Men (2500002908) — Requirements and standards traceability",
+          "İbrahim Mutlu (2200005270) — Team leader; primary planning, cross-module integration, release coordination and instructor delivery",
+          "Alper Özkan (2300006148) — URL scanner and request policy",
+          "Gökhan Seçkin (2300008057) — Findings interface and accessibility",
+          "Erdinç Karagülle (2400005708) — Persistence schema and history API",
+          "Göktuğ Dal (2400005048) — Contrast analysis and regression testing"
+        ]
+      },
+      {
+        "heading": "Academic and verification scope",
+        "text": "AEGIS is an academic accessibility audit and local-remediation project. The application combines bounded automatic checks, saved evidence, explicit human review and a supported reversible correction. It does not claim institutional endorsement, ISO certification, full WCAG conformance or unperformed screen reader checks."
+      },
+      {
+        "heading": "Course report",
+        "text": "The final course report is maintained separately. This installer/onboarding revision does not revise R05 or change historical peer assessments."
+      }
+    ]
+  },
+  "notices": {
+    "title": "Third-party software and source notices",
+    "blocks": [
+      {
+        "text": "AEGIS includes Node.js, Chromium, Playwright, axe-core and their dependencies, plus Archivo, Recursive and Source Code Pro fonts. Their authors retain their rights. The AEGIS academic terms do not override these components’ licenses."
+      },
+      {
+        "heading": "Included notices",
+        "text": "The installed THIRD_PARTY_NOTICES folder contains runtime/browser notices and a dependency license inventory. Dependency license files remain in app/node_modules. Font OFL texts are in app/public/fonts. The unmodified axe-core JavaScript source and MPL 2.0 text are included in app/node_modules/axe-core."
+      },
+      {
+        "heading": "Local execution",
+        "text": "Built-in examples, Help and the tour do not require a cloud service. Public scans and external reference links require network access. See Privacy and data for local storage and network behavior."
+      }
+    ]
+  }
+}

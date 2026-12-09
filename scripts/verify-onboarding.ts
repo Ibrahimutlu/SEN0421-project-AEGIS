@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {chromium} from 'playwright';
+import {createApp} from '../src/app.js';
+import {ReportStore} from '../src/store.js';
+import {auditPage} from '../src/scanner.js';
+const output=new URL('../artifacts/onboarding/',import.meta.url);await mkdir(output,{recursive:true});
+const store=new ReportStore(':memory:'),app=createApp({store}),server=app.listen(0,'127.0.0.1');
+await new Promise<void>(resolve=>server.once('listening',resolve));const address=server.address();assert.ok(address&&typeof address!=='string');
+const browser=await chromium.launch(),errors:string[]=[];
+try{
+ const page=await browser.newPage({viewport:{width:1440,height:1050}});page.on('pageerror',error=>errors.push(error.message));
+ await page.goto(`http://127.0.0.1:${address.port}`);await page.locator('#welcome-card').waitFor({state:'visible'});
+ await page.locator('#welcome-card [data-start-tour]').click();
+ assert.equal(await page.locator('#tour-dialog').getAttribute('open'),'');
+ assert.equal((await auditPage(page,'onboarding:tour')).violations.length,0);
+ await page.screenshot({path:fileURLToPath(new URL('tour-desktop.png',output)),animations:'disabled'});
+ await page.keyboard.press('Escape');assert.equal(await page.locator('#welcome-card [data-start-tour]').evaluate(node=>document.activeElement===node),true);
+ await page.locator('#welcome-card [data-start-tour]').click();
+ for(let step=1;step<=8;step++){
+  assert.equal(await page.locator('#tour-position').textContent(),`STEP ${step} OF 8`);
+  await page.locator('#tour-next').click();
+ }
+ assert.equal(await page.locator('#tour-dialog').isVisible(),false);assert.equal(store.list().total,0);
+ await page.locator('footer [data-help-topic="terms"]').click();
+ await page.locator('#help-content h3').filter({hasText:'Terms and conditions'}).waitFor();
+ assert.ok((await page.locator('#help-content').textContent())?.includes('No subscription, payment'));
+ assert.equal((await auditPage(page,'onboarding:terms')).violations.length,0);
+ await page.screenshot({path:fileURLToPath(new URL('terms-desktop.png',output)),animations:'disabled'});
+ await page.locator('#help-topics [data-help-topic="privacy"]').click();
+ await page.locator('#help-content h3').filter({hasText:'Privacy and data'}).waitFor();
+ assert.ok((await page.locator('#help-content').textContent())?.includes('%LOCALAPPDATA%\\AEGIS'));
+ await page.locator('#help-topics [data-help-topic="team"]').click();
+ await page.locator('.leader-responsibility').waitFor();
+ assert.ok((await page.locator('.leader-responsibility').textContent())?.includes('İbrahim Mutlu'));
+ assert.ok((await page.locator('#help-content').textContent())?.includes('principal cross-cutting'));
+ assert.equal(await page.locator('#help-content li').count(),6);
+ await page.setViewportSize({width:390,height:844});const mobileTeam=await auditPage(page,'onboarding:mobile-team');assert.equal(mobileTeam.violations.length,0,JSON.stringify(mobileTeam.violations));
+ assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.screenshot({path:fileURLToPath(new URL('team-mobile.png',output)),animations:'disabled'});
+ await page.keyboard.press('Escape');await page.locator('#welcome-dismiss').click();await page.reload();assert.equal(await page.locator('#welcome-card').isVisible(),false);
+ await page.setViewportSize({width:1440,height:1050});await page.locator('#example').selectOption('remediation');await page.locator('#scan-button').click();
+ await page.getByText('Audit completed and saved.',{exact:true}).waitFor({timeout:40000});
+ await page.locator('.result-nav a[href="#human-review-details"]').click();await page.locator('#review-form').waitFor({state:'visible'});
+ const draft='Unperformed check: this draft must survive the guided tour.';await page.locator('#review-notes').fill(draft);
+ const count=store.list().total;
+ await page.locator('footer [data-help-topic="guide"]').click();await page.locator('#help-content [data-start-tour]').click();
+ for(let i=0;i<8;i++)await page.locator('#tour-next').click();
+ await page.waitForFunction(()=>document.body.dataset.view==='human');
+ assert.equal(await page.locator('body').getAttribute('data-view'),'human');assert.equal(await page.locator('#review-notes').inputValue(),draft);
+ assert.equal(store.list().total,count);assert.equal(store.getReview(String(store.list(1).items[0].id))?.summary.notTested,7);
+ assert.deepEqual(errors,[]);
+ await writeFile(new URL('result.json',output),JSON.stringify({passed:true,tourSteps:8,tourDoesNotCreateAudits:true,unsavedNotesPreserved:true,termsPrivacyTeam:true,leaderResponsibilityVisible:true,keyboardEscapeAndReturnFocus:true,mobileAutomaticViolations:0,welcomeDismissalPersists:true,humanChecksPerformed:false},null,2)+'\n');
+ console.log('Onboarding passed: eight-step tour, no automatic scans, preserved draft, terms/privacy/team, leader attribution, dialog accessibility, Escape/focus return and persisted dismissal.');
+}finally{await browser.close();await app.locals.stopCrawls();await new Promise<void>(resolve=>server.close(()=>resolve()));store.close();}

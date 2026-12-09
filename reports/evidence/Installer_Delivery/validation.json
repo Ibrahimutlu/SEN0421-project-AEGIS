@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "product": "AEGIS",
+  "project": "SDS-09",
+  "version": "1.1.0",
+  "bundledGates": 8,
+  "unitTests": 56,
+  "fixtures": 6,
+  "localCopyCounts": [
+    6,
+    5,
+    6
+  ],
+  "installerSha256": "cde2e3d9874ab30ce9fd17c3e0d50c1e3e019503319f61de9b8dad5fcda35e44",
+  "installerBytes": 350144339,
+  "courseReportsIncluded": false,
+  "userDataIncluded": false,
+  "desktopAndMobileScreenshotsReviewed": true,
+  "nativeWindowObserved": true,
+  "humanChecksPerformed": false
+}

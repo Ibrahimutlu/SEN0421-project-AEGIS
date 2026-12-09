@@ -1,0 +1,3 @@
+(node:30940) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Feedback passed: bounded finding glow, count/proportion/impact response, filter independence, scan/error/recovery, pointer hover/press/keyboard exit, reduced motion and touch exclusion. High-load data is synthetic and isolated.

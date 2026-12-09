@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "states": [
+    "idle",
+    "clear",
+    "findings",
+    "high-synthetic",
+    "scanning",
+    "error",
+    "recovered"
+  ],
+  "filterIndependent": true,
+  "nativePointerRetained": true,
+  "hoverPressKeyboardExit": true,
+  "reducedMotion": true,
+  "touchExcluded": true,
+  "humanChecksPerformed": false
+}

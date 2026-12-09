@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "states": [
+    "idle",
+    "clear",
+    "findings",
+    "high-synthetic",
+    "scanning",
+    "error",
+    "recovered"
+  ],
+  "filterIndependent": true,
+  "customCursorRemoved": true,
+  "movingGlow": true,
+  "persistedMotionPause": true,
+  "reducedMotion": true,
+  "humanChecksPerformed": false
+}

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "automatedTests": 56,
+  "uiFixtureWorkflows": 6,
+  "keyboardStates": 14,
+  "ambientStates": [
+    "idle",
+    "clear",
+    "findings",
+    "high-synthetic",
+    "scanning",
+    "error",
+    "recovered"
+  ],
+  "highLoadData": "Synthetic controlled data in temporary memory only.",
+  "glowDependsOnOriginalFindingCounts": true,
+  "nativePointerRetained": true,
+  "reducedMotion": true,
+  "touchExcluded": true,
+  "humanChecksPerformed": false,
+  "visualReview": "Green/red feedback and interface captures inspected.",
+  "backendChanges": false
+}

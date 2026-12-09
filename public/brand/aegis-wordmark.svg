@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 80" role="img" aria-labelledby="aegis-wordmark-title">
+  <title id="aegis-wordmark-title">AEGIS</title>
+  <defs>
+    <filter id="dark-red-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="blur"/>
+      <feFlood flood-color="#dc2626" flood-opacity="0.75" result="glowColor"/>
+      <feComposite in="glowColor" in2="blur" operator="in" result="softGlow"/>
+      <feMerge>
+        <feMergeNode in="softGlow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <!-- Plain Dark Glowing Red Geometric A -->
+  <path fill="#9e1c24" filter="url(#dark-red-glow)" fill-rule="evenodd" d="M10 66 32 14H45L67 66H54L49 53H28L23 66ZM32.5 41.5H44.5L38.5 26Z"/>
+  <!-- Crisp Zinc-White Geometric E G I S -->
+  <g fill="#f4f4f5">
+    <!-- E -->
+    <path d="M82 14H130V25H94V34.5H124V45H94V55H130V66H82Z"/>
+    <!-- G -->
+    <path d="M158 14H204V25H163L156 32V48L163 55H192V44.5H174V34.5H204V66H157L144 53V28Z"/>
+    <!-- I -->
+    <path d="M220 14H232V66H220Z"/>
+    <!-- S -->
+    <path d="M259 14H302V25H264L259 30V33L264 35H293L304 46V55L293 66H248V55H288L293 50V48L288 45H259L248 34V25Z"/>
+  </g>
+  <!-- Platinum Terminal Block -->
+  <rect x="318" y="54" width="12" height="12" fill="#c9cdd6"/>
+</svg>

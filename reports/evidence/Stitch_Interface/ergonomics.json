@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "width": 1440,
+      "automaticViolations": 0,
+      "horizontalOverflow": false,
+      "navigationPreservesDraft": true,
+      "controlsRadius": 6,
+      "panelsRadius": 8
+    },
+    {
+      "width": 768,
+      "automaticViolations": 0,
+      "horizontalOverflow": false,
+      "navigationPreservesDraft": true,
+      "controlsRadius": 6,
+      "panelsRadius": 8
+    },
+    {
+      "width": 390,
+      "automaticViolations": 0,
+      "horizontalOverflow": false,
+      "navigationPreservesDraft": true,
+      "controlsRadius": 6,
+      "panelsRadius": 8
+    },
+    {
+      "width": 320,
+      "automaticViolations": 0,
+      "horizontalOverflow": false,
+      "navigationPreservesDraft": true,
+      "controlsRadius": 6,
+      "panelsRadius": 8
+    }
+  ],
+  "pageErrors": [],
+  "recommendationSearch": true,
+  "activeFilterRemoval": true,
+  "directRecommendationKeyboardNavigation": true,
+  "conflictingFilterRecovery": true,
+  "correctionCounts": [
+    6,
+    5,
+    6
+  ],
+  "reducedMotion": true,
+  "humanChecksPerformed": false
+}

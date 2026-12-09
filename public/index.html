@@ -4,30 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="WCAG 2.1 accessibility audits with saved findings and contrast evidence.">
-  <title>SDS-09 Accessibility Audit</title>
+  <title>AEGIS | Accessibility Audit</title>
+  <link rel="icon" type="image/svg+xml" href="/brand/aegis-mark.svg">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/stitch.css">
   <script src="/app.js" defer></script>
+  <script src="/handbook.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="app-header">
-    <div class="window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span>sds09 / accessibility-workspace</span><span class="window-mode">LOCAL SESSION</span></div>
     <div class="header-inner">
-      <a class="brand" href="/"><span class="brand-symbol" aria-hidden="true">&gt;_</span>SDS<span>09</span></a>
-      <nav aria-label="Workspace"><a class="nav-active" href="#main" aria-current="page">Audit workspace</a><a href="#history-title">History</a><a href="#progress-title">Project</a></nav>
+      <a class="brand" href="/" aria-label="AEGIS home"><img class="brand-wordmark" src="/brand/aegis-wordmark.svg" alt="AEGIS" width="150" height="35"></a>
+      <button id="navigation-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="workspace-navigation">Menu</button>
+      <nav id="workspace-navigation" aria-label="Workspace"><a class="nav-active" href="#main" aria-current="location">New audit</a><a href="#findings-panel" data-audit-nav hidden>Findings</a><a href="#improvements" data-audit-nav hidden>Improvements</a><a href="#local-copy-details" data-audit-nav hidden>Local copies</a><a href="#human-review-details" data-audit-nav hidden>Human checks</a><a href="#history-title">History</a></nav>
       <span class="local">Local workspace</span>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <div class="hero">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="prompt-mark" aria-hidden="true">~/</span> SEN0421 / PROJECT SDS-09</p>
-        <h1>Accessibility audit<span class="terminal-cursor" aria-hidden="true">_</span></h1>
-        <p class="intro">Inspect a public web page against automated WCAG 2.1 A and AA rules. Review findings, test a local correction and keep the evidence together.</p>
+        <p class="eyebrow"><span class="prompt-mark" aria-hidden="true">~/</span> AEGIS / ACCESSIBILITY EVALUATION AND GUIDED IMPROVEMENT SYSTEM</p>
+        <h1>Accessibility audit workspace</h1>
+        <p class="intro">Audit a page, review its findings and test a correction on a local copy.</p>
         <div class="scope-tags"><span>WCAG 2.1 A / AA</span><span>Static page analysis</span><span>Local corrections</span></div>
       </div>
       <section class="workflow-card" aria-labelledby="workflow-title">
-        <p class="section-label" id="workflow-title">YOUR REVIEW WORKFLOW</p>
+        <p class="section-label" id="workflow-title">FROM SCAN TO EVIDENCE</p>
         <ol class="workflow">
           <li><span class="workflow-number" aria-hidden="true">01</span><div><strong>Choose a source</strong><span>Use an example or a public URL.</span></div></li>
           <li><span class="workflow-number" aria-hidden="true">02</span><div><strong>Inspect the evidence</strong><span>Review findings and local changes.</span></div></li>
@@ -37,6 +40,7 @@
     </div>
     <div class="workspace">
       <section aria-labelledby="scan-title" class="scan">
+        <div class="source-panel">
         <div class="panel-heading">
         <div class="section-label">01 / AUDIT</div>
         <h2 id="scan-title">Scan a page</h2>
@@ -53,6 +57,7 @@
             <option value="remediation">Remediation preview examples</option>
             <option value="url">Public web address</option>
           </select>
+          <p id="source-help" class="hint">Five known issues. A useful starting point for exploring findings and evidence.</p>
           <div id="url-field" hidden>
             <label for="url">Web address</label>
             <input id="url" name="url" type="url" placeholder="https://example.com" maxlength="2048" aria-describedby="url-help">
@@ -60,8 +65,12 @@
           </div>
           <button type="submit" id="scan-button">Start audit <span aria-hidden="true">↗</span></button>
         </form>
+        </div>
         <p id="status" role="status" aria-live="polite">No audit has started.</p>
         <p id="error" role="alert" hidden></p>
+        <nav class="tool-launcher" aria-label="Workspace tools"><a href="#crawl-workspace">Site crawl <span>Inspect a bounded set of pages</span></a><a href="#evidence-panel" data-audit-nav hidden>Evidence <span>Contrast, images and keyboard</span></a><a href="#audit-export" data-audit-nav hidden>Export <span>JSON, HTML and printable report</span></a><a href="#progress-title">Project stages <span>Development and delivery scope</span></a></nav>
+        <section id="welcome-card" class="welcome-card" aria-labelledby="welcome-title"><div><p class="section-label">GET STARTED</p><h3 id="welcome-title">Welcome to AEGIS</h3><p>Explore the built-in examples, follow the guided tour or open the usage guide. Your existing audits stay in place.</p></div><div class="welcome-actions"><button type="button" data-start-tour>Start guided tour</button><button type="button" class="secondary" data-help-topic="guide">Open usage guide</button><button type="button" class="secondary" id="welcome-dismiss">Dismiss welcome</button></div></section>
+        <div id="audit-empty" class="empty-state"><span class="empty-glyph" aria-hidden="true">[ / ]</span><div><h3>No audit selected</h3><p>Your findings, improvement suggestions and exports will appear here after an audit.</p></div></div>
         <details id="crawl-workspace"><summary>Limited site crawl</summary>
           <p class="hint" id="crawl-help">Follow static HTML links within the seed's exact origin. The seed is depth 0. Up to 10 page attempts and depth 2; scripts, forms and frames are excluded. This sample does not establish whole-site conformance.</p>
           <form id="crawl-form">
@@ -84,15 +93,26 @@
           <h3 id="result-title">Audit results</h3>
           <p id="target" class="target"></p><p id="summary"></p>
           <div class="result-metrics" aria-hidden="true"><div><span>Rule violations</span><strong id="metric-violations">0</strong></div><div><span>Affected elements</span><strong id="metric-elements">0</strong></div><div><span>Needs review</span><strong id="metric-review">0</strong></div></div>
-          <p id="coverage" class="hint"></p><p id="remediation-info" class="hint"></p>
+          <div class="next-step"><div><span class="section-label">NEXT STEP</span><p id="next-step-text">Review the findings, then inspect a suggested improvement.</p></div><a class="button-link" href="#improvements">Review improvements <span aria-hidden="true">↗</span></a></div>
+          <nav class="result-nav" aria-label="Audit sections"><a href="#findings-panel">Findings</a><a href="#improvements">Improvements</a><a href="#local-copy-details">Local copy</a><a href="#evidence-panel">Evidence</a><a href="#human-review-details">Human checks</a><a href="#audit-export">Export report</a><a href="#all-tools">All tools</a></nav>
+          <details class="audit-scope"><summary>Audit scope and limitations</summary><p id="coverage" class="hint"></p><p id="remediation-info" class="hint"></p></details>
+          <section id="improvements" class="improvements" aria-labelledby="improvements-title" tabindex="-1"><div class="section-heading"><div><p class="section-label">02 / PLAN</p><h3 id="improvements-title">Suggested improvements</h3></div><span id="improvement-count" class="count-badge"></span></div><p class="hint">Choose a recommendation to open its finding and review the proposed change. Each recommendation identifies whether a human decision is required.</p><div id="improvement-list"></div></section>
+          <section id="findings-panel" aria-labelledby="findings-title" tabindex="-1">
+          <div class="section-heading"><div><p class="section-label">03 / INSPECT</p><h3 id="findings-title">Findings explorer</h3></div><button id="clear-filters" type="button" class="secondary" hidden>Clear filters</button></div>
           <div class="filters">
             <div><label for="kind">Finding type</label><select id="kind"><option value="all">All findings</option><option value="violation">Violations</option><option value="incomplete">Needs review</option></select></div>
             <div><label for="impact">Impact</label><select id="impact"><option value="all">All impacts</option><option value="critical">Critical</option><option value="serious">Serious</option><option value="moderate">Moderate</option><option value="minor">Minor</option><option value="unknown">Unspecified</option></select></div>
-            <div><label for="rule">Rule or criterion</label><input id="rule" type="search" placeholder="e.g. color-contrast or 1.4.3"></div>
+            <div><label for="rule">Rule or criterion</label><input id="rule" type="search" placeholder="Search a rule, criterion or improvement" aria-describedby="search-help"></div>
             <div><label for="element">Element or selector</label><input id="element" type="search" placeholder="e.g. button or #name"></div>
           </div>
-          <p id="filtered-count" role="status"></p><div id="findings"></div>
+          <p id="search-help" class="hint">Search titles, rule IDs, WCAG criteria and improvement recommendations.</p><div id="active-filters" class="active-filters" role="group" aria-label="Active filters"></div>
+          <p id="filtered-count" role="status"></p>
+          <div id="finding-navigation" class="finding-navigation"><div><label for="finding-select">Choose a finding</label><select id="finding-select"></select></div><div class="finding-controls"><button id="finding-previous" type="button" class="secondary">← Previous finding</button><span id="finding-position" role="status"></span><button id="finding-next" type="button" class="secondary">Next finding →</button></div></div>
+          <div class="finding-workbench"><nav id="finding-index" aria-label="Finding index"></nav><div id="findings" tabindex="0" role="region" aria-label="Finding details"></div></div>
+          </section>
+          <div class="section-heading tool-heading"><div><p class="section-label">04 / VERIFY</p><h3>Local changes and supporting evidence</h3></div></div>
           <details id="local-copy-details"><summary>Local remediation workspace</summary>
+            <ol class="copy-steps"><li>Review a suggestion</li><li>Select the correction</li><li>Create, compare and rescan</li></ol><p id="copy-selection" role="status">No correction selected. Open a recommendation in Suggested improvements to begin.</p>
             <p id="copy-info" class="hint"></p>
             <button id="copy-create" type="button" disabled>Create local copy</button>
             <p id="copy-error" role="alert" hidden></p><p id="copy-status" role="status"></p>
@@ -107,15 +127,10 @@
               <p><a id="copy-html" href="#">Download local HTML</a> · <a id="copy-patch" href="#">Download local patch</a></p>
             </section>
           </details>
+          <section id="evidence-panel" aria-label="Supporting evidence" tabindex="-1">
           <details id="contrast-details"><summary>Contrast evidence</summary><p class="hint">WCAG 1.4.3 uses 4.5:1 for normal text and 3:1 for large text. Complex backgrounds and visual effects require manual review. Samples are evidence, not a full-page contrast certification.</p><div class="table-scroll" tabindex="0" role="region" aria-label="Contrast sample table"><table><caption>Visible text samples</caption><thead><tr><th scope="col">Text and selector</th><th scope="col">Colors</th><th scope="col">Ratio / required</th><th scope="col">Result</th></tr></thead><tbody id="contrast-body"></tbody></table></div><p id="contrast-limit" class="hint"></p></details>
           <details id="image-review-details"><summary>Image alternatives needing context review</summary><p id="image-review-info" class="hint"></p><div id="image-review-items"></div><a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">W3C image alternative decision tree</a></details>
           <details id="keyboard-details"><summary>Keyboard behavior evidence</summary><p id="keyboard-info" class="hint"></p><ul id="keyboard-limitations" class="hint"></ul><div id="keyboard-concerns"></div><div class="table-scroll" tabindex="0" role="region" aria-label="Keyboard traversal table"><table><caption>Observed Tab and Shift+Tab steps</caption><thead><tr><th scope="col">Direction and step</th><th scope="col">Focused element</th><th scope="col">Focus indicator evidence</th></tr></thead><tbody id="keyboard-steps"></tbody></table></div><p id="keyboard-stops" class="hint"></p><p id="keyboard-links"></p></details>
-          <section id="audit-export" aria-labelledby="export-title"><h3 id="export-title">Export this audit</h3>
-            <p class="hint">Include all findings, current saved human records and up to 20 recent local-copy comparisons. Unsaved edits are excluded. JSON retains full supporting evidence; HTML summarizes it for reading and printing.</p>
-            <button type="button" id="download" class="secondary" disabled>Download JSON report</button>
-            <button type="button" id="download-html" class="secondary" disabled>Download HTML report</button>
-            <button type="button" id="print-report" class="secondary" disabled>Open printable report</button>
-            <p id="export-status" role="status"></p><p id="export-error" role="alert" hidden></p>
           </section>
           <details id="human-review-details"><summary>Human verification checklist</summary>
             <p class="hint">Record checks you perform on the page. Automated findings do not complete this checklist. Pass and Fail describe only the environment and states you document.</p>
@@ -141,14 +156,23 @@
             <p id="review-status" role="status"></p>
             <p class="hint">Exports include saved checklist records. Save edits before exporting.</p>
           </details>
+          <section id="audit-export" aria-labelledby="export-title" tabindex="-1"><p class="section-label">05 / SHARE</p><h3 id="export-title">Export this audit</h3>
+            <p class="hint">Include all findings, current saved human records and up to 20 recent local-copy comparisons. Unsaved edits are excluded. JSON retains full supporting evidence; HTML summarizes it for reading and printing.</p>
+            <button type="button" id="download" class="secondary" disabled>Download JSON report</button>
+            <button type="button" id="download-html" class="secondary" disabled>Download HTML report</button>
+            <button type="button" id="print-report" class="secondary" disabled>Open printable report</button>
+            <p id="export-status" role="status"></p><p id="export-error" role="alert" hidden></p>
+          </section>
         </section>
       </section>
       <aside>
-        <section aria-labelledby="history-title"><div class="section-label">02 / HISTORY</div><h2 id="history-title">Saved audits</h2><p id="history-status" role="status">Loading history...</p><ol id="history" class="history"></ol><button id="load-history" type="button" class="secondary" hidden>Load more audits</button></section>
-        <section aria-labelledby="progress-title" class="progress-section"><div class="section-label">03 / PROGRESS</div><h2 id="progress-title">Project stages</h2><p id="development-schedule" class="schedule">Daily at <strong>10:00</strong><br><span>Europe/Istanbul</span></p><p id="progress-count" role="status">Loading stages...</p><progress id="progress" max="14" value="0" aria-label="Completed stages"></progress><ol id="stages"></ol></section>
+        <section aria-labelledby="history-title"><div class="section-label">YOUR WORKSPACE</div><h2 id="history-title" tabindex="-1">Saved audits</h2><p class="hint">Reopen a scan and continue reviewing its saved evidence.</p><p id="history-status" role="status">Loading history...</p><p id="history-empty" class="hint" hidden>No saved audits yet. Your first scan will appear here.</p><ol id="history" class="history"></ol><button id="load-history" type="button" class="secondary" hidden>Load more audits</button></section>
+        <section aria-labelledby="progress-title" class="progress-section"><div class="section-label">PROJECT / SDS-09</div><h2 id="progress-title" tabindex="-1">Project stages</h2><p id="development-schedule" class="schedule">Daily at <strong>10:00</strong><br><span>Europe/Istanbul</span></p><p id="progress-count" role="status">Loading stages...</p><progress id="progress" max="14" value="0" aria-label="Completed stages"></progress><details><summary>Development stages</summary><ol id="stages"></ol></details></section>
       </aside>
     </div>
-    <footer><span class="footer-mark" aria-hidden="true">&gt;_</span><p>An automated audit does not establish full WCAG conformance. Keyboard and screen reader checks require separate verification.</p><span class="footer-project">SDS-09 / SEN0421</span></footer>
+    <footer><span class="footer-mark" aria-hidden="true">&gt;_</span><div><p id="ambient-status" role="status" aria-live="polite" title="A visual signal based on automated rule counts, their proportion and impact. Human verification remains separate.">No audit yet</p><p>An automated audit does not establish full WCAG conformance. Keyboard and screen reader checks require separate verification.</p><div class="footer-tools"><button id="glow-motion" type="button" class="secondary" aria-pressed="false">Pause glow</button><button type="button" class="secondary" data-help-topic="guide">Help &amp; guide</button><button type="button" class="secondary" data-help-topic="terms">Terms</button><button type="button" class="secondary" data-help-topic="privacy">Privacy</button><button type="button" class="secondary" data-help-topic="team">About &amp; team</button></div></div><span class="footer-project">AEGIS / SDS-09 / SEN0421</span></footer>
   </main>
+  <dialog id="help-dialog" aria-labelledby="help-title"><header class="dialog-heading"><h2 id="help-title">AEGIS Help and information</h2><button type="button" class="secondary" id="help-close">Close help</button></header><nav id="help-topics" aria-label="Help topics"><button type="button" data-help-topic="guide">Usage guide</button><button type="button" data-help-topic="terms">Terms and conditions</button><button type="button" data-help-topic="privacy">Privacy and data</button><button type="button" data-help-topic="team">About and team</button><button type="button" data-help-topic="notices">Third-party notices</button></nav><div id="help-content" tabindex="0" role="region" aria-label="Help content"></div><p id="help-error" role="alert" hidden></p></dialog>
+  <dialog id="tour-dialog" aria-labelledby="tour-title" aria-describedby="tour-text"><header class="dialog-heading"><span class="section-label" id="tour-position"></span><button type="button" class="secondary" id="tour-close">Close tour</button></header><h2 id="tour-title"></h2><p id="tour-text"></p><p id="tour-context" class="hint"></p><div class="tour-actions"><button type="button" class="secondary" id="tour-back">Previous step</button><button type="button" id="tour-next">Next step</button></div></dialog>
 </body>
 </html>

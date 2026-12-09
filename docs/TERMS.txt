@@ -1,0 +1,32 @@
+AEGIS - Academic Evaluation Terms and Conditions
+Document version: 1.0 | Application delivery: 1.1.0
+
+1. Purpose and permitted use
+AEGIS (Accessibility Evaluation and Guided Improvement System) is the SEN0421 / SDS-09 academic project. This package is supplied for teaching, project assessment, demonstrations and local accessibility review. You may install and run the supplied application for those purposes. No subscription, payment, hosted account or online activation is provided. Uses or redistribution outside the course should be agreed with the project team, subject to the independent rights granted by third-party licenses.
+
+2. What the application does
+The application runs a local web service and uses a bundled browser. Built-in examples can be audited without Internet access. Public URL scans require a network connection and inspect a bounded static representation. Author scripts, signed-in states, frames and many dynamic interactions are excluded. Results identify selected WCAG 2.1 A/AA rule findings and supporting observations; they are not an exhaustive evaluation or certification.
+
+3. Responsible scanning
+Use public scanning only for sites you own, are authorized to assess, or may legitimately inspect. Respect applicable site terms and access restrictions. Do not submit credentials, private network addresses, confidential material or addresses containing secrets. Do not use AEGIS to bypass access controls, overload a service or attack another system. The application's request limits and network restrictions remain in effect.
+
+4. Review and remediation limits
+Zero automated findings does not establish full WCAG conformance, legal compliance, screen reader compatibility or fitness for a particular user. Human observations must describe checks actually performed. Leave unperformed checks as Not tested. Supported deterministic corrections affect a separate sanitized offline copy only. Semantic recommendations require a reviewer decision. External websites and their source files are not changed. Offline before/after counts describe the same offline baseline, not the original live website.
+
+5. Data and user responsibilities
+Audits may contain URLs, page fragments, selectors, hashes, notes and evidence references. Keep sensitive material out of scans and notes, protect your Windows account, and review exported reports before sharing them. Data is stored locally as explained in the Privacy and Data Notice. Stop AEGIS before backing up or moving its data. Keep your own backup of work you need to retain.
+
+6. Academic status, accuracy and support
+This is an academic delivery with documented automated checks and declared limits. The team does not promise uninterrupted operation, complete defect detection or suitability for regulated decisions. Independently verify important findings before relying on them. No paid support, service-level agreement, certification or institutional endorsement is offered. Nothing here removes rights that cannot lawfully be excluded.
+
+7. Project responsibility
+The delivery is a group project. İbrahim Mutlu (2200005270) is the group leader and primary coordinator for planning, cross-module integration, release preparation and instructor delivery. The leader has confirmed that these cross-cutting responsibilities form the larger part of his project role. This statement records responsibility allocation; it is not a measured percentage, timesheet, sole-authorship claim or personal assumption of unlimited legal liability. Other team roles remain acknowledged in About and Team.
+
+8. Third-party software and rights
+Node.js, Chromium, Playwright, axe-core, dependencies and fonts remain subject to their own licenses and notices. These terms do not restrict rights granted by those licenses or transfer third-party ownership. License texts and notices are included in THIRD_PARTY_NOTICES and dependency folders. The unmodified axe-core JavaScript source and MPL 2.0 license are included under app/node_modules/axe-core; the installed source can be inspected without contacting the project team.
+
+9. Installation and removal
+The installer requests acknowledgement of these terms before interactive installation. Software files and user data are kept separately in installed mode. Uninstall removes the program and shortcuts while retaining user data for deliberate backup or deletion. The portable package retains its own data folder. See the Guide for paths and removal instructions. The final course report is delivered separately and is not revised by installing this application.
+
+10. Questions and project contact
+For course-delivery questions, contact group leader İbrahim Mutlu through the established course or project communication channel. No public support email or company contact is asserted by this package.

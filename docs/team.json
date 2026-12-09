@@ -1,9 +1,10 @@
 {
   "leaderId": "2200005270",
   "responsibilityStatus": "Allocation confirmed by the team leader for the instructor-template report and individual midterm answers; not an authorship or measured-effort record",
+  "leadershipStatement": "Confirmed by the team leader: primary responsibility for overall planning, cross-module integration, release preparation and instructor delivery; broader cross-cutting responsibility without a measured effort percentage or sole-authorship claim.",
   "members": [
     { "name": "Emre Men", "studentId": "2500002908", "role": "Requirements and standards traceability" },
-    { "name": "İbrahim Mutlu", "studentId": "2200005270", "role": "Team leader, integration and planning" },
+    { "name": "İbrahim Mutlu", "studentId": "2200005270", "role": "Team leader; primary planning, cross-module integration, release coordination and instructor delivery" },
     { "name": "Alper Özkan", "studentId": "2300006148", "role": "URL scanner and request policy" },
     { "name": "Gökhan Seçkin", "studentId": "2300008057", "role": "Findings interface and accessibility" },
     { "name": "Erdinç Karagülle", "studentId": "2400005708", "role": "Persistence schema and history API" },

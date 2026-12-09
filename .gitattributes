@@ -6,8 +6,15 @@
 *.md text eol=lf
 
 # Preserve the exact bytes referenced by the final verification manifests.
+installer/notices/** -text whitespace=-trailing-space,-space-before-tab
+public/fonts/*OFL.txt -text whitespace=-trailing-space,-space-before-tab
+reports/evidence/Installer_Delivery/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/evidence/R04_IKU/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/evidence/R05_Final/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/evidence/Final_Interface/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+reports/evidence/Ergonomic_Interface/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+reports/evidence/Stitch_Interface/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+reports/evidence/Ambient_Feedback/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+reports/evidence/Finding_Navigator/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/instructor-template/final/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 reports/instructor-template/progress/SDS-09_Progress_Report_R04_IKU_EN.md -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

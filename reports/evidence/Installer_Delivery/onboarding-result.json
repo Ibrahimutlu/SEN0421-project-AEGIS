@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "tourSteps": 8,
+  "tourDoesNotCreateAudits": true,
+  "unsavedNotesPreserved": true,
+  "termsPrivacyTeam": true,
+  "leaderResponsibilityVisible": true,
+  "keyboardEscapeAndReturnFocus": true,
+  "mobileAutomaticViolations": 0,
+  "welcomeDismissalPersists": true,
+  "humanChecksPerformed": false
+}

@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "platform": "Windows x64",
+  "nodeVersion": "24.12.0",
+  "runtime": "Bundled Node.js and Chromium; dependencies already included; no installation command",
+  "humanChecksPerformed": false,
+  "steps": [
+    {
+      "name": "types",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "tests",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "interface",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "regression",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "ergonomics",
+      "exitCode": 0,
+      "timedOut": false
+    },
+    {
+      "name": "demonstration",
+      "exitCode": 0,
+      "timedOut": false
+    }
+  ]
+}

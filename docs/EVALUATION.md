@@ -8,7 +8,7 @@ Under Scan a page, leave Scan source as Example with known issues and choose Sta
 
 Expect five rule groups and five affected elements. The live summary cards repeat the saved automatic totals. Open a finding and inspect its rule, selector, HTML, WCAG reference and correction guidance. The same counts are available in the textual summary for assistive technology.
 
-Enter 1.4.3 in Rule or criterion: only the contrast finding remains. Clear that field to restore the complete list. Filters affect the display, not the saved audit or export.
+Use the top navigation or the audit section links to move between findings, improvements, local copies, evidence, human checks and export. Enter 1.4.3 in Rule or criterion: only the contrast finding remains. This search also matches recommendation titles and text. Remove an active filter chip or use Clear filters to restore the complete list. Filters affect the display, not the saved audit or export.
 
 ## 2. Compare the corrected example
 
@@ -19,9 +19,9 @@ This is a fixture result, not a declaration of full accessibility. Incomplete ch
 ## 3. Demonstrate a reversible local correction
 
 1. Run Remediation preview examples.
-2. Open Remediation: Normalize the declared language tag.
+2. In Suggested improvements, choose Normalize the declared language tag. The matching finding is filtered, expanded and focused automatically, including when earlier filters would have hidden it. You can also search its title under Rule or criterion.
 3. Inspect the existing-language condition and diff. Select Apply this reviewed language-format correction to a local copy.
-4. Open Local remediation workspace and choose Create local copy.
+4. Choose Continue to local copy. Local remediation workspace opens; choose Create local copy. The selection message explains when the action is ready.
 5. Compare Offline baseline and Applied copy: six rule groups become five. Download the local HTML or patch if desired.
 6. Choose Undo local change, then Rescan local copy. The offline result returns to six.
 
@@ -57,6 +57,7 @@ From the repository root:
 npm.cmd run verify
 npm.cmd run test:ui
 npm.cmd run test:regression
+npm.cmd run test:ergonomics
 npm.cmd run demo:delivery
 ```
 
@@ -67,6 +68,7 @@ From the supplied Desktop package, RUN-TESTS.cmd runs the equivalent gates with 
 | verify | TypeScript succeeds; 56 tests pass with zero failures |
 | test:ui | Six fixtures plus filters, history, human notes, correction, crawl and export workflows pass |
 | test:regression | 14 states; keyboard journeys at 1440/320 px and additional 390/768 px layouts |
+| test:ergonomics | Recommendation search, chip removal, recovery from conflicting filters, focused keyboard navigation, local 6/5/6 comparison, reduced motion and square controls at four widths |
 | demo:delivery | Fixture counts 5/0; offline counts 6/5/6; crawl outcomes 2 completed / 1 failed |
 
 Generated screenshots/results are in artifacts/ for a source run. The Desktop package also writes logs/verification-result.json and per-step logs. Preserve a failure's output before retrying. Do not change the database to manufacture a pass.
@@ -82,3 +84,11 @@ Generated screenshots/results are in artifacts/ for a source run. The Desktop pa
 - docs/ARCHITECTURE.md, STANDARDS_MAP.md and LIMITATIONS.md: implementation boundaries and standards interpretation.
 
 The presentation link is pending the user's recording. The final report reserves a Live Demo / Presentation Video Link field for that URL. Historical report scopes and peer-score entries are preserved.
+
+## Modular workspace navigation
+
+New and reopened audits start in Improvements. Select a recommendation to open Findings and its exact remediation. Use Local copy, Evidence, Human checks and Export report in the audit navigation for dedicated modules. All tools restores the combined inspection view. Use New audit to return to source selection; History opens saved audits. At narrow widths, Menu exposes the main navigation; Escape closes it and restores focus. Draft notes and selected corrections survive module switches.
+
+## Navigate findings without traversing the full list
+
+Open Findings. Select a rule in the left index, or use Previous finding/Next finding. On mobile, use Choose a finding. Only the selected detail is displayed; Affected element discloses raw HTML and the failure explanation. The navigation controls remain reachable while reviewing long details. Filters and the selected correction remain available. The moving bottom glow can be paused using Pause glow; its pause preference survives reload. Motion is disabled by the system reduced-motion preference.
