@@ -6,6 +6,7 @@
 *.md text eol=lf
 
 # Preserve the exact bytes referenced by the final verification manifests.
+reports/evidence/Final_Submission_1_1/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 installer/notices/** -text whitespace=-trailing-space,-space-before-tab
 public/fonts/*OFL.txt -text whitespace=-trailing-space,-space-before-tab
 reports/evidence/Installer_Delivery/** -text !eol whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

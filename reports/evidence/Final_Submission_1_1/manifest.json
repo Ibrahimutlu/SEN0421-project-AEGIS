@@ -1,0 +1,42 @@
+{
+  "project": "SDS-09",
+  "course": "SEN0421",
+  "product": "AEGIS",
+  "release": "1.1.0",
+  "report": "R05 final submission",
+  "pages": 11,
+  "video": "https://youtu.be/EoMjeiWhk-k?si=Efl0Lt1uG_5jtEqE",
+  "repository": "https://github.com/Ibrahimutlu/SEN0421-project-AEGIS",
+  "unitTestsPassed": 56,
+  "bundledGatesPassed": 8,
+  "manualHumanChecks": "NOT TESTED",
+  "stylesAndMediaPreserved": true,
+  "changedDocxParts": [
+    "docProps/core.xml",
+    "docProps/app.xml",
+    "word/document.xml",
+    "word/_rels/document.xml.rels"
+  ],
+  "allFinalPagesVisuallyReviewed": true,
+  "calendarDatesAndDateMetadataAbsent": true,
+  "hyperlinksVerifiedInDocxAndPdf": true,
+  "originalContributionAndPeerScoresPreserved": true,
+  "renderer": "Microsoft Word PDF export; bundled LibreOffice unavailable. Poppler page rasterization.",
+  "files": [
+    {
+      "path": "reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.docx",
+      "bytes": 163975,
+      "sha256": "536ba44a18a8f83966c6b4ea9ca59f1868f93cf44a94e0803df397e20f4b56c4"
+    },
+    {
+      "path": "reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.pdf",
+      "bytes": 606791,
+      "sha256": "a880488c8f67a90d3ecbb8d86c9d212164681d636f3ecaefb23d7037ce815601"
+    },
+    {
+      "path": "reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.md",
+      "bytes": 21988,
+      "sha256": "66ad9996a96bb1e71a93e3dab98a91ca50b46b49aa823b66f8f9c165c6cb5e74"
+    }
+  ]
+}

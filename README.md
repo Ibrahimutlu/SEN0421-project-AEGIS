@@ -8,7 +8,7 @@ The heading above is the original course topic and the authoritative project tit
 
 **SEN0421 final project / group SDS-09.** AEGIS is a local workspace for WCAG 2.1 A/AA audits, saved evidence, explicit human review and reversible corrections to an offline copy. The Stitch-based carbon/platinum interface provides separate workspace modules, a mobile navigation menu, a visible improvement directory, recommendation search and removable filters. Controls use 6px radii and panels use 8px radii. Short transitions respect reduced-motion preferences. Product branding uses AEGIS; historical report titles, storage identifiers and package paths retain SDS-09.
 
-**For the instructor:** [Run and evaluate the project](docs/EVALUATION.md) · [Final report (PDF)](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.pdf) · [Final report (Word)](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.docx)
+**For the instructor:** [Run and evaluate the project](docs/EVALUATION.md) · [Final report R05, release 1.1.0 (PDF)](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.pdf) · [Final report (Word)](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.docx) · [Presentation video](https://youtu.be/EoMjeiWhk-k?si=Efl0Lt1uG_5jtEqE)
 
 **Design handoff:** [Design rules](docs/DESIGN.md) · [Stitch brief](docs/STITCH_PROMPT.txt) · [Online feasibility](docs/ONLINE_READINESS.md). The current app remains local; a published design preview does not deploy the audit backend.
 
@@ -63,10 +63,11 @@ npm.cmd run test:ui
 npm.cmd run test:regression
 npm.cmd run test:ergonomics
 npm.cmd run test:feedback
+npm.cmd run test:onboarding
 npm.cmd run demo:delivery
 ```
 
-The gates check TypeScript and **56 automated tests**, six-fixture interface workflows, **14 responsive/keyboard application states**, improvement discovery/filter recovery at four widths, reduced motion, and a controlled correction/crawl demonstration. Any failed check exits with a nonzero status. Screenshots and generated demonstration evidence appear under `artifacts/`.
+The eight bundled gates check TypeScript, **56 automated tests**, six-fixture interface workflows, **14 responsive/keyboard application states**, modular ergonomics at four widths, notification feedback and reduced motion, onboarding, and a controlled correction/crawl demonstration. The onboarding gate covers the eight-step tour, preserved drafts, Help/Terms/Privacy/Team, dialog focus and persisted welcome dismissal. Any failed check exits with a nonzero status. Screenshots and generated demonstration evidence appear under `artifacts/`.
 
 The controlled demonstration reproduces findings **5/0**, offline correction **6/5/6**, and a crawl with **two completed pages and one failed page**. Failures preserve completed evidence.
 
@@ -82,16 +83,16 @@ This requests `https://example.com` and needs Internet access. Counts from a liv
 
 | Material | Where to look |
 | --- | --- |
-| Final submission R05 | [PDF](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.pdf), [Word](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.docx), [authoring source](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.md) |
+| Final submission R05, release 1.1.0 | [PDF](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.pdf), [Word](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.docx), [authoring source](reports/instructor-template/final/SDS-09_Final_Project_Submission_R05_IKU_EN.md) |
 | Requirements and traceability | Final report section 2; [scope](docs/SCOPE.md) |
 | Architecture and data model | Final report section 3; [architecture](docs/ARCHITECTURE.md) |
 | Tests and standards evidence | Final report section 4; [standards mapping](docs/STANDARDS_MAP.md), [test evidence](docs/TEST_EVIDENCE.md) |
-| Final interface verification | [Current validation records](reports/evidence/Final_Interface/) |
+| Final report validation | [Release 1.1.0 final-submission records](reports/evidence/Final_Submission_1_1/) |
 | Earlier report sequence | [R01–R04](reports/instructor-template/progress/) and [reporting policy](docs/REPORTING.md) |
-| Final package verification | [R05 records](reports/evidence/R05_Final/) |
+| Installer and current package verification | [Installer delivery records](reports/evidence/Installer_Delivery/); [earlier portable R05 records](reports/evidence/R05_Final/) |
 | Team and assigned responsibilities | [Team roster](docs/team.json); final report front matter |
 
-**Presentation video:** the recording link is pending and will be placed in the final report's **Live Demo / Presentation Video Link** field. There is no hosted public demo.
+**Presentation video:** [Watch the SDS-09 / AEGIS project presentation](https://youtu.be/EoMjeiWhk-k?si=Efl0Lt1uG_5jtEqE). The same supplied URL belongs to the final report's **Live Demo / Presentation Video Link** field. This is a recorded presentation; the application remains local rather than a hosted public service.
 
 ## Implemented scope
 
@@ -106,7 +107,7 @@ The server listens on **127.0.0.1**. Public scans exclude page scripts, frames, 
 
 ## Data and troubleshooting
 
-History is stored in `data/scans.sqlite`. Stop the application before backing up the **entire data folder**, including any WAL/SHM files. Source control excludes local history, installed dependencies, downloaded browsers and generated application artifacts.
+Source/portable history is stored in `data/scans.sqlite`. Installed AEGIS keeps its data and logs under `%LOCALAPPDATA%\AEGIS`, separately from its program files; uninstall retains that user-data folder. Stop the application before backing up the **entire data folder**, including any WAL/SHM files. Source control excludes local history, installed dependencies, downloaded browsers and generated application artifacts.
 
 | Issue | Next action |
 | --- | --- |

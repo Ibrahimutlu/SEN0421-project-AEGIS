@@ -1,0 +1,31 @@
+{
+  "referenceSha256": "b39a9e76f073a969afcc9669e89c37981ca28e636553d9af28a553bb51f95f06",
+  "draftDocxSha256": "dfb3096c4a3b7ddb140ae7b4360d4878c9c737c44f411c1018364f463ad942bd",
+  "changedParts": [
+    "docProps/core.xml",
+    "word/document.xml",
+    "word/_rels/document.xml.rels"
+  ],
+  "video": "https://youtu.be/EoMjeiWhk-k?si=Efl0Lt1uG_5jtEqE",
+  "repository": "https://github.com/Ibrahimutlu/SEN0421-project-AEGIS",
+  "release": "1.1.0",
+  "preservedContributionPercent": [
+    17,
+    17,
+    16,
+    17,
+    16,
+    17
+  ],
+  "preservedPeerScores": [
+    9,
+    10,
+    9,
+    10,
+    8,
+    8
+  ],
+  "tables": 9,
+  "mediaPreserved": true,
+  "stylesPreserved": true
+}

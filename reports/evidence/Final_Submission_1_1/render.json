@@ -1,0 +1,27 @@
+{
+  "pages": 11,
+  "dateMetadataRemoved": true,
+  "calendarDatesAbsent": true,
+  "videoHyperlinkPresent": true,
+  "repositoryHyperlinkPresent": true,
+  "manualNotTestedRetained": true,
+  "pageTextLengths": [
+    1480,
+    1907,
+    2435,
+    1518,
+    1243,
+    1984,
+    1960,
+    2126,
+    2196,
+    3314,
+    831
+  ],
+  "uris": [
+    "https://github.com/Ibrahimutlu/SEN0421-project-AEGIS",
+    "https://youtu.be/EoMjeiWhk-k?si=Efl0Lt1uG_5jtEqE",
+    "https://www.w3.org/TR/WCAG21/",
+    "https://www.w3.org/news/2025/web-content-accessibility-guidelines-wcag-2-2-approved-as-iso-iec-international-standard/"
+  ]
+}

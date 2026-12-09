@@ -1,6 +1,6 @@
 # SDS-09 development rules
 
-- Keep the original academic title prominent in GitHub, documentation and future report revisions: Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. SDS-09 is the project/group code and SEN0421 is the course. AEGIS is the implementation/product name and must not replace that academic identity. The next final report revision awaits the leader's video link and explicit report command; see docs/PROJECT_IDENTITY.md.
+- Keep the original academic title prominent in GitHub, documentation and report revisions: Accessibility (WCAG 2.1 / ISO/IEC 40500) Audit and Automatic Remediation Platform. SDS-09 is the project/group code and SEN0421 is the course. AEGIS is the implementation/product name and must not replace that academic identity. The leader has supplied the presentation video and authorized the R05 final update for release 1.1.0; keep Word/PDF/Markdown synchronized at the canonical paths. See docs/PROJECT_IDENTITY.md and reports/evidence/Final_Submission_1_1/.
 
 - All project content must be in English: interface, code identifiers, comments, logs, tests, documentation and reports. Preserve people's actual names and read-only source paths. The conversation with the user may remain in Turkish. Avoid slogans, filler and unnecessary code comments.
 - Work in this folder. The parent sources/ folder and C:\Users\ibrah\Desktop\Yönerge.txt are read-only references.
